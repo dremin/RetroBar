@@ -14,16 +14,16 @@
         Closing="Window_Closing">
     <Window.Resources>
         <ResourceDictionary>
-            <converters:BoolToIntConverter x:Key="boolToIntConverter" />
-            <converters:BoolToVisibilityConverter x:Key="boolToVisibilityConverter" />
-            <converters:NewLineToSpaceConverter x:Key="newLineToSpaceConverter" />
-            <converters:NotifyIconBehaviorConverter x:Key="notifyIconBehaviorConverter" />
-            <converters:NotifyIconCanInvertConverter x:Key="notifyIconCanInvertConverter" />
             <!-- Shared dialog layout + palette; Styles/DialogsDark.xaml is merged
                  on top of this at runtime when the dark dialog theme is selected. -->
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/RetroBar;component/Styles/DialogCommon.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <converters:BoolToIntConverter x:Key="boolToIntConverter" />
+            <converters:BoolToVisibilityConverter x:Key="boolToVisibilityConverter" />
+            <converters:NewLineToSpaceConverter x:Key="newLineToSpaceConverter" />
+            <converters:NotifyIconBehaviorConverter x:Key="notifyIconBehaviorConverter" />
+            <converters:NotifyIconCanInvertConverter x:Key="notifyIconCanInvertConverter" />
         </ResourceDictionary>
     </Window.Resources>
     <Grid Margin="9,12">

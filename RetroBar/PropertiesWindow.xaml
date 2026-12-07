@@ -20,6 +20,11 @@
         ContentRendered="PropertiesWindow_OnContentRendered">
     <Window.Resources>
         <ResourceDictionary>
+            <!-- Shared dialog layout + palette. Styles/DialogsDark.xaml is
+                 merged on top of this at runtime when the dark dialog theme is selected. -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RetroBar;component/Styles/DialogCommon.xaml" />
+            </ResourceDictionary.MergedDictionaries>
             <converters:BoolToTextRenderingModeConverter x:Key="textRenderingModeConverter" />
             <converters:BoolToVisibilityConverter x:Key="boolToVisibilityConverter" />
             <converters:BoolToInvertedBoolConverter x:Key="boolToInvertedBoolConverter" />
@@ -28,11 +33,6 @@
             <converters:DoubleToPercentConverter x:Key="doubleToPercentConverter" />
             <converters:EnumConverter x:Key="enumConverter" />
             <converters:EdgeOrientationVisibilityConverter x:Key="edgeOrientationVisibilityConverter" />
-            <!-- Shared dialog layout + palette. Styles/DialogsDark.xaml is
-                 merged on top of this at runtime when the dark dialog theme is selected. -->
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/RetroBar;component/Styles/DialogCommon.xaml" />
-            </ResourceDictionary.MergedDictionaries>
 
             <Style x:Key="PreviewBorder"
                    TargetType="{x:Type Border}">
