@@ -70,11 +70,11 @@ jobs:
           const lines = log.split(/\r?\n/);
           const problems = lines.filter(l => /error |error:|Xaml|MC\d|warning CS/i.test(l));
           const body = (problems.length ? problems.join('\n') : log.slice(-8000));
-          await github.rest.issues.create({
+          await github.rest.repos.createCommitComment({
             owner: context.repo.owner,
             repo: context.repo.repo,
-            title: 'Build failure log',
-            body: '```\n' + body.slice(0, 60000) + '\n```'
+            commit_sha: context.sha,
+            body: 'Build failure (' + '${{ matrix.artifact }}' + '):\n```\n' + body.slice(0, 55000) + '\n```'
           });
 
     - name: Copy license
