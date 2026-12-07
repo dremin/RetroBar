@@ -59,23 +59,19 @@ jobs:
         Framework: ${{ matrix.framework }}
         PublishDir: ${{ matrix.publishDir }}
 
-    - name: Report build failure
+    - name: Annotate build errors
       if: steps.publish.outcome == 'failure'
-      uses: actions/github-script@v9
-      with:
-        script: |
-          const fs = require('fs');
-          let log = '';
-          try { log = fs.readFileSync('build.log', 'utf8'); } catch (e) { log = 'no log available'; }
-          const lines = log.split(/\r?\n/);
-          const problems = lines.filter(l => /error |error:|Xaml|MC\d|warning CS/i.test(l));
-          const body = (problems.length ? problems.join('\n') : log.slice(-8000));
-          await github.rest.repos.createCommitComment({
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            commit_sha: context.sha,
-            body: 'Build failure (' + '${{ matrix.artifact }}' + '):\n```\n' + body.slice(0, 55000) + '\n```'
-          });
+      shell: pwsh
+      run: |
+        if (Test-Path build.log) {
+          $errors = Select-String -Path build.log -Pattern 'error |: error|MC[0-9]{4}|XamlParseException' |
+            Select-Object -First 8
+          foreach ($match in $errors) {
+            $text = $match.Line.Trim()
+            if ($text.Length -gt 900) { $text = $text.Substring(0, 900) }
+            Write-Host "::error::$text"
+          }
+        }
 
     - name: Copy license
       run: cp DistLicense.txt ${{ matrix.publishDir }}License.txt
