@@ -531,7 +531,7 @@
 
     <ControlTemplate x:Key="DialogDarkScrollBarTemplate"
                      TargetType="{x:Type ScrollBar}">
-        <Grid Width="12"
+        <Grid x:Name="ScrollBarRoot"
               Background="{DynamicResource DialogControlBackground}">
             <Track x:Name="PART_Track"
                    IsDirectionReversed="True">
@@ -554,10 +554,15 @@
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="Orientation"
+                     Value="Vertical">
+                <Setter TargetName="ScrollBarRoot"
+                        Property="Width"
+                        Value="12" />
+            </Trigger>
+            <Trigger Property="Orientation"
                      Value="Horizontal">
-                <Setter Property="Width"
-                        Value="Auto" />
-                <Setter Property="Height"
+                <Setter TargetName="ScrollBarRoot"
+                        Property="Height"
                         Value="12" />
                 <Setter TargetName="PART_Track"
                         Property="IsDirectionReversed"
@@ -721,8 +726,6 @@
     <Style TargetType="{x:Type ScrollBar}">
         <Setter Property="Background"
                 Value="{DynamicResource DialogControlBackground}" />
-        <Setter Property="Width"
-                Value="12" />
         <Setter Property="Template"
                 Value="{StaticResource DialogDarkScrollBarTemplate}" />
     </Style>

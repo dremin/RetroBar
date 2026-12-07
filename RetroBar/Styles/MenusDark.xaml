@@ -206,7 +206,7 @@
         <Setter Property="OverridesDefaultStyle"
                 Value="True" />
         <Setter Property="Padding"
-                Value="0" />
+                Value="3,3" />
         <Setter Property="Template"
                 Value="{StaticResource DarkMenuItemTemplate}" />
     </Style>
