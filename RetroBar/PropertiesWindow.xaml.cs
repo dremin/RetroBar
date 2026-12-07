@@ -78,6 +78,8 @@ namespace RetroBar
 
             InitializeComponent();
 
+            DialogThemeManager.ApplyDialogTheme(this);
+
             LoadPreviewHeight();
             LoadAutoStart();
             LoadLanguages();
@@ -87,8 +89,41 @@ namespace RetroBar
             LoadWidth();
             LoadAppInfo();
             LoadClockActions();
+            UpdateStartButtonText();
 
             Settings.Instance.PropertyChanged += Settings_PropertyChanged;
+        }
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+
+            // Dark title bar for this window when the dark dialog theme is selected.
+            DialogThemeManager.ApplyWindowChrome(this);
+        }
+
+        /// <summary>
+        /// Mirrors the Start button text override in the preview, as the theme's
+        /// StartLabel style would otherwise keep showing the theme default (or a
+        /// stale custom text after the setting changed).
+        /// </summary>
+        private void UpdateStartButtonText()
+        {
+            if (PreviewStartLabel == null)
+            {
+                return;
+            }
+
+            string text = Settings.Instance.StartButtonText;
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                PreviewStartLabel.ClearValue(System.Windows.Controls.TextBlock.TextProperty);
+            }
+            else
+            {
+                PreviewStartLabel.Text = text;
+            }
         }
 
         private void Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -106,6 +141,30 @@ namespace RetroBar
             {
                 LoadAppInfo();
                 LoadClockActions();
+            }
+            else if (e.PropertyName == nameof(Settings.StartButtonText))
+            {
+                UpdateStartButtonText();
+            }
+            else if (e.PropertyName == nameof(Settings.DialogTheme))
+            {
+                // The dialog palette is a set of merged resource dictionaries; rebuilding
+                // the window is the only reliable way to re-style every control at once.
+                Dispatcher.BeginInvoke(new Action(ReopenWithCurrentTheme), System.Windows.Threading.DispatcherPriority.Background);
+            }
+        }
+
+        private void ReopenWithCurrentTheme()
+        {
+            int selectedTab = MainTabControl?.SelectedIndex ?? 0;
+
+            Close();
+
+            PropertiesWindow window = Open(_notificationArea, _dictionaryManager, _screen, _dpiScale, _barSize);
+
+            if (window != null && window.MainTabControl != null)
+            {
+                window.MainTabControl.SelectedIndex = selectedTab;
             }
         }
 
@@ -473,6 +532,11 @@ namespace RetroBar
         {
             ShellHelper.ExecuteProcess(e.Uri.AbsoluteUri);
             e.Handled = true;
+        }
+
+        private void ResetStartButtonText_OnClick(object sender, RoutedEventArgs e)
+        {
+            Settings.Instance.StartButtonText = string.Empty;
         }
 
         private void OpenCustomThemesFolder_OnClick(object sender, RoutedEventArgs e)

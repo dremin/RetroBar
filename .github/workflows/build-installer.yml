@@ -1,0 +1,149 @@
+name: Build installer
+
+# Builds a ready-to-install RetroBar setup (x64 / x86 / ARM64) from any branch and
+# uploads it as a workflow artifact. Run it from the Actions tab ("Run workflow")
+# or let it run on every push to the customization branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: [ arena/26d7e306-retrobar ]
+
+jobs:
+
+  build:
+    name: Publish ${{ matrix.profile }} (${{ matrix.framework }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: x64
+            framework: net10.0-windows
+            artifact: RetroBar 64-bit
+            publishDir: RetroBar/bin/Release/net10.0-windows/publish-x64/
+          - profile: x86
+            framework: net10.0-windows
+            artifact: RetroBar 32-bit
+            publishDir: RetroBar/bin/Release/net10.0-windows/publish-x86/
+          - profile: ARM64
+            framework: net10.0-windows
+            artifact: RetroBar ARM64
+            publishDir: RetroBar/bin/Release/net10.0-windows/publish-ARM64/
+          - profile: x64
+            framework: net6.0-windows
+            artifact: RetroBar 64-bit Win7-8
+            publishDir: RetroBar/bin/Release/net6.0-windows/publish-x64/
+          - profile: x86
+            framework: net6.0-windows
+            artifact: RetroBar 32-bit Win7-8
+            publishDir: RetroBar/bin/Release/net6.0-windows/publish-x86/
+    runs-on: windows-2025
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Install nbgv
+      uses: dotnet/nbgv@v0.5.2
+
+    - name: Publish app
+      run: dotnet publish -p:PublishProfile=$env:Profile -f $env:Framework -p:DebugType=None -p:DebugSymbols=false -p:PublishDir=$env:PublishDir
+      env:
+        Profile: ${{ matrix.profile }}
+        Framework: ${{ matrix.framework }}
+        PublishDir: ${{ matrix.publishDir }}
+
+    - name: Copy license
+      run: cp DistLicense.txt ${{ matrix.publishDir }}License.txt
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ matrix.artifact }}
+        path: ${{ matrix.publishDir }}
+
+  installer:
+    name: Installer
+    needs: [ build ]
+    runs-on: windows-2025
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Download build artifacts - ARM64
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar ARM64
+        path: RetroBar/bin/Release/net10.0-windows/publish-ARM64/
+
+    - name: Download build artifacts - x64
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar 64-bit
+        path: RetroBar/bin/Release/net10.0-windows/publish-x64/
+
+    - name: Download build artifacts - x86
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar 32-bit
+        path: RetroBar/bin/Release/net10.0-windows/publish-x86/
+
+    - name: Download build artifacts - x64 Win7-8
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar 64-bit Win7-8
+        path: RetroBar/bin/Release/net6.0-windows/publish-x64/
+
+    - name: Download build artifacts - x86 Win7-8
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar 32-bit Win7-8
+        path: RetroBar/bin/Release/net6.0-windows/publish-x86/
+
+    - name: Compile Inno Setup installer
+      run: ISCC.exe installer.iss
+
+    - name: Upload installer
+      uses: actions/upload-artifact@v7
+      with:
+        name: RetroBar Installer
+        path: bin/RetroBarInstaller.exe
+
+  portable-zip:
+    name: ZIP portable
+    needs: [ build ]
+    runs-on: windows-2025
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Download build artifacts - x64
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar 64-bit
+        path: RetroBar/portable/64-bit
+
+    - name: Download build artifacts - x86
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar 32-bit
+        path: RetroBar/portable/32-bit
+
+    - name: Download build artifacts - ARM64
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar ARM64
+        path: RetroBar/portable/ARM64
+
+    - name: Upload ZIP
+      uses: actions/upload-artifact@v7
+      with:
+        name: RetroBar Portable
+        path: RetroBar/portable/

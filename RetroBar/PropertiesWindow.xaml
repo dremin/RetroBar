@@ -13,6 +13,8 @@
         SizeToContent="WidthAndHeight"
         FlowDirection="{DynamicResource flow_direction}"
         Style="{DynamicResource PropertiesWindow}"
+        Background="{DynamicResource DialogWindowBackground}"
+        Foreground="{DynamicResource DialogWindowForeground}"
         Closing="PropertiesWindow_OnClosing"
         Loaded="PropertiesWindow_OnLoaded"
         ContentRendered="PropertiesWindow_OnContentRendered">
@@ -26,69 +28,12 @@
             <converters:DoubleToPercentConverter x:Key="doubleToPercentConverter" />
             <converters:EnumConverter x:Key="enumConverter" />
             <converters:EdgeOrientationVisibilityConverter x:Key="edgeOrientationVisibilityConverter" />
-            <Style TargetType="{x:Type TextBlock}">
-                <Setter Property="VerticalAlignment"
-                        Value="Center" />
-                <Setter Property="MinWidth"
-                        Value="60" />
-            </Style>
-            <Style TargetType="{x:Type ComboBox}">
-                <Setter Property="HorizontalAlignment"
-                        Value="Right" />
-                <Setter Property="IsDropDownOpen"
-                        Value="False" />
-                <Setter Property="IsEditable"
-                        Value="False" />
-                <Setter Property="Margin"
-                        Value="5,5,0,5" />
-                <Setter Property="VerticalContentAlignment"
-                        Value="Center" />
-                <Setter Property="MinHeight"
-                        Value="21" />
-                <Setter Property="Width"
-                        Value="193" />
-            </Style>
-            <Style TargetType="{x:Type Label}">
-                <Setter Property="Padding"
-                        Value="0" />
-            </Style>
-            <Style TargetType="{x:Type CheckBox}">
-                <Style.Resources>
-                    <Style TargetType="{x:Type Path}" BasedOn="{StaticResource DefaultDirection}" />
-                    <Style TargetType="{x:Type Label}">
-                        <Setter Property="Padding"
-                        Value="1,2,0,0" />
-                    </Style>
-                </Style.Resources>
-                <Setter Property="Margin"
-                        Value="0,5,5,5" />
-                <Setter Property="Padding"
-                        Value="0" />
-            </Style>
-            <Style TargetType="{x:Type GroupBox}">
-                <Setter Property="Padding"
-                        Value="5,5,5,0" />
-            </Style>
-            <Style TargetType="{x:Type Button}">
-                <Setter Property="MinHeight"
-                        Value="21" />
-                <Setter Property="MinWidth"
-                        Value="73" />
-                <Setter Property="Padding"
-                        Value="10,0" />
-                <Setter Property="VerticalAlignment"
-                        Value="Center" />
-            </Style>
-            <Style TargetType="{x:Type Slider}">
-                <Setter Property="Margin"
-                        Value="4,0,4,2" />
-            </Style>
-            <Style TargetType="{x:Type TextBox}">
-                <Setter Property="Padding"
-                        Value="2" />
-                <Setter Property="VerticalAlignment"
-                        Value="Center" />
-            </Style>
+            <!-- Shared dialog layout + palette. Styles/DialogsDark.xaml is
+                 merged on top of this at runtime when the dark dialog theme is selected. -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RetroBar;component/Styles/DialogCommon.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
             <Style x:Key="PreviewBorder"
                    TargetType="{x:Type Border}">
                 <Setter Property="Background"
@@ -102,29 +47,6 @@
                 <Setter Property="Width"
                         Value="335" />
             </Style>
-            <Style x:Key="IconButton"
-                   TargetType="{x:Type Button}">
-                <Setter Property="Padding"
-                        Value="3" />
-                <Setter Property="MinHeight"
-                        Value="0" />
-                <Setter Property="MinWidth"
-                        Value="0" />
-                <Style.Triggers>
-                    <MultiTrigger>
-                        <MultiTrigger.Conditions>
-                            <Condition Property="IsMouseOver"
-                                       Value="False" />
-                            <Condition Property="IsPressed"
-                                       Value="False" />
-                        </MultiTrigger.Conditions>
-                        <Setter Property="BorderBrush"
-                                Value="Transparent" />
-                        <Setter Property="Background"
-                                Value="Transparent" />
-                    </MultiTrigger>
-                </Style.Triggers>
-            </Style>
         </ResourceDictionary>
     </Window.Resources>
     <Grid Margin="7">
@@ -132,7 +54,8 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <TabControl Grid.Row="0">
+        <TabControl Grid.Row="0"
+                        x:Name="MainTabControl">
             <TabItem Header="{DynamicResource taskbar_tab}">
                 <StackPanel Orientation="Vertical"
                             Margin="10"
@@ -184,6 +107,7 @@
                                                 <Image Grid.Column="0"
                                                        Style="{DynamicResource StartIcon}" />
                                                 <TextBlock Grid.Column="1"
+                                                           x:Name="PreviewStartLabel"
                                                            Style="{DynamicResource StartLabel}" />
                                             </Grid>
                                         </ToggleButton>
@@ -297,6 +221,11 @@
                                       IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowTaskThumbnails, UpdateSourceTrigger=PropertyChanged}">
                                 <Label Content="{DynamicResource show_window_previews}" />
                             </CheckBox>
+                            <CheckBox x:Name="cbPreservePinnedTaskOrder"
+                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=PreservePinnedTaskOrder, UpdateSourceTrigger=PropertyChanged}"
+                                      ToolTip="{DynamicResource preserve_pin_order_tip}">
+                                <Label Content="{DynamicResource preserve_pin_order}" />
+                            </CheckBox>
                             <CheckBox x:Name="cbSlideTaskbarButtons"
                                       IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=SlideTaskbarButtons, UpdateSourceTrigger=PropertyChanged}"
                                       Visibility="{Binding Source={x:Static Settings:Settings.Instance}, Path=Edge, Converter={StaticResource edgeOrientationVisibilityConverter}, ConverterParameter='horizontal'}">
@@ -310,6 +239,24 @@
                                 <Button HorizontalAlignment="Right"
                                         Content="{DynamicResource select_location}"
                                         Click="SetQuickLaunchLocation_OnClick" />
+                            </DockPanel>
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="{DynamicResource start_button_heading}">
+                        <StackPanel Orientation="Vertical">
+                            <DockPanel ToolTip="{DynamicResource start_button_text_tip}">
+                                <Label VerticalAlignment="Center"
+                                       Target="{Binding ElementName=txtStartButtonText}">
+                                    <AccessText Text="{DynamicResource start_button_text}" />
+                                </Label>
+                                <Button DockPanel.Dock="Right"
+                                        Margin="5,0,0,0"
+                                        Content="{DynamicResource start_button_text_reset}"
+                                        Click="ResetStartButtonText_OnClick" />
+                                <TextBox x:Name="txtStartButtonText"
+                                         Text="{Binding Source={x:Static Settings:Settings.Instance}, Path=StartButtonText, UpdateSourceTrigger=PropertyChanged}"
+                                         HorizontalAlignment="Left"
+                                         MinWidth="150" />
                             </DockPanel>
                         </StackPanel>
                     </GroupBox>
@@ -505,6 +452,15 @@
                                       IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=DebugLogging, UpdateSourceTrigger=PropertyChanged}">
                                 <Label Content="{DynamicResource debug_logging}" />
                             </CheckBox>
+                            <DockPanel ToolTip="{DynamicResource dialog_theme_tip}">
+                                <Label VerticalAlignment="Center"
+                                       Target="{Binding ElementName=cboDialogTheme}">
+                                    <AccessText Text="{DynamicResource dialog_theme}" />
+                                </Label>
+                                <ComboBox x:Name="cboDialogTheme"
+                                          ItemsSource="{DynamicResource dialog_theme_values}"
+                                          SelectedIndex="{Binding Source={x:Static Settings:Settings.Instance}, Path=DialogTheme, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource enumConverter}}" />
+                            </DockPanel>
                         </StackPanel>
                     </GroupBox>
                     <GroupBox Header="{DynamicResource behavior_heading}" DockPanel.Dock="Top">

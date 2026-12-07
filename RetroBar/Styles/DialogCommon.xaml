@@ -1,0 +1,191 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Shared layout + colour palette for RetroBar's WPF dialogs
+        (Properties window and Customize Notifications).
+
+        Every colour is exposed as a DynamicResource brush so the optional dark
+        dictionary (Styles/DialogsDark.xaml) can override the palette without
+        touching any layout. Keeping the palette out of the controls themselves
+        is what makes the dialogs stay legible when system dark mode or a
+        Windhawk dark theme mod is active: nothing here relies on WPF's built in
+        (light only) system colour defaults.
+    -->
+
+    <!-- Palette: light / "follow the system" values. Overridden by DialogsDark.xaml. -->
+    <SolidColorBrush x:Key="DialogWindowBackground" Color="{x:Static SystemColors.ControlColor}" />
+    <SolidColorBrush x:Key="DialogWindowForeground" Color="{x:Static SystemColors.ControlTextColor}" />
+    <SolidColorBrush x:Key="DialogControlBackground" Color="{x:Static SystemColors.WindowColor}" />
+    <SolidColorBrush x:Key="DialogControlForeground" Color="{x:Static SystemColors.WindowTextColor}" />
+    <SolidColorBrush x:Key="DialogControlBorder" Color="{x:Static SystemColors.ControlDarkColor}" />
+    <SolidColorBrush x:Key="DialogControlBorderHover" Color="{x:Static SystemColors.ControlDarkDarkColor}" />
+    <SolidColorBrush x:Key="DialogControlPressed" Color="{x:Static SystemColors.ControlDarkColor}" />
+    <SolidColorBrush x:Key="DialogPanelBackground" Color="{x:Static SystemColors.ControlColor}" />
+    <SolidColorBrush x:Key="DialogDisabledForeground" Color="{x:Static SystemColors.GrayTextColor}" />
+    <SolidColorBrush x:Key="DialogAccentBackground" Color="{x:Static SystemColors.HighlightColor}" />
+    <SolidColorBrush x:Key="DialogAccentForeground" Color="{x:Static SystemColors.HighlightTextColor}" />
+    <SolidColorBrush x:Key="DialogListHeaderBackground" Color="{x:Static SystemColors.ControlColor}" />
+    <SolidColorBrush x:Key="DialogScrollBarThumb" Color="{x:Static SystemColors.ControlDarkColor}" />
+    <SolidColorBrush x:Key="DialogScrollBarThumbHover" Color="{x:Static SystemColors.ControlDarkDarkColor}" />
+    <SolidColorBrush x:Key="DialogHyperlinkForeground" Color="{x:Static SystemColors.HotTrackColor}" />
+
+    <!-- TextBlock -->
+    <Style x:Key="DialogTextBlockStyle"
+           TargetType="{x:Type TextBlock}">
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+        <Setter Property="MinWidth"
+                Value="60" />
+    </Style>
+    <Style TargetType="{x:Type TextBlock}"
+           BasedOn="{StaticResource DialogTextBlockStyle}" />
+
+    <!-- Label -->
+    <Style x:Key="DialogLabelStyle"
+           TargetType="{x:Type Label}">
+        <Setter Property="Padding"
+                Value="0" />
+    </Style>
+    <Style TargetType="{x:Type Label}"
+           BasedOn="{StaticResource DialogLabelStyle}" />
+
+    <!-- ComboBox -->
+    <Style x:Key="DialogComboBoxStyle"
+           TargetType="{x:Type ComboBox}">
+        <Setter Property="HorizontalAlignment"
+                Value="Right" />
+        <Setter Property="IsDropDownOpen"
+                Value="False" />
+        <Setter Property="IsEditable"
+                Value="False" />
+        <Setter Property="Margin"
+                Value="5,5,0,5" />
+        <Setter Property="VerticalContentAlignment"
+                Value="Center" />
+        <Setter Property="MinHeight"
+                Value="21" />
+        <Setter Property="Width"
+                Value="193" />
+    </Style>
+    <Style TargetType="{x:Type ComboBox}"
+           BasedOn="{StaticResource DialogComboBoxStyle}" />
+
+    <Style x:Key="DialogComboBoxItemStyle"
+           TargetType="{x:Type ComboBoxItem}">
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock Text="{TemplateBinding Content}"
+                               MinWidth="0"
+                               VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="{x:Type ComboBoxItem}"
+           BasedOn="{StaticResource DialogComboBoxItemStyle}" />
+
+    <!-- CheckBox -->
+    <Style x:Key="DialogCheckBoxStyle"
+           TargetType="{x:Type CheckBox}">
+        <Style.Resources>
+            <!-- Keep the check mark unmirrored inside right-to-left dialogs. -->
+            <Style TargetType="{x:Type Path}">
+                <Setter Property="Control.FlowDirection"
+                        Value="LeftToRight" />
+            </Style>
+            <Style TargetType="{x:Type Label}">
+                <Setter Property="Padding"
+                        Value="1,2,0,0" />
+            </Style>
+        </Style.Resources>
+        <Setter Property="Margin"
+                Value="0,5,5,5" />
+        <Setter Property="Padding"
+                Value="0" />
+    </Style>
+    <Style TargetType="{x:Type CheckBox}"
+           BasedOn="{StaticResource DialogCheckBoxStyle}" />
+
+    <!-- GroupBox -->
+    <Style x:Key="DialogGroupBoxStyle"
+           TargetType="{x:Type GroupBox}">
+        <Setter Property="Padding"
+                Value="5,5,5,0" />
+    </Style>
+    <Style TargetType="{x:Type GroupBox}"
+           BasedOn="{StaticResource DialogGroupBoxStyle}" />
+
+    <!-- Button -->
+    <Style x:Key="DialogButtonStyle"
+           TargetType="{x:Type Button}">
+        <Setter Property="MinHeight"
+                Value="21" />
+        <Setter Property="MinWidth"
+                Value="73" />
+        <Setter Property="Padding"
+                Value="10,0" />
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+    </Style>
+    <Style TargetType="{x:Type Button}"
+           BasedOn="{StaticResource DialogButtonStyle}" />
+
+    <!-- Slider -->
+    <Style x:Key="DialogSliderStyle"
+           TargetType="{x:Type Slider}">
+        <Setter Property="Margin"
+                Value="4,0,4,2" />
+    </Style>
+    <Style TargetType="{x:Type Slider}"
+           BasedOn="{StaticResource DialogSliderStyle}" />
+
+    <!-- TextBox -->
+    <Style x:Key="DialogTextBoxStyle"
+           TargetType="{x:Type TextBox}">
+        <Setter Property="Padding"
+                Value="2" />
+        <Setter Property="VerticalAlignment"
+                Value="Center" />
+    </Style>
+    <Style TargetType="{x:Type TextBox}"
+           BasedOn="{StaticResource DialogTextBoxStyle}" />
+
+    <!-- Small borderless icon button (e.g. the clock format help button) -->
+    <Style x:Key="IconButton"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource DialogButtonStyle}">
+        <Setter Property="Padding"
+                Value="3" />
+        <Setter Property="MinHeight"
+                Value="0" />
+        <Setter Property="MinWidth"
+                Value="0" />
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver"
+                               Value="False" />
+                    <Condition Property="IsPressed"
+                               Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+                <Setter Property="Background"
+                        Value="Transparent" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Hyperlink -->
+    <Style x:Key="DialogHyperlinkStyle"
+           TargetType="{x:Type Hyperlink}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogHyperlinkForeground}" />
+    </Style>
+    <Style TargetType="{x:Type Hyperlink}"
+           BasedOn="{StaticResource DialogHyperlinkStyle}" />
+
+</ResourceDictionary>

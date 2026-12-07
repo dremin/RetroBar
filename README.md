@@ -113,3 +113,67 @@ You may need to adjust some Open-Shell Menu settings for the best compatibility 
 
 - Controls > Windows Key opens > Open-Shell Menu
 - Menu Look > Align start menu to working area
+
+## Customizations in this fork
+
+This fork adds a few personal-use options on top of upstream RetroBar. All of them
+live in **Properties** (right-click the taskbar → Properties).
+
+### Preserve original taskbar pin order
+*Properties → Taskbar → “Preserve original taskbar pin order”* (off by default).
+
+When enabled, taskbar buttons are ordered the way your Windows taskbar pins are
+ordered: pinned apps come first, in their exact pinned order, followed by the other
+running windows.
+
+The order is read from the same place Explorer keeps it:
+`HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Taskband` — the binary
+`FavoritesResolve` / `Favorites` values contain the ordered list of pinned shortcuts
+(located in `%AppData%\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar`).
+The shortcuts are resolved with `IShellLink` so that windows can be matched by their
+executable path, and UWP apps by their `AppUserModelID`. The list is refreshed
+automatically when shortcuts change and re-read every few seconds, so pinning or
+reordering in Windows is picked up without restarting RetroBar.
+
+> The undocumented `IPinnedList3` COM interface (`0dd7984b-777b-4cc1-9013-0543bf60b75e`)
+> exposes the same list, but its vtable changes between Windows builds; calling it from
+> a third-party process is a good way to crash Explorer. The registry representation is
+> the exact order Explorer writes and is what this implementation reads.
+
+### Custom Start button text
+*Properties → Taskbar → Start button → “Start button text”*.
+
+Overrides the label drawn on the Start button (for example `MENU`, `Begin`, `Go`).
+Leave the box empty (or press **Reset**) to fall back to the text defined by the
+current theme. The setting applies instantly to the taskbar and to the preview.
+
+### Dark menus and dialogs
+*Properties → Advanced → “Theme:”* (menus and dialogs).
+
+`Dark` (the default in this fork) gives RetroBar its own self-contained dark styling
+for:
+
+- every WPF `ContextMenu`/`MenuItem`/`Separator` (taskbar menu, task button menu,
+  input language and IME menus),
+- the **Properties** window and the **Customize Notifications** window: window
+  background, text, check boxes, combo boxes, text boxes, buttons, sliders, tabs,
+  group boxes and the notification list.
+
+It also calls `DwmSetWindowAttribute(DWMWA_USE_IMMERSIVE_DARK_MODE)` (attribute 20, or
+19 on Windows 10 builds before 20H1) so the native title bar turns dark as well, and
+on Windows 11 sets matching caption/text/border colours.
+
+Because the palette is explicit and does not use `SystemColors`, the dialogs stay
+legible when a system dark mode or a Windhawk dark theme mod is active. The taskbar
+itself is untouched — it keeps using the selected RetroBar theme. `Follow the RetroBar
+theme (light)` restores the original behaviour.
+
+The dark styling lives in `RetroBar/Styles/` (`DialogCommon.xaml`, `DialogsDark.xaml`,
+`MenusDark.xaml`) and is applied from `Utilities/DialogThemeManager.cs`.
+
+### Building a ready-to-install build
+`.github/workflows/build-installer.yml` builds the app for x64/x86/ARM64 (and the
+Windows 7/8 compatible `net6.0-windows` build) on Windows and compiles
+`RetroBarInstaller.exe` with Inno Setup. Run it from **Actions → Build installer →
+Run workflow** and download the `RetroBar Installer` (or `RetroBar Portable`)
+artifact from the run summary.

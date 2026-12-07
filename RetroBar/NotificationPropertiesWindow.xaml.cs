@@ -1,8 +1,10 @@
 ﻿using ManagedShell.WindowsTray;
 using RetroBar.Extensions;
 using RetroBar.Utilities;
+using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace RetroBar
 {
@@ -21,8 +23,18 @@ namespace RetroBar
 
             InitializeComponent();
 
+            DialogThemeManager.ApplyDialogTheme(this);
+
             DataContext = _notificationArea;
             Settings.Instance.PropertyChanged += Settings_PropertyChanged;
+        }
+
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+
+            // Dark title bar for this window when the dark dialog theme is selected.
+            DialogThemeManager.ApplyWindowChrome(this);
         }
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
@@ -33,6 +45,21 @@ namespace RetroBar
                 DataContext = null;
                 DataContext = _notificationArea;
             }
+            else if (e.PropertyName == nameof(Settings.DialogTheme))
+            {
+                // Rebuild the window so the merged dialog palette is applied to every control.
+                Dispatcher.BeginInvoke(new Action(ReopenWithCurrentTheme), DispatcherPriority.Background);
+            }
+        }
+
+        private void ReopenWithCurrentTheme()
+        {
+            double left = Left;
+            double top = Top;
+
+            Close();
+
+            Open(_notificationArea, new Point(left, top));
         }
 
         public static void Open(NotificationArea notificationArea, Point position)

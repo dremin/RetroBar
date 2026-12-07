@@ -6,6 +6,7 @@ using System;
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace RetroBar.Controls
@@ -22,6 +23,7 @@ namespace RetroBar.Controls
         private double TaskButtonLeftMargin;
         private double TaskButtonRightMargin;
         private ICollectionView taskbarItems;
+        private TaskOrderComparer taskOrderComparer;
 
         public static DependencyProperty ButtonWidthProperty = DependencyProperty.Register(nameof(ButtonWidth), typeof(double), typeof(TaskList), new PropertyMetadata(new double()));
 
@@ -109,9 +111,12 @@ namespace RetroBar.Controls
                 TasksList.ItemsSource = taskbarItems;
 
                 Settings.Instance.PropertyChanged += Settings_PropertyChanged;
+                PinnedTaskbarOrder.OrderChanged += PinnedTaskbarOrder_OrderChanged;
                 Host.hotkeyManager.TaskbarHotkeyPressed += TaskList_TaskbarHotkeyPressed;
 
                 isLoaded = true;
+
+                UpdateTaskOrdering();
             }
         }
 
@@ -136,6 +141,48 @@ namespace RetroBar.Controls
                     taskbarItems?.Refresh();
                 }
             }
+            else if (e.PropertyName == nameof(Settings.PreservePinnedTaskOrder))
+            {
+                UpdateTaskOrdering();
+            }
+        }
+
+        /// <summary>
+        /// Applies (or removes) the Windows pin order sorting for taskbar buttons.
+        /// </summary>
+        private void UpdateTaskOrdering()
+        {
+            if (taskbarItems is not ListCollectionView view)
+            {
+                return;
+            }
+
+            if (!Settings.Instance.PreservePinnedTaskOrder)
+            {
+                if (view.CustomSort != null)
+                {
+                    view.CustomSort = null;
+                }
+
+                return;
+            }
+
+            PinnedTaskbarOrder.EnsureWatcher();
+
+            taskOrderComparer ??= new TaskOrderComparer(Tasks);
+            taskOrderComparer.RebuildSourceIndexes();
+            view.CustomSort = taskOrderComparer;
+        }
+
+        private void PinnedTaskbarOrder_OrderChanged(object sender, EventArgs e)
+        {
+            if (!Settings.Instance.PreservePinnedTaskOrder)
+            {
+                return;
+            }
+
+            taskOrderComparer?.RebuildSourceIndexes();
+            taskbarItems?.Refresh();
         }
         private void TaskList_TaskbarHotkeyPressed(object sender, HotkeyManager.TaskbarHotkeyEventArgs e)
         {
@@ -221,12 +268,14 @@ namespace RetroBar.Controls
             }
 
             Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
+            PinnedTaskbarOrder.OrderChanged -= PinnedTaskbarOrder_OrderChanged;
 
             isLoaded = false;
         }
 
         private void GroupedWindows_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            taskOrderComparer?.RebuildSourceIndexes();
             SetTaskButtonWidth();
         }
 

@@ -9,6 +9,8 @@
         ResizeMode="NoResize"
         FlowDirection="{DynamicResource flow_direction}"
         Style="{DynamicResource PropertiesWindow}"
+        Background="{DynamicResource DialogWindowBackground}"
+        Foreground="{DynamicResource DialogWindowForeground}"
         Closing="Window_Closing">
     <Window.Resources>
         <ResourceDictionary>
@@ -17,38 +19,11 @@
             <converters:NewLineToSpaceConverter x:Key="newLineToSpaceConverter" />
             <converters:NotifyIconBehaviorConverter x:Key="notifyIconBehaviorConverter" />
             <converters:NotifyIconCanInvertConverter x:Key="notifyIconCanInvertConverter" />
-            <Style TargetType="{x:Type ComboBox}">
-                <Setter Property="HorizontalAlignment"
-                        Value="Right" />
-                <Setter Property="IsDropDownOpen"
-                        Value="False" />
-                <Setter Property="IsEditable"
-                        Value="False" />
-                <Setter Property="Padding"
-                        Value="4,0" />
-                <Setter Property="Height"
-                        Value="16" />
-            </Style>
-            <Style TargetType="{x:Type Button}">
-                <Setter Property="MinHeight"
-                        Value="21" />
-                <Setter Property="MinWidth"
-                        Value="73" />
-                <Setter Property="Padding"
-                        Value="10,0" />
-                <Setter Property="VerticalAlignment"
-                        Value="Center" />
-            </Style>
-            <Style TargetType="{x:Type ComboBoxItem}">
-                <Setter Property="ContentTemplate">
-                    <Setter.Value>
-                        <DataTemplate>
-                            <TextBlock Text="{TemplateBinding Content}"
-                                       TextTrimming="CharacterEllipsis" />
-                        </DataTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
+            <!-- Shared dialog layout + palette; Styles/DialogsDark.xaml is merged
+                 on top of this at runtime when the dark dialog theme is selected. -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/RetroBar;component/Styles/DialogCommon.xaml" />
+            </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Window.Resources>
     <Grid Margin="9,12">
@@ -118,6 +93,7 @@
                                             </TextBlock.Style>
                                         </TextBlock>
                                         <ComboBox Name="BehaviorComboBox"
+                                                  Width="105"
                                                   SelectedIndex="{Binding Mode=OneWay, Converter={StaticResource notifyIconBehaviorConverter}}"
                                                   SelectionChanged="BehaviorComboBox_SelectionChanged"
                                                   Visibility="Collapsed">

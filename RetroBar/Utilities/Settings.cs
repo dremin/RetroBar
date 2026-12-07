@@ -495,6 +495,31 @@ namespace RetroBar.Utilities
           get => _allowAlternateMaximizedAppearance;
           set => Set(ref _allowAlternateMaximizedAppearance, value);
         }
+
+        // Order taskbar buttons by the user's Windows taskbar pin order instead of
+        // the order in which windows were opened.
+        private bool _preservePinnedTaskOrder = false;
+        public bool PreservePinnedTaskOrder
+        {
+            get => _preservePinnedTaskOrder;
+            set => Set(ref _preservePinnedTaskOrder, value);
+        }
+
+        // Text shown on the Start button. Empty means "use the text from the theme".
+        private string _startButtonText = string.Empty;
+        public string StartButtonText
+        {
+            get => _startButtonText ?? string.Empty;
+            set => Set(ref _startButtonText, value ?? string.Empty);
+        }
+
+        // Visual theme for menus and dialogs (the taskbar itself keeps using the RetroBar theme).
+        private DialogThemeOption _dialogTheme = DialogThemeOption.Dark;
+        public DialogThemeOption DialogTheme
+        {
+            get => _dialogTheme;
+            set => SetEnum(ref _dialogTheme, value);
+        }
         #endregion
         
         #region Old Properties
@@ -587,6 +612,12 @@ namespace RetroBar.Utilities
         AlwaysHide,
         AlwaysShow,
         Remove
+    }
+
+    public enum DialogThemeOption
+    {
+        System,
+        Dark
     }
     #endregion
 

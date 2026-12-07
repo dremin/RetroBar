@@ -60,6 +60,36 @@ namespace RetroBar.Controls
                 {
                     closeFloatingStart();
                 }
+
+                UpdateStartLabelText();
+            }
+            else if (e.PropertyName == nameof(Settings.StartButtonText))
+            {
+                UpdateStartLabelText();
+            }
+        }
+
+        /// <summary>
+        /// Applies the user configured Start button text. An empty setting means
+        /// "use whatever the current theme defines", so the local value is cleared
+        /// and the theme's style setter takes over again.
+        /// </summary>
+        private void UpdateStartLabelText()
+        {
+            if (StartLabel == null)
+            {
+                return;
+            }
+
+            string text = Settings.Instance.StartButtonText;
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                StartLabel.ClearValue(TextBlock.TextProperty);
+            }
+            else
+            {
+                StartLabel.Text = text;
             }
         }
 
@@ -128,6 +158,8 @@ namespace RetroBar.Controls
             StartMenuMonitor.StartMenuVisibilityChanged += AppVisibilityHelper_StartMenuVisibilityChanged;
 
             Settings.Instance.PropertyChanged += Settings_PropertyChanged;
+
+            UpdateStartLabelText();
 
             dragHandler = new DelayedActivationHandler(() =>
             {

@@ -1,0 +1,798 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/RetroBar;component/Styles/DialogCommon.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!--
+        Dark palette for RetroBar's WPF dialogs.
+
+        The dialogs are pure WPF, so a system-wide dark mode (or a Windhawk theme
+        mod hooking Win32/WPF drawing) can leave them with mismatched colours.
+        Everything here is explicit, so the dialogs look the same no matter what
+        the rest of the system is doing. The taskbar itself is untouched: this
+        dictionary is only merged into the dialog windows.
+    -->
+
+    <SolidColorBrush x:Key="DialogWindowBackground" Color="#FF1F1F1F" />
+    <SolidColorBrush x:Key="DialogWindowForeground" Color="#FFF0F0F0" />
+    <SolidColorBrush x:Key="DialogControlBackground" Color="#FF2B2B2B" />
+    <SolidColorBrush x:Key="DialogControlForeground" Color="#FFF0F0F0" />
+    <SolidColorBrush x:Key="DialogControlBorder" Color="#FF3E3E3E" />
+    <SolidColorBrush x:Key="DialogControlBorderHover" Color="#FF5C5C5C" />
+    <SolidColorBrush x:Key="DialogControlPressed" Color="#FF212121" />
+    <SolidColorBrush x:Key="DialogPanelBackground" Color="#FF252525" />
+    <SolidColorBrush x:Key="DialogDisabledForeground" Color="#FF8C8C8C" />
+    <SolidColorBrush x:Key="DialogAccentBackground" Color="#FF2D5B88" />
+    <SolidColorBrush x:Key="DialogAccentForeground" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="DialogListHeaderBackground" Color="#FF2A2A2A" />
+    <SolidColorBrush x:Key="DialogScrollBarThumb" Color="#FF4D4D4D" />
+    <SolidColorBrush x:Key="DialogScrollBarThumbHover" Color="#FF6E6E6E" />
+    <SolidColorBrush x:Key="DialogHyperlinkForeground" Color="#FF6CB4FF" />
+
+    <!-- ===================== Templates ===================== -->
+
+    <ControlTemplate x:Key="DialogDarkButtonTemplate"
+                     TargetType="{x:Type Button}">
+        <Border x:Name="Bd"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{DynamicResource DialogControlBorder}"
+                BorderThickness="1"
+                CornerRadius="3"
+                SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="BorderBrush"
+                        Value="{DynamicResource DialogControlBorderHover}" />
+            </Trigger>
+            <Trigger Property="IsPressed"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogControlPressed}" />
+            </Trigger>
+            <Trigger Property="IsDefaulted"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="BorderBrush"
+                        Value="{DynamicResource DialogAccentBackground}" />
+            </Trigger>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogDisabledForeground}" />
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogPanelBackground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkCheckBoxTemplate"
+                     TargetType="{x:Type CheckBox}">
+        <Grid Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="Box"
+                    Width="13"
+                    Height="13"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource DialogControlBackground}"
+                    BorderBrush="{DynamicResource DialogControlBorderHover}"
+                    BorderThickness="1"
+                    CornerRadius="2"
+                    SnapsToDevicePixels="True">
+                <Path x:Name="CheckMark"
+                      Margin="2"
+                      Data="M 0,3.5 L 3,6.5 L 8,0.5"
+                      Stroke="{DynamicResource DialogAccentForeground}"
+                      StrokeThickness="1.6"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"
+                      StrokeLineJoin="Round"
+                      Visibility="Collapsed" />
+            </Border>
+            <ContentPresenter Grid.Column="1"
+                              Margin="4,0,0,0"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked"
+                     Value="True">
+                <Setter TargetName="CheckMark"
+                        Property="Visibility"
+                        Value="Visible" />
+                <Setter TargetName="Box"
+                        Property="Background"
+                        Value="{DynamicResource DialogAccentBackground}" />
+                <Setter TargetName="Box"
+                        Property="BorderBrush"
+                        Value="{DynamicResource DialogAccentBackground}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter TargetName="Box"
+                        Property="BorderBrush"
+                        Value="{DynamicResource DialogAccentBackground}" />
+            </Trigger>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogDisabledForeground}" />
+                <Setter TargetName="Box"
+                        Property="Opacity"
+                        Value="0.5" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkComboBoxTemplate"
+                     TargetType="{x:Type ComboBox}">
+        <Grid x:Name="Root">
+            <ToggleButton x:Name="ToggleButton"
+                          Focusable="False"
+                          ClickMode="Press"
+                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                <ToggleButton.Template>
+                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                        <Border x:Name="Bd"
+                                Background="{DynamicResource DialogControlBackground}"
+                                BorderBrush="{DynamicResource DialogControlBorder}"
+                                BorderThickness="1"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="True">
+                            <Path Width="8"
+                                  Height="4"
+                                  Margin="0,0,6,0"
+                                  HorizontalAlignment="Right"
+                                  VerticalAlignment="Center"
+                                  Data="M 0,0 L 4,4 L 8,0 Z"
+                                  Fill="{DynamicResource DialogControlForeground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource DialogControlBorderHover}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked"
+                                     Value="True">
+                                <Setter TargetName="Bd"
+                                        Property="BorderBrush"
+                                        Value="{DynamicResource DialogAccentBackground}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </ToggleButton.Template>
+            </ToggleButton>
+            <ContentPresenter x:Name="ContentSite"
+                              Margin="5,0,22,0"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Center"
+                              IsHitTestVisible="False"
+                              Content="{TemplateBinding SelectionBoxItem}"
+                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" />
+            <Popup x:Name="PART_Popup"
+                   AllowsTransparency="True"
+                   Focusable="False"
+                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                   Placement="Bottom"
+                   PopupAnimation="Fade">
+                <Border x:Name="DropDown"
+                        MinWidth="{TemplateBinding ActualWidth}"
+                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                        Margin="0,1,0,0"
+                        Background="{DynamicResource DialogControlBackground}"
+                        BorderBrush="{DynamicResource DialogControlBorder}"
+                        BorderThickness="1"
+                        Padding="1">
+                    <ScrollViewer SnapsToDevicePixels="True">
+                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogDisabledForeground}" />
+                <Setter TargetName="ContentSite"
+                        Property="Opacity"
+                        Value="0.6" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkComboBoxItemTemplate"
+                     TargetType="{x:Type ComboBoxItem}">
+        <Border x:Name="Bd"
+                Background="Transparent"
+                Padding="{TemplateBinding Padding}"
+                SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="Left"
+                              VerticalAlignment="Center"
+                              ContentSource="Content" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogAccentBackground}" />
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogAccentForeground}" />
+            </Trigger>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogDisabledForeground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkTextBoxTemplate"
+                     TargetType="{x:Type TextBox}">
+        <Border x:Name="Bd"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{DynamicResource DialogControlBorder}"
+                BorderThickness="1"
+                CornerRadius="3"
+                SnapsToDevicePixels="True">
+            <ScrollViewer x:Name="PART_ContentHost"
+                          Margin="{TemplateBinding Padding}"
+                          VerticalAlignment="Center"
+                          Focusable="False"
+                          HorizontalScrollBarVisibility="Hidden"
+                          VerticalScrollBarVisibility="Hidden" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="BorderBrush"
+                        Value="{DynamicResource DialogAccentBackground}" />
+            </Trigger>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogDisabledForeground}" />
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogPanelBackground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="DialogDarkSliderDecreaseStyle"
+           TargetType="{x:Type RepeatButton}">
+        <Setter Property="Focusable"
+                Value="False" />
+        <Setter Property="IsTabStop"
+                Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RepeatButton}">
+                    <Border x:Name="Bar"
+                            Height="4"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource DialogAccentBackground}"
+                            CornerRadius="2" />
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType={x:Type Slider}}}"
+                                     Value="Vertical">
+                            <Setter TargetName="Bar"
+                                    Property="Height"
+                                    Value="Auto" />
+                            <Setter TargetName="Bar"
+                                    Property="Width"
+                                    Value="4" />
+                            <Setter TargetName="Bar"
+                                    Property="HorizontalAlignment"
+                                    Value="Center" />
+                            <Setter TargetName="Bar"
+                                    Property="VerticalAlignment"
+                                    Value="Stretch" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DialogDarkSliderIncreaseStyle"
+           TargetType="{x:Type RepeatButton}">
+        <Setter Property="Focusable"
+                Value="False" />
+        <Setter Property="IsTabStop"
+                Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RepeatButton}">
+                    <Border x:Name="Bar"
+                            Height="4"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource DialogControlBorder}"
+                            CornerRadius="2" />
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType={x:Type Slider}}}"
+                                     Value="Vertical">
+                            <Setter TargetName="Bar"
+                                    Property="Height"
+                                    Value="Auto" />
+                            <Setter TargetName="Bar"
+                                    Property="Width"
+                                    Value="4" />
+                            <Setter TargetName="Bar"
+                                    Property="HorizontalAlignment"
+                                    Value="Center" />
+                            <Setter TargetName="Bar"
+                                    Property="VerticalAlignment"
+                                    Value="Stretch" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="DialogDarkSliderThumbStyle"
+           TargetType="{x:Type Thumb}">
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter Property="Opacity"
+                        Value="0.85" />
+            </Trigger>
+        </Style.Triggers>
+        <Setter Property="OverridesDefaultStyle"
+                Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border Background="{DynamicResource DialogAccentBackground}"
+                            BorderBrush="{DynamicResource DialogWindowBackground}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="DialogDarkSliderTemplate"
+                     TargetType="{x:Type Slider}">
+        <Grid x:Name="SliderRoot"
+              Background="Transparent"
+              SnapsToDevicePixels="True">
+            <Track x:Name="PART_Track">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Command="{x:Static Slider.DecreaseLarge}"
+                                  Style="{StaticResource DialogDarkSliderDecreaseStyle}" />
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Width="11"
+                           Height="19"
+                           Style="{StaticResource DialogDarkSliderThumbStyle}" />
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Command="{x:Static Slider.IncreaseLarge}"
+                                  Style="{StaticResource DialogDarkSliderIncreaseStyle}" />
+                </Track.IncreaseRepeatButton>
+            </Track>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Orientation"
+                     Value="Vertical">
+                <Setter TargetName="PART_Track"
+                        Property="IsDirectionReversed"
+                        Value="True" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkGroupBoxTemplate"
+                     TargetType="{x:Type GroupBox}">
+        <Border Background="Transparent"
+                BorderBrush="{DynamicResource DialogControlBorder}"
+                BorderThickness="1"
+                CornerRadius="3"
+                Padding="2"
+                SnapsToDevicePixels="True">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <ContentPresenter Grid.Row="0"
+                                  Margin="4,4,4,2"
+                                  ContentSource="Header"
+                                  TextElement.FontWeight="Bold"
+                                  TextElement.Foreground="{DynamicResource DialogWindowForeground}"
+                                  RecognizesAccessKey="True" />
+                <ContentPresenter Grid.Row="1"
+                                  Margin="{TemplateBinding Padding}"
+                                  SnapsToDevicePixels="True" />
+            </Grid>
+        </Border>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkTabItemTemplate"
+                     TargetType="{x:Type TabItem}">
+        <Border x:Name="Bd"
+                Margin="0,0,2,0"
+                Padding="10,4"
+                Background="Transparent"
+                BorderBrush="Transparent"
+                BorderThickness="1,1,1,0"
+                CornerRadius="3,3,0,0"
+                SnapsToDevicePixels="True">
+            <ContentPresenter x:Name="ContentSite"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              ContentSource="Header"
+                              RecognizesAccessKey="True" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogControlBackground}" />
+                <Setter TargetName="Bd"
+                        Property="BorderBrush"
+                        Value="{DynamicResource DialogControlBorder}" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsSelected"
+                               Value="False" />
+                    <Condition Property="IsMouseOver"
+                               Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogPanelBackground}" />
+            </MultiTrigger>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogDisabledForeground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkTabControlTemplate"
+                     TargetType="{x:Type TabControl}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TabPanel Grid.Row="0"
+                      Margin="2,0,0,0"
+                      IsItemsHost="True"
+                      KeyboardNavigation.TabIndex="1"
+                      Panel.ZIndex="1" />
+            <Border Grid.Row="1"
+                    Background="Transparent"
+                    BorderBrush="{DynamicResource DialogControlBorder}"
+                    BorderThickness="1"
+                    CornerRadius="0,3,3,3"
+                    Padding="0">
+                <ContentPresenter x:Name="PART_SelectedContentHost"
+                                  Margin="0"
+                                  ContentSource="SelectedContent"
+                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </Border>
+        </Grid>
+    </ControlTemplate>
+
+    <Style x:Key="DialogDarkScrollBarThumbStyle"
+           TargetType="{x:Type Thumb}">
+        <Setter Property="OverridesDefaultStyle"
+                Value="True" />
+        <Setter Property="MinHeight"
+                Value="18" />
+        <Setter Property="MinWidth"
+                Value="18" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border x:Name="Bd"
+                            Margin="2"
+                            Background="{DynamicResource DialogScrollBarThumb}"
+                            CornerRadius="4" />
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter TargetName="Bd"
+                                    Property="Background"
+                                    Value="{DynamicResource DialogScrollBarThumbHover}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="DialogDarkScrollBarTemplate"
+                     TargetType="{x:Type ScrollBar}">
+        <Grid Width="12"
+              Background="{DynamicResource DialogControlBackground}">
+            <Track x:Name="PART_Track"
+                   IsDirectionReversed="True">
+                <Track.DecreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageUpCommand"
+                                  Focusable="False"
+                                  IsTabStop="False"
+                                  Opacity="0" />
+                </Track.DecreaseRepeatButton>
+                <Track.Thumb>
+                    <Thumb Style="{StaticResource DialogDarkScrollBarThumbStyle}" />
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                    <RepeatButton Command="ScrollBar.PageDownCommand"
+                                  Focusable="False"
+                                  IsTabStop="False"
+                                  Opacity="0" />
+                </Track.IncreaseRepeatButton>
+            </Track>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Orientation"
+                     Value="Horizontal">
+                <Setter Property="Width"
+                        Value="Auto" />
+                <Setter Property="Height"
+                        Value="12" />
+                <Setter TargetName="PART_Track"
+                        Property="IsDirectionReversed"
+                        Value="False" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkListViewItemTemplate"
+                     TargetType="{x:Type ListViewItem}">
+        <Border x:Name="Bd"
+                Margin="0,0,0,1"
+                Padding="{TemplateBinding Padding}"
+                Background="Transparent"
+                SnapsToDevicePixels="True">
+            <GridViewRowPresenter Content="{TemplateBinding Content}"
+                                  Columns="{TemplateBinding GridView.ColumnCollection}" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogPanelBackground}" />
+            </Trigger>
+            <Trigger Property="IsSelected"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogAccentBackground}" />
+                <Setter Property="Foreground"
+                        Value="{DynamicResource DialogAccentForeground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DialogDarkGridViewColumnHeaderTemplate"
+                     TargetType="{x:Type GridViewColumnHeader}">
+        <Border x:Name="Bd"
+                Padding="4,3"
+                Background="{DynamicResource DialogListHeaderBackground}"
+                BorderBrush="{DynamicResource DialogControlBorder}"
+                BorderThickness="0,0,1,1"
+                SnapsToDevicePixels="True">
+            <ContentPresenter HorizontalAlignment="Left"
+                              VerticalAlignment="Center"
+                              RecognizesAccessKey="True" />
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource DialogPanelBackground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- ===================== Implicit styles ===================== -->
+
+    <Style TargetType="{x:Type TextBlock}"
+           BasedOn="{StaticResource DialogTextBlockStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+    </Style>
+
+    <Style TargetType="{x:Type Label}"
+           BasedOn="{StaticResource DialogLabelStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+    </Style>
+
+    <Style TargetType="{x:Type Button}"
+           BasedOn="{StaticResource DialogButtonStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="Background"
+                Value="{DynamicResource DialogControlBackground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkButtonTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type CheckBox}"
+           BasedOn="{StaticResource DialogCheckBoxStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkCheckBoxTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type ComboBox}"
+           BasedOn="{StaticResource DialogComboBoxStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="Background"
+                Value="{DynamicResource DialogControlBackground}" />
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource DialogControlBorder}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkComboBoxTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type ComboBoxItem}"
+           BasedOn="{StaticResource DialogComboBoxItemStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="Padding"
+                Value="5,3" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkComboBoxItemTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type TextBox}"
+           BasedOn="{StaticResource DialogTextBoxStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="Background"
+                Value="{DynamicResource DialogControlBackground}" />
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource DialogControlBorder}" />
+        <Setter Property="CaretBrush"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="SelectionBrush"
+                Value="{DynamicResource DialogAccentBackground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkTextBoxTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type GroupBox}"
+           BasedOn="{StaticResource DialogGroupBoxStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkGroupBoxTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type Slider}"
+           BasedOn="{StaticResource DialogSliderStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkSliderTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type TabControl}">
+        <Setter Property="Background"
+                Value="{DynamicResource DialogWindowBackground}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkTabControlTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type TabItem}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkTabItemTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type ScrollBar}">
+        <Setter Property="Background"
+                Value="{DynamicResource DialogControlBackground}" />
+        <Setter Property="Width"
+                Value="12" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkScrollBarTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type ListView}">
+        <Setter Property="Background"
+                Value="{DynamicResource DialogControlBackground}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource DialogControlBorder}" />
+        <Setter Property="BorderThickness"
+                Value="1" />
+    </Style>
+
+    <Style TargetType="{x:Type ListViewItem}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="Padding"
+                Value="3,2" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkListViewItemTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type GridViewColumnHeader}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogWindowForeground}" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkGridViewColumnHeaderTemplate}" />
+    </Style>
+
+    <Style x:Key="IconButton"
+           TargetType="{x:Type Button}"
+           BasedOn="{StaticResource DialogButtonStyle}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource DialogControlForeground}" />
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="BorderBrush"
+                Value="Transparent" />
+        <Setter Property="Template"
+                Value="{StaticResource DialogDarkButtonTemplate}" />
+        <Setter Property="Padding"
+                Value="3" />
+        <Setter Property="MinHeight"
+                Value="0" />
+        <Setter Property="MinWidth"
+                Value="0" />
+        <Style.Triggers>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsMouseOver"
+                               Value="False" />
+                    <Condition Property="IsPressed"
+                               Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderBrush"
+                        Value="Transparent" />
+                <Setter Property="Background"
+                        Value="Transparent" />
+            </MultiTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="{x:Type Hyperlink}"
+           BasedOn="{StaticResource DialogHyperlinkStyle}">
+        <Setter Property="TextDecorations"
+                Value="Underline" />
+    </Style>
+
+</ResourceDictionary>

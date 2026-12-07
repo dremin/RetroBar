@@ -184,6 +184,21 @@
     <s:String x:Key="ime_conversion_none">N_o Conversion</s:String>
     <s:String x:Key="input_switcher_item_format">{0} — {1}</s:String>
 
+    <s:String x:Key="preserve_pin_order">Preserve original taskbar _pin order</s:String>
+    <s:String x:Key="preserve_pin_order_tip">Orders taskbar buttons by the pin order of your Windows taskbar: pinned apps first (in their pinned order), followed by other running windows.</s:String>
+    <s:String x:Key="start_button_heading">Start button</s:String>
+    <s:String x:Key="start_button_text">Start button _text:</s:String>
+    <s:String x:Key="start_button_text_tip">Leave empty to use the text defined by the current theme.</s:String>
+    <s:String x:Key="start_button_text_reset">Reset</s:String>
+    <s:String x:Key="dialogs_heading">Menus and dialogs</s:String>
+    <s:String x:Key="dialog_theme">_Theme:</s:String>
+    <s:String x:Key="dialog_theme_tip">Colour theme for RetroBar's context menus, the Properties window and other dialogs. The taskbar itself keeps using the selected RetroBar theme.</s:String>
+    <x:Array x:Key="dialog_theme_values" Type="s:String">
+        <s:String>Follow the RetroBar theme (light)</s:String>
+        <s:String>Dark</s:String>
+    </x:Array>
+    <s:String x:Key="custom_start_button_text">Start button text</s:String>
+
     <!-- Items below are settings, and should always be in English -->
     <FlowDirection x:Key="flow_direction">LeftToRight</FlowDirection>
     <FontFamily x:Key="start_text_xp_font_family">Franklin Gothic</FontFamily>

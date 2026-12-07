@@ -19,6 +19,7 @@
             <Image Grid.Column="0"
                    Style="{DynamicResource StartIcon}" />
             <TextBlock Grid.Column="1"
+                       x:Name="StartLabel"
                        Style="{DynamicResource StartLabel}" />
         </Grid>
     </ToggleButton>

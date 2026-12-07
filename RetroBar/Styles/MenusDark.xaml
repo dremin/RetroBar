@@ -1,0 +1,229 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Dark styling for RetroBar's WPF context menus.
+
+        Context menus are transient popups outside the taskbar visual tree, so they
+        can be styled globally without touching the taskbar itself. The palette is
+        fully explicit: no SystemColors are involved, which keeps the menus legible
+        even when Windows dark mode or a Windhawk dark theme mod is active.
+    -->
+
+    <SolidColorBrush x:Key="MenuBackgroundBrush" Color="#FF202020" />
+    <SolidColorBrush x:Key="MenuForegroundBrush" Color="#FFF0F0F0" />
+    <SolidColorBrush x:Key="MenuBorderBrush" Color="#FF3E3E3E" />
+    <SolidColorBrush x:Key="MenuHighlightBrush" Color="#FF2D5B88" />
+    <SolidColorBrush x:Key="MenuHighlightForegroundBrush" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="MenuDisabledForeground" Color="#FF8C8C8C" />
+    <SolidColorBrush x:Key="MenuSeparatorBrush" Color="#FF3E3E3E" />
+    <SolidColorBrush x:Key="MenuCheckGlyphBrush" Color="#FFF0F0F0" />
+
+    <ControlTemplate x:Key="DarkMenuItemTemplate"
+                     TargetType="{x:Type MenuItem}">
+        <Grid SnapsToDevicePixels="True">
+            <Border x:Name="Bd"
+                    Padding="{TemplateBinding Padding}"
+                    Background="Transparent"
+                    SnapsToDevicePixels="True">
+                <Grid Margin="2,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="22"
+                                          MinWidth="22"
+                                          SharedSizeGroup="MenuIconColumn" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto"
+                                          SharedSizeGroup="MenuGestureColumn" />
+                        <ColumnDefinition Width="Auto"
+                                          MinWidth="14" />
+                    </Grid.ColumnDefinitions>
+                    <ContentPresenter x:Name="Icon"
+                                      Grid.Column="0"
+                                      Width="16"
+                                      Height="16"
+                                      Margin="4,0,0,0"
+                                      HorizontalAlignment="Left"
+                                      VerticalAlignment="Center"
+                                      ContentSource="Icon"
+                                      SnapsToDevicePixels="True" />
+                    <Path x:Name="CheckMark"
+                          Grid.Column="0"
+                          Margin="7,0,0,0"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Center"
+                          Data="M 0,4 L 3,7 L 8,1"
+                          Stroke="{DynamicResource MenuCheckGlyphBrush}"
+                          StrokeThickness="1.6"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round"
+                          Visibility="Collapsed" />
+                    <ContentPresenter Grid.Column="1"
+                                      Margin="4,0,10,0"
+                                      VerticalAlignment="Center"
+                                      ContentSource="Header"
+                                      RecognizesAccessKey="True"
+                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    <TextBlock Grid.Column="2"
+                               Margin="0,0,10,0"
+                               VerticalAlignment="Center"
+                               Foreground="{DynamicResource MenuDisabledForeground}"
+                               Text="{TemplateBinding InputGestureText}" />
+                    <Path x:Name="SubmenuArrow"
+                          Grid.Column="3"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          Data="M 0,0 L 0,8 L 4,4 Z"
+                          Fill="{DynamicResource MenuForegroundBrush}"
+                          Visibility="Collapsed" />
+                </Grid>
+            </Border>
+            <Popup x:Name="PART_Popup"
+                   AllowsTransparency="True"
+                   Focusable="False"
+                   HorizontalOffset="-2"
+                   IsOpen="{TemplateBinding IsSubmenuOpen}"
+                   Placement="Right"
+                   PopupAnimation="Fade">
+                <Border Margin="0,0,6,6"
+                        Padding="2"
+                        Background="{DynamicResource MenuBackgroundBrush}"
+                        BorderBrush="{DynamicResource MenuBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="3">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="6"
+                                          Opacity="0.45"
+                                          ShadowDepth="2"
+                                          Color="Black" />
+                    </Border.Effect>
+                    <ScrollViewer CanContentScroll="True">
+                        <ItemsPresenter Grid.IsSharedSizeScope="True"
+                                        KeyboardNavigation.DirectionalNavigation="Cycle" />
+                    </ScrollViewer>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Role"
+                     Value="SubmenuHeader">
+                <Setter TargetName="SubmenuArrow"
+                        Property="Visibility"
+                        Value="Visible" />
+            </Trigger>
+            <Trigger Property="Role"
+                     Value="TopLevelHeader">
+                <Setter TargetName="SubmenuArrow"
+                        Property="Visibility"
+                        Value="Visible" />
+            </Trigger>
+            <Trigger Property="FlowDirection"
+                     Value="RightToLeft">
+                <Setter TargetName="SubmenuArrow"
+                        Property="Data"
+                        Value="M 4,0 L 4,8 L 0,4 Z" />
+            </Trigger>
+            <Trigger Property="IsChecked"
+                     Value="True">
+                <Setter TargetName="CheckMark"
+                        Property="Visibility"
+                        Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsHighlighted"
+                     Value="True">
+                <Setter TargetName="Bd"
+                        Property="Background"
+                        Value="{DynamicResource MenuHighlightBrush}" />
+                <Setter Property="Foreground"
+                        Value="{DynamicResource MenuHighlightForegroundBrush}" />
+                <Setter TargetName="SubmenuArrow"
+                        Property="Fill"
+                        Value="{DynamicResource MenuHighlightForegroundBrush}" />
+                <Setter TargetName="CheckMark"
+                        Property="Stroke"
+                        Value="{DynamicResource MenuHighlightForegroundBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled"
+                     Value="False">
+                <Setter Property="Foreground"
+                        Value="{DynamicResource MenuDisabledForeground}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="DarkContextMenuTemplate"
+                     TargetType="{x:Type ContextMenu}">
+        <Border Margin="0,0,6,6"
+                Padding="2"
+                Background="{DynamicResource MenuBackgroundBrush}"
+                BorderBrush="{DynamicResource MenuBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="3"
+                SnapsToDevicePixels="True">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="6"
+                                  Opacity="0.45"
+                                  ShadowDepth="2"
+                                  Color="Black" />
+            </Border.Effect>
+            <ScrollViewer CanContentScroll="True">
+                <ItemsPresenter Grid.IsSharedSizeScope="True"
+                                KeyboardNavigation.DirectionalNavigation="Cycle" />
+            </ScrollViewer>
+        </Border>
+    </ControlTemplate>
+
+    <Style TargetType="{x:Type ContextMenu}">
+        <Setter Property="FontFamily"
+                Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FontSize"
+                Value="{DynamicResource GlobalFontSize}" />
+        <Setter Property="Foreground"
+                Value="{DynamicResource MenuForegroundBrush}" />
+        <Setter Property="Background"
+                Value="{DynamicResource MenuBackgroundBrush}" />
+        <Setter Property="BorderBrush"
+                Value="{DynamicResource MenuBorderBrush}" />
+        <Setter Property="HasDropShadow"
+                Value="True" />
+        <Setter Property="SnapsToDevicePixels"
+                Value="True" />
+        <Setter Property="OverridesDefaultStyle"
+                Value="True" />
+        <Setter Property="TextOptions.TextFormattingMode"
+                Value="Display" />
+        <Setter Property="Template"
+                Value="{StaticResource DarkContextMenuTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type MenuItem}">
+        <Setter Property="Foreground"
+                Value="{DynamicResource MenuForegroundBrush}" />
+        <Setter Property="Background"
+                Value="Transparent" />
+        <Setter Property="SnapsToDevicePixels"
+                Value="True" />
+        <Setter Property="OverridesDefaultStyle"
+                Value="True" />
+        <Setter Property="Padding"
+                Value="0" />
+        <Setter Property="Template"
+                Value="{StaticResource DarkMenuItemTemplate}" />
+    </Style>
+
+    <Style TargetType="{x:Type Separator}">
+        <Setter Property="OverridesDefaultStyle"
+                Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Separator}">
+                    <Border Height="1"
+                            Margin="26,3,6,3"
+                            Background="{DynamicResource MenuSeparatorBrush}"
+                            SnapsToDevicePixels="True" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
