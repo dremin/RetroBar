@@ -48,11 +48,34 @@ jobs:
       uses: dotnet/nbgv@v0.5.2
 
     - name: Publish app
-      run: dotnet publish -p:PublishProfile=$env:Profile -f $env:Framework -p:DebugType=None -p:DebugSymbols=false -p:PublishDir=$env:PublishDir
+      id: publish
+      continue-on-error: true
+      shell: pwsh
+      run: |
+        dotnet publish -p:PublishProfile=$env:Profile -f $env:Framework -p:DebugType=None -p:DebugSymbols=false -p:PublishDir=$env:PublishDir 2>&1 | Tee-Object -FilePath build.log
+        exit $LASTEXITCODE
       env:
         Profile: ${{ matrix.profile }}
         Framework: ${{ matrix.framework }}
         PublishDir: ${{ matrix.publishDir }}
+
+    - name: Report build failure
+      if: steps.publish.outcome == 'failure'
+      uses: actions/github-script@v9
+      with:
+        script: |
+          const fs = require('fs');
+          let log = '';
+          try { log = fs.readFileSync('build.log', 'utf8'); } catch (e) { log = 'no log available'; }
+          const lines = log.split(/\r?\n/);
+          const problems = lines.filter(l => /error |error:|Xaml|MC\d|warning CS/i.test(l));
+          const body = (problems.length ? problems.join('\n') : log.slice(-8000));
+          await github.rest.issues.create({
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            title: 'Build failure log',
+            body: '```\n' + body.slice(0, 60000) + '\n```'
+          });
 
     - name: Copy license
       run: cp DistLicense.txt ${{ matrix.publishDir }}License.txt
