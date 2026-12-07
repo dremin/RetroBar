@@ -263,21 +263,27 @@ namespace RetroBar.Utilities
 
         private static IEnumerable<string> GetMatchKeys(PinnedTaskbarItem item)
         {
-            if (!string.IsNullOrEmpty(item.TargetPath))
-            {
-                yield return item.TargetPath;
-
-                string fileName = Path.GetFileName(item.TargetPath);
-
-                if (!string.IsNullOrEmpty(fileName))
-                {
-                    yield return fileName;
-                }
-            }
-
+            // Packaged (UWP) pins are explorer.exe shortcuts with a shell:AppsFolder
+            // argument. Matching those by explorer.exe would make every File Explorer
+            // window look pinned, so only the AppUserModelID is used for them.
             if (!string.IsNullOrEmpty(item.AppUserModelId))
             {
                 yield return item.AppUserModelId;
+                yield break;
+            }
+
+            if (string.IsNullOrEmpty(item.TargetPath))
+            {
+                yield break;
+            }
+
+            yield return item.TargetPath;
+
+            string fileName = Path.GetFileName(item.TargetPath);
+
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                yield return fileName;
             }
         }
 

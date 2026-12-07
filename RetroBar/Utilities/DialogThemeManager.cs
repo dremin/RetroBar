@@ -1,3 +1,4 @@
+using ManagedShell.Common.Logging;
 using System;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -57,8 +58,16 @@ namespace RetroBar.Utilities
                 return;
             }
 
-            _darkMenus = new ResourceDictionary { Source = new Uri(DarkMenusUri, UriKind.Relative) };
-            dictionaries.Add(_darkMenus);
+            try
+            {
+                _darkMenus = new ResourceDictionary { Source = new Uri(DarkMenusUri, UriKind.Relative) };
+                dictionaries.Add(_darkMenus);
+            }
+            catch (Exception e)
+            {
+                _darkMenus = null;
+                ShellLogger.Error($"DialogThemeManager: Unable to load dark menu styles: {e.Message}");
+            }
         }
 
         /// <summary>
@@ -80,7 +89,14 @@ namespace RetroBar.Utilities
                 }
             }
 
-            window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri(DarkDialogsUri, UriKind.Relative) });
+            try
+            {
+                window.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri(DarkDialogsUri, UriKind.Relative) });
+            }
+            catch (Exception e)
+            {
+                ShellLogger.Error($"DialogThemeManager: Unable to load dark dialog styles: {e.Message}");
+            }
         }
 
         /// <summary>

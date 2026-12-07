@@ -171,7 +171,16 @@ namespace RetroBar.Controls
 
             taskOrderComparer ??= new TaskOrderComparer(Tasks);
             taskOrderComparer.RebuildSourceIndexes();
-            view.CustomSort = taskOrderComparer;
+
+            try
+            {
+                view.CustomSort = taskOrderComparer;
+            }
+            catch (InvalidOperationException e)
+            {
+                // Never let an ordering problem take the taskbar down.
+                ManagedShell.Common.Logging.ShellLogger.Error($"TaskList: Unable to apply pin order: {e.Message}");
+            }
         }
 
         private void PinnedTaskbarOrder_OrderChanged(object sender, EventArgs e)
