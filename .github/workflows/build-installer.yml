@@ -19,23 +19,28 @@ jobs:
           - profile: x64
             framework: net10.0-windows
             artifact: RetroBar 64-bit
-            publishDir: RetroBar/bin/Release/net10.0-windows/publish-x64/
+            publishDir: bin/Release/net10.0-windows/publish-x64/
+            artifactPath: RetroBar/bin/Release/net10.0-windows/publish-x64/
           - profile: x86
             framework: net10.0-windows
             artifact: RetroBar 32-bit
-            publishDir: RetroBar/bin/Release/net10.0-windows/publish-x86/
+            publishDir: bin/Release/net10.0-windows/publish-x86/
+            artifactPath: RetroBar/bin/Release/net10.0-windows/publish-x86/
           - profile: ARM64
             framework: net10.0-windows
             artifact: RetroBar ARM64
-            publishDir: RetroBar/bin/Release/net10.0-windows/publish-ARM64/
+            publishDir: bin/Release/net10.0-windows/publish-ARM64/
+            artifactPath: RetroBar/bin/Release/net10.0-windows/publish-ARM64/
           - profile: x64
             framework: net6.0-windows
             artifact: RetroBar 64-bit Win7-8
-            publishDir: RetroBar/bin/Release/net6.0-windows/publish-x64/
+            publishDir: bin/Release/net6.0-windows/publish-x64/
+            artifactPath: RetroBar/bin/Release/net6.0-windows/publish-x64/
           - profile: x86
             framework: net6.0-windows
             artifact: RetroBar 32-bit Win7-8
-            publishDir: RetroBar/bin/Release/net6.0-windows/publish-x86/
+            publishDir: bin/Release/net6.0-windows/publish-x86/
+            artifactPath: RetroBar/bin/Release/net6.0-windows/publish-x86/
     runs-on: windows-2025
 
     steps:
@@ -74,13 +79,13 @@ jobs:
         }
 
     - name: Copy license
-      run: cp DistLicense.txt ${{ matrix.publishDir }}License.txt
+      run: cp DistLicense.txt ${{ matrix.artifactPath }}License.txt
 
     - name: Upload build artifacts
       uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.artifact }}
-        path: ${{ matrix.publishDir }}
+        path: ${{ matrix.artifactPath }}
 
   installer:
     name: Installer
