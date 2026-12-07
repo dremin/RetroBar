@@ -8,6 +8,9 @@ on:
   push:
     branches: [ arena/26d7e306-retrobar ]
 
+permissions:
+  contents: write
+
 jobs:
 
   build:
@@ -171,3 +174,39 @@ jobs:
       with:
         name: RetroBar Portable
         path: RetroBar/portable/
+
+  release:
+    name: Attach to release
+    needs: [ installer, portable-zip ]
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Download installer
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar Installer
+        path: dist
+
+    - name: Download portable build
+      uses: actions/download-artifact@v8
+      with:
+        name: RetroBar Portable
+        path: portable
+
+    - name: Package portable build
+      run: |
+        cd portable && zip -qr ../dist/RetroBarPortable.zip .
+
+    - name: Publish release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: custom-build
+        name: RetroBar (custom build)
+        body: |
+          Ready to install build of the customized RetroBar fork.
+
+          * `RetroBarInstaller.exe` - installer (x64 / x86 / ARM64, Windows 7+)
+          * `RetroBarPortable.zip` - portable build
+        files: |
+          dist/RetroBarInstaller.exe
+          dist/RetroBarPortable.zip
