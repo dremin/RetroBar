@@ -1,0 +1,444 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Windows Vista Aero.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Windows 8.1 (Build 9600) Authentic 40px Flat Translucent Desktop Taskbar -->
+    <system:Double x:Key="TaskbarHeight">40</system:Double>
+    <system:Double x:Key="TaskbarRowHeight">40</system:Double>
+    <system:Double x:Key="TaskbarWidth">84</system:Double>
+    <system:Double x:Key="TaskButtonWidth">160</system:Double>
+    <system:Double x:Key="TaskButtonMinWidth">48</system:Double>
+    <system:Boolean x:Key="AllowsTransparency">True</system:Boolean>
+    <system:Boolean x:Key="AlternatesAppearanceWhenMaximized">True</system:Boolean>
+    <system:Boolean x:Key="UseFloatingStartButton">False</system:Boolean>
+    <system:Boolean x:Key="UseLargeIcons">True</system:Boolean>
+    <Thickness x:Key="TaskButtonMargin" Left="0" Top="0" Right="3" Bottom="0" />
+
+    <!-- Authentic Windows 8.1 Flat Translucent Dark Frosted Taskbar Brushes (Zero 3D Gloss) -->
+    <SolidColorBrush x:Key="TaskbarBackground" Color="#B0141922" />
+    <SolidColorBrush x:Key="TaskbarMaximizedBackground" Color="#E611161E" />
+    <SolidColorBrush x:Key="TaskbarVerticalBackground" Color="#B0141922" />
+    <SolidColorBrush x:Key="TaskbarMaximizedVerticalBackground" Color="#E611161E" />
+    <SolidColorBrush x:Key="TaskbarWindowBackground" Color="Transparent" />
+
+    <SolidColorBrush x:Key="TaskbarTopBorder" Color="#38FFFFFF" />
+    <SolidColorBrush x:Key="TaskbarTopInnerBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarBottomInnerBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarBottomBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarMaximizedTopBorder" Color="#28FFFFFF" />
+    <SolidColorBrush x:Key="TaskbarMaximizedTopInnerBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarMaximizedBottomInnerBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarMaximizedBottomBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarVerticalTopBorder" Color="#38FFFFFF" />
+    <SolidColorBrush x:Key="TaskbarVerticalTopInnerBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarVerticalBottomInnerBorder" Color="Transparent" />
+    <SolidColorBrush x:Key="TaskbarVerticalBottomBorder" Color="Transparent" />
+
+    <!-- Flat Sharp-Cornered Metro Thumbnail Flyout -->
+    <SolidColorBrush x:Key="TaskButtonThumbnailBackground" Color="#EB1B202A" />
+    <SolidColorBrush x:Key="TaskButtonThumbnailBorder" Color="#48FFFFFF" />
+    <SolidColorBrush x:Key="TaskButtonThumbnailInnerBorder" Color="Transparent" />
+
+    <!-- Clean Flat Taskbar Container (eliminates Vista's -2px negative ContentPresenter margin) -->
+    <Style TargetType="ContentControl" x:Key="Taskbar" BasedOn="{StaticResource Taskbar}">
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border x:Name="TaskbarOuterBorder"
+                            BorderThickness="0,1,0,0"
+                            BorderBrush="{DynamicResource TaskbarTopBorder}"
+                            Background="{DynamicResource TaskbarBackground}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter x:Name="Content" Margin="0" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Path=AppBarEdge, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                                     Value="Top">
+                            <Setter TargetName="TaskbarOuterBorder" Property="BorderThickness" Value="0,0,0,1" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Path=AppBarEdge, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                                     Value="Left">
+                            <Setter TargetName="TaskbarOuterBorder" Property="BorderThickness" Value="0,0,1,0" />
+                            <Setter TargetName="TaskbarOuterBorder" Property="Background" Value="{DynamicResource TaskbarVerticalBackground}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Path=AppBarEdge, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                                     Value="Right">
+                            <Setter TargetName="TaskbarOuterBorder" Property="BorderThickness" Value="1,0,0,0" />
+                            <Setter TargetName="TaskbarOuterBorder" Property="Background" Value="{DynamicResource TaskbarVerticalBackground}" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Authentic Windows 8.1 Update Flat Perspective 4-Pane Start Button
+         At rest: transparent background + pure white tilted 4-pane Windows 8.1 flag.
+         On hover/press: deep Metro charcoal-plum tile + bright Windows 8.1 Cyan (#00BCF2) flag. -->
+    <Style TargetType="ToggleButton" x:Key="StartButton">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Margin" Value="0,0,3,0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Bd" Background="Transparent" SnapsToDevicePixels="True">
+                        <Viewbox Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Canvas Width="24" Height="24">
+                                <Path x:Name="P1" Data="M 2,4.7 L 10.2,3.5 L 10.2,11.35 L 2,11.35 Z" Fill="#FFFFFF" />
+                                <Path x:Name="P2" Data="M 11.65,3.3 L 22,1.8 L 22,11.35 L 11.65,11.35 Z" Fill="#FFFFFF" />
+                                <Path x:Name="P3" Data="M 2,12.65 L 10.2,12.65 L 10.2,20.5 L 2,19.3 Z" Fill="#FFFFFF" />
+                                <Path x:Name="P4" Data="M 11.65,12.65 L 22,12.65 L 22,22.2 L 11.65,20.7 Z" Fill="#FFFFFF" />
+                            </Canvas>
+                        </Viewbox>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#E0171224" />
+                            <Setter TargetName="P1" Property="Fill" Value="#00BCF2" />
+                            <Setter TargetName="P2" Property="Fill" Value="#00BCF2" />
+                            <Setter TargetName="P3" Property="Fill" Value="#00BCF2" />
+                            <Setter TargetName="P4" Property="Fill" Value="#00BCF2" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="#F0100C1A" />
+                            <Setter TargetName="P1" Property="Fill" Value="#0098D4" />
+                            <Setter TargetName="P2" Property="Fill" Value="#0098D4" />
+                            <Setter TargetName="P3" Property="Fill" Value="#0098D4" />
+                            <Setter TargetName="P4" Property="Fill" Value="#0098D4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Orientation, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                         Value="Vertical">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="Height" Value="40" />
+                <Setter Property="HorizontalAlignment" Value="Stretch" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+                <Setter Property="Margin" Value="0,0,0,3" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Windows 8.1 Flat Sharp-Cornered Frosted Glass Taskbar App Tiles -->
+    <Style TargetType="Button" x:Key="TaskButton" BasedOn="{StaticResource TaskButton}">
+        <Setter Property="Margin" Value="{DynamicResource TaskButtonMargin}" />
+        <Setter Property="Height" Value="39" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="TileBd"
+                            Background="#1CFFFFFF"
+                            BorderBrush="#36FFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            Margin="0,1,0,1"
+                            Padding="8,0"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TileBd" Property="Background" Value="#34FFFFFF" />
+                            <Setter TargetName="TileBd" Property="BorderBrush" Value="#58FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="TileBd" Property="Background" Value="#28FFFFFF" />
+                            <Setter TargetName="TileBd" Property="BorderBrush" Value="#4AFFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button" x:Key="TaskButtonActive" BasedOn="{StaticResource TaskButton}">
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="TileBd"
+                            Background="#40FFFFFF"
+                            BorderBrush="#6AFFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            Margin="0,1,0,1"
+                            Padding="8,0"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TileBd" Property="Background" Value="#50FFFFFF" />
+                            <Setter TargetName="TileBd" Property="BorderBrush" Value="#82FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Button" x:Key="TaskButtonFlashing" BasedOn="{StaticResource TaskButton}">
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="#D9E06312"
+                            BorderBrush="#FFFF9E54"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            Margin="0,1,0,1"
+                            Padding="8,0"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Flat Metro Thumbnail Popup Frame -->
+    <Style TargetType="ContentControl" x:Key="TaskButtonThumbnail">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border BorderBrush="{DynamicResource TaskButtonThumbnailBorder}"
+                            BorderThickness="1"
+                            Background="{DynamicResource TaskButtonThumbnailBackground}"
+                            CornerRadius="0"
+                            Margin="4"
+                            Padding="6"
+                            Effect="{DynamicResource TaskButtonThumbnailShadow}">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Crisp 22px Superbar Icons & Clean White Labels -->
+    <Style TargetType="Image" x:Key="TaskIcon" BasedOn="{StaticResource TaskIcon}">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Margin" Value="0,0,7,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style TargetType="TextBlock" x:Key="TaskLabel" BasedOn="{StaticResource TaskLabel}">
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,2,0" />
+    </Style>
+
+    <!-- Hide Classic Dotted Gripper Next to Input Language -->
+    <Style TargetType="Thumb" x:Key="ToolbarThumb" BasedOn="{StaticResource ToolbarThumb}">
+        <Setter Property="Width" Value="0" />
+        <Setter Property="Height" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Visibility" Value="Collapsed" />
+    </Style>
+
+    <!-- Vertically Centered Input Language Indicator (ZH / ENG) -->
+    <Style TargetType="WrapPanel" x:Key="LanguageBar">
+        <Setter Property="Margin" Value="2,0,2,0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style TargetType="TextBlock" x:Key="InputLanguage" BasedOn="{StaticResource InputLanguage}">
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Margin" Value="4,0,4,0" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Flat Metro Quick Launch / InputLanguage Button -->
+    <Style TargetType="ItemsControl" x:Key="ToolbarItems" BasedOn="{StaticResource ToolbarItems}">
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style TargetType="Image" x:Key="ToolbarIcon" BasedOn="{StaticResource ToolbarIcon}">
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Margin" Value="4,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style TargetType="Button" x:Key="ToolbarButton" BasedOn="{StaticResource ToolbarButton}">
+        <Setter Property="Height" Value="39" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="TbBd" Background="Transparent" Padding="4,0" Margin="0,1,1,1" CornerRadius="0">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TbBd" Property="Background" Value="#26FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="TbBd" Property="Background" Value="#36FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Authentic Windows 8.1 Upward Tray Overflow Chevron (^) -->
+    <Style TargetType="ToggleButton" x:Key="TrayToggleButton">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Margin" Value="0,1,2,1" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="ChevronBd" Background="Transparent" CornerRadius="0">
+                        <Path x:Name="ChevronArrow"
+                              Data="M 0,5.2 L 4.5,0.7 L 9,5.2 L 7.8,6.4 L 4.5,3.1 L 1.2,6.4 Z"
+                              Fill="#E6FFFFFF"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              RenderTransformOrigin="0.5,0.5" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ChevronBd" Property="Background" Value="#26FFFFFF" />
+                            <Setter TargetName="ChevronArrow" Property="Fill" Value="#FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ChevronBd" Property="Background" Value="#38FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="ChevronArrow" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleY="-1" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="ToolTip" Value="{DynamicResource hide}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="False">
+                <Setter Property="ToolTip" Value="{DynamicResource show_hidden}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Centered System Tray Icons -->
+    <Style TargetType="GroupBox" x:Key="Tray">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupBox">
+                    <Border BorderThickness="0" Padding="2,0,0,0" Name="TrayBorder">
+                        <ContentPresenter Margin="0,0,2,0" VerticalAlignment="Center" Name="Content" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="Image" x:Key="NotifyIcon" BasedOn="{StaticResource NotifyIcon}">
+        <Setter Property="Margin" Value="4,0,4,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Authentic Windows 8.1 Two-Line Time + Date Clock -->
+    <Style TargetType="TextBlock" x:Key="Clock" BasedOn="{StaticResource Clock}">
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="Margin" Value="8,0,8,0" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="11.5" />
+    </Style>
+
+    <ControlTemplate TargetType="{x:Type UserControl}" x:Key="ClockTemplateKey">
+        <Border Background="Transparent" Padding="2,0">
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Path=Now, StringFormat=t, Mode=OneWay}"
+                           Style="{DynamicResource Clock}"
+                           Margin="8,0,8,0"
+                           Name="ClockText" />
+                <TextBlock Text="{Binding Path=Now, StringFormat=d, Mode=OneWay}"
+                           Style="{DynamicResource Clock}"
+                           Margin="8,0,8,1"
+                           Name="ClockVerticalDate" />
+            </StackPanel>
+        </Border>
+    </ControlTemplate>
+
+    <Style TargetType="Image" x:Key="ShowDesktopIcon">
+        <Setter Property="Visibility" Value="Collapsed" />
+    </Style>
+
+    <!-- Windows 8.1 Flat Far-Right / Bottom 8px Aero Peek Strip -->
+    <Style TargetType="ToggleButton" x:Key="ShowDesktopButton">
+        <Setter Property="Width" Value="8" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="PeekBd"
+                            BorderThickness="1,0,0,0"
+                            BorderBrush="#3CFFFFFF"
+                            Background="Transparent" />
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Path=Orientation, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                                     Value="Vertical">
+                            <Setter TargetName="PeekBd" Property="BorderThickness" Value="0,1,0,0" />
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PeekBd" Property="Background" Value="#2CFFFFFF" />
+                            <Setter TargetName="PeekBd" Property="BorderBrush" Value="#60FFFFFF" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="PeekBd" Property="Background" Value="#42FFFFFF" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=Orientation, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Window}}}"
+                         Value="Vertical">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="Height" Value="8" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>
