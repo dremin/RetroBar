@@ -3,13 +3,14 @@ using ManagedShell.AppBar;
 using ManagedShell.Common.Logging;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace RetroBar.Utilities
 {
     public class WindowManager : IDisposable
     {
-        private static object reopenLock = new object();
+        private static readonly object ReopenLock = new object();
 
         private bool _isSettingDisplays;
         private int _pendingDisplayEvents;
@@ -34,7 +35,7 @@ namespace RetroBar.Utilities
 
             _shellManager.ExplorerHelper.HideExplorerTaskbar = true;
 
-            openTaskbars();
+            OpenTaskbars();
 
             _explorerMonitor.ExplorerMonitorStart(this, _shellManager);
 
@@ -43,68 +44,155 @@ namespace RetroBar.Utilities
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Settings.ShowMultiMon))
+            if (e.PropertyName == nameof(Settings.ShowMultiMon) && AppBarScreen.FromAllScreens().Count > 1)
             {
-                // Update screen state in case it has changed since last checked
-                _screenState = AppBarScreen.FromAllScreens();
-
-                if (_screenState.Count < 2)
-                {
-                    return;
-                }
-
                 ReopenTaskbars();
             }
         }
 
         public void ReopenTaskbars()
         {
-            lock (reopenLock)
+            lock (ReopenLock)
             {
-                closeTaskbars();
-                openTaskbars();
+                CloseTaskbars();
+                OpenTaskbars();
             }
         }
 
         public void NotifyWorkAreaChange()
         {
             ShellLogger.Debug($"WindowManager: Work area change notification received");
-            handleDisplayChange();
+            HandleDisplayChange();
         }
 
         public void NotifyDisplayChange(ScreenSetupReason reason)
         {
             ShellLogger.Debug($"WindowManager: Display change notification received ({reason})");
-            handleDisplayChange();
+            HandleDisplayChange();
         }
 
-        private void handleDisplayChange()
+        private void HandleDisplayChange()
         {
-            _pendingDisplayEvents++;
+            lock (ReopenLock)
+            {
+                _pendingDisplayEvents++;
 
-            if (_isSettingDisplays)
+                if (_isSettingDisplays)
+                {
+                    return;
+                }
+
+                _isSettingDisplays = true;
+
+                try
+                {
+                    while (_pendingDisplayEvents > 0)
+                    {
+                        // Skip re-opening taskbars if the screens haven't changed
+                        ResetScreenCache();
+                        List<AppBarScreen> newScreens = AppBarScreen.FromAllScreens();
+                        if (!HaveDisplaysChanged(newScreens))
+                        {
+                            _pendingDisplayEvents--;
+                            continue;
+                        }
+
+                        // update our knowledge of the displays present
+                        _screenState = newScreens;
+
+                        ProcessDisplayChanges();
+
+                        _pendingDisplayEvents--;
+                    }
+                }
+                finally
+                {
+                    _isSettingDisplays = false;
+                    ShellLogger.Debug($"WindowManager: Finished processing display events");
+                }
+            }
+        }
+
+        private void ProcessDisplayChanges()
+        {
+            HashSet<string> openScreens = _taskbars.Select(t => t.Screen.DeviceName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            HashSet<string> sysScreens = _screenState.Select(s => s.DeviceName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            // abort if we have no screens or if we are removing all screens without adding new ones
+            if (sysScreens.Count == 0)
             {
                 return;
             }
 
-            _isSettingDisplays = true;
-
-            while (_pendingDisplayEvents > 0)
+            // In single-monitor mode, just use the primary screen and early-return
+            if (!Settings.Instance.ShowMultiMon)
             {
-                // Skip re-opening taskbars if the screens haven't changed
-                if (!haveDisplaysChanged())
+                if (_taskbars.Count > 0)
                 {
-                    _pendingDisplayEvents--;
-                    continue;
+                    ShellLogger.Debug($"WindowManager: Updating taskbar on primary screen");
+                    _taskbars[0].Screen = AppBarScreen.FromPrimaryScreen();
+                    _taskbars[0].UpdatePosition();
                 }
-
-                ReopenTaskbars();
-
-                _pendingDisplayEvents--;
+                else
+                {
+                    OpenTaskbar(AppBarScreen.FromPrimaryScreen());
+                }
+                return;
             }
 
-            _isSettingDisplays = false;
-            ShellLogger.Debug($"WindowManager: Finished processing display events");
+            // if we have the same screen names before and after, skip setup and just refresh with updated screen information
+            if (openScreens.SetEquals(sysScreens))
+            {
+                RefreshTaskbarScreens();
+                return;
+            }
+
+            // close windows associated with removed screens
+            ProcessRemovedScreens(openScreens.Except(sysScreens, StringComparer.OrdinalIgnoreCase).ToHashSet(StringComparer.OrdinalIgnoreCase));
+
+            // refresh existing window screen properties with updated screen information
+            RefreshTaskbarScreens();
+
+            // open windows on newly added screens
+            ProcessAddedScreens(sysScreens.Except(openScreens, StringComparer.OrdinalIgnoreCase).ToHashSet(StringComparer.OrdinalIgnoreCase));
+        }
+
+        private void RefreshTaskbarScreens()
+        {
+            foreach (var screen in _screenState)
+            {
+                if (GetMonitorTaskbar(screen.DeviceName) is Taskbar taskbar)
+                {
+                    ShellLogger.Debug($"WindowManager: Updating taskbar on screen {screen.DeviceName}");
+                    taskbar.Screen = screen;
+                    taskbar.UpdatePosition();
+                }
+            }
+        }
+
+        private void ProcessAddedScreens(HashSet<string> addedScreens)
+        {
+            foreach (var screen in _screenState)
+            {
+                if (addedScreens.Contains(screen.DeviceName))
+                {
+                    OpenTaskbar(screen);
+                }
+            }
+        }
+
+        private void ProcessRemovedScreens(HashSet<string> removedScreens)
+        {
+            foreach (var name in removedScreens)
+            {
+                if (GetMonitorTaskbar(name) is Taskbar taskbar)
+                {
+                    ShellLogger.Debug($"WindowManager: Closing taskbar from screen {taskbar.Screen.DeviceName}");
+                    taskbar.AllowClose = true;
+                    taskbar.Close();
+                    _taskbars.Remove(taskbar);
+                }
+            }
         }
 
         public bool IsValidHMonitor(IntPtr hMonitor)
@@ -133,6 +221,19 @@ namespace RetroBar.Utilities
             return null;
         }
 
+        public Taskbar GetMonitorTaskbar(string deviceName)
+        {
+            foreach (var taskbar in _taskbars)
+            {
+                if (string.Equals(taskbar.Screen.DeviceName, deviceName, StringComparison.OrdinalIgnoreCase))
+                {
+                    return taskbar;
+                }
+            }
+
+            return null;
+        }
+
         public Taskbar GetPrimaryTaskbar()
         {
             foreach (var taskbar in _taskbars)
@@ -146,7 +247,7 @@ namespace RetroBar.Utilities
             return null;
         }
 
-        private void closeTaskbars()
+        private void CloseTaskbars()
         {
             ShellLogger.Debug($"WindowManager: Closing all taskbars");
 
@@ -159,7 +260,7 @@ namespace RetroBar.Utilities
             _taskbars.Clear();
         }
 
-        private void openTaskbars()
+        private void OpenTaskbars()
         {
             _screenState = AppBarScreen.FromAllScreens();
 
@@ -169,16 +270,16 @@ namespace RetroBar.Utilities
             {
                 foreach (var screen in _screenState)
                 {
-                    openTaskbar(screen);
+                    OpenTaskbar(screen);
                 }
             }
             else
             {
-                openTaskbar(AppBarScreen.FromPrimaryScreen());
+                OpenTaskbar(AppBarScreen.FromPrimaryScreen());
             }
         }
 
-        private void openTaskbar(AppBarScreen screen)
+        private void OpenTaskbar(AppBarScreen screen)
         {
             ShellLogger.Debug($"WindowManager: Opening taskbar on screen {screen.DeviceName}");
             Taskbar taskbar = new Taskbar(this, _dictionaryManager, _shellManager, _startMenuMonitor, _updater, _hotkeyManager, screen, Settings.Instance.Edge, Settings.Instance.AutoHide ? AppBarMode.AutoHide : AppBarMode.Normal);
@@ -187,19 +288,15 @@ namespace RetroBar.Utilities
             _taskbars.Add(taskbar);
         }
 
-        private bool haveDisplaysChanged()
+        private bool HaveDisplaysChanged(List<AppBarScreen> newScreens)
         {
-            resetScreenCache();
-
-            var newScreens = AppBarScreen.FromAllScreens();
-
             if (_screenState.Count == newScreens.Count)
             {
                 bool same = true;
                 for (int i = 0; i < newScreens.Count; i++)
                 {
                     AppBarScreen current = newScreens[i];
-                    if (!(_screenState[i].Bounds == current.Bounds && _screenState[i].DeviceName == current.DeviceName && _screenState[i].Primary == current.Primary && _screenState[i].HMonitor == current.HMonitor))
+                    if (!(_screenState[i].Bounds == current.Bounds && string.Equals(_screenState[i].DeviceName, current.DeviceName, StringComparison.OrdinalIgnoreCase) && _screenState[i].Primary == current.Primary && _screenState[i].HMonitor == current.HMonitor))
                     {
                         same = false;
                         break;
@@ -216,7 +313,7 @@ namespace RetroBar.Utilities
             return true;
         }
 
-        private void resetScreenCache()
+        private void ResetScreenCache()
         {
             // use reflection to empty screens cache
             const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
