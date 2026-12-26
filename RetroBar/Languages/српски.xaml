@@ -68,7 +68,13 @@
         <s:String>Отвара модерни календар</s:String>
         <s:String>Отвара центар за обавештења</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Акција точкићем миша:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Ништа</s:String>
+        <s:String>Минимизирај/Врати прозор</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Сакриј _линију траке задатака када је аутоматски сакривена</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Дозволи алтернативни приказ док је прозор максимизован</s:String>
     <s:String x:Key="version">Верзија {0}</s:String>
     <s:String x:Key="visit_on_github">Посети RetroBar на GitHub-у</s:String>
     <s:String x:Key="taskbar_scale">Размера траке задатака</s:String>
@@ -92,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar ће прегазити Windows пречице за траку задатака. Чак иако је RetroBar затворен, пречице неће бити враћене док се не пријавите поново на Windows.</s:String>
     <s:String x:Key="allow_blur_behind">Дозволи _замућење иза провидне траке задатака</s:String>
     <s:String x:Key="ok_dialog">ОК</s:String>
+
+    <s:String x:Key="clock_format_help">Погледај доступне опције форматирања</s:String>
+    <s:String x:Key="clock_format_warning">Напомена: Прилагођен формат сата можда неће радити очекивано ако изабрана тема има свој формат.</s:String>
+    <s:String x:Key="override_clock_format">Прилагођен формат сата:</s:String>
+    <s:String x:Key="override_ampm_designators">Прилагођене ознаке:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Прилагоди обавештења</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar приказује иконице за активна и хитна обавештења, а неактивна сакрива. Можете да промените ово понашање за ставке на списку испод.</s:String>
