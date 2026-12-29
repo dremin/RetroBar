@@ -362,6 +362,11 @@ namespace RetroBar
 
         protected override void CustomClosing()
         {
+            if (!AllowClose)
+            {
+                return;
+            }
+
             if (_maximizedWindowTimer != null)
             {
                 _maximizedWindowTimer.Stop();
@@ -369,14 +374,11 @@ namespace RetroBar
                 _maximizedWindowTimer = null;
             }
 
-            if (AllowClose)
-            {
-                QuickLaunchToolbar.Visibility = Visibility.Collapsed;
+            QuickLaunchToolbar.Visibility = Visibility.Collapsed;
 
-                Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
-                _startMenuMonitor.StartMenuVisibilityChanged -= StartMenuMonitor_StartMenuVisibilityChanged;
-                _shellManager.TasksService.WindowActivated -= TasksService_WindowActivated;
-            }
+            Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
+            _startMenuMonitor.StartMenuVisibilityChanged -= StartMenuMonitor_StartMenuVisibilityChanged;
+            _shellManager.TasksService.WindowActivated -= TasksService_WindowActivated;
         }
 
         protected override void SetScreenProperties(ScreenSetupReason reason)
