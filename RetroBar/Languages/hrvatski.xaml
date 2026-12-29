@@ -11,13 +11,13 @@
     <s:String x:Key="clock_heading">Sat</s:String>
     <s:String x:Key="autostart">Auto_matski pokrenuti pri pokretanju</s:String>
     <s:String x:Key="language_text">Jez_ik:</s:String>
-    <s:String x:Key="language_tip">Odaberi jezik za korištenje.</s:String>
+    <s:String x:Key="language_tip">Odaberi jezik koji ćete koristiti.</s:String>
     <s:String x:Key="theme_text">_Teme:</s:String>
-    <s:String x:Key="theme_tip">Instaliraj teme u datoteki za teme.</s:String>
+    <s:String x:Key="theme_tip">Instaliraj teme u mapu za teme.</s:String>
     <s:String x:Key="location_text">_Položaj:</s:String>
     <s:String x:Key="location_tip">Promijenite položaj programske trake.</s:String>
     <x:Array x:Key="location_values" Type="s:String">
-        <s:String>Ljevo</s:String>
+        <s:String>Lijevo</s:String>
         <s:String>Vrh</s:String>
         <s:String>Desno</s:String>
         <s:String>Dno</s:String>
@@ -27,17 +27,17 @@
     <s:String x:Key="taskbar_width">_Širina programske trake:</s:String>
     <s:String x:Key="allow_font_smoothing">_Dopusti izglađivanje fonta</s:String>
     <s:String x:Key="allow_font_smoothing_menu">_Dopusti izglađivanje fonta u izbornicima</s:String>
-    <s:String x:Key="collapse_tray_icons">_Sakriji neaktivne ikone</s:String>
+    <s:String x:Key="collapse_tray_icons">_Sakrij neaktivne ikone</s:String>
     <s:String x:Key="customize">P_rilagodi...</s:String>
     <s:String x:Key="show_input_language">Prikaži raspored _tipkovnice</s:String>
     <s:String x:Key="show_clock">Prikaži sa_t</s:String>
     <s:String x:Key="show_multi_mon">Prikaži na _više zaslona</s:String>
-    <s:String x:Key="show_start_button_multi_mon">Prikaži _Start gumb na sve zaslone</s:String>
+    <s:String x:Key="show_start_button_multi_mon">Prikaži gumb _Start na svim zaslonima</s:String>
     <s:String x:Key="show_quick_launch">Prikaži _Brzo pokretanje</s:String>
     <s:String x:Key="select_location">_Odaberi lokaciju...</s:String>
-    <s:String x:Key="quick_launch_folder">Odaberi datoteku za brzo pokretanje</s:String>
+    <s:String x:Key="quick_launch_folder">Odaberi mapu za brzo pokretanje</s:String>
     <s:String x:Key="show_badges">Prikaži zna_čke</s:String>
-    <s:String x:Key="show_window_previews">Prikaži prikaz prozora(Umanjena _sličica)</s:String>
+    <s:String x:Key="show_window_previews">Prikaži prikaz prozora (Umanjena _sličica)</s:String>
     <s:String x:Key="use_software_rendering">_Koristi softversko renderanje</s:String>
     <s:String x:Key="add_show_desktop_button">Dodaj _gumb za radnu površinu</s:String>
     <s:String x:Key="enable_auto_hide">A_utomatski sakrij programsku traku</s:String>
@@ -47,8 +47,9 @@
     <x:Array x:Key="show_tasks_on_values" Type="s:String">
         <s:String>Sve programske trake</s:String>
         <s:String>Ista programska traka kao prozor</s:String>
-        <s:String>Ista programska traka kao prozor i primarna programska traka</s:String>
+        <s:String>Ista programska traka kao prozor i primarnoj</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">_Invertiraj ikonice sivog tona:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Po potrebi teme</s:String>
         <s:String>Uvijek</s:String>
@@ -67,7 +68,13 @@
         <s:String>Otvori moderni kalendar</s:String>
         <s:String>Otvori centar za obavijesti</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Akcija kotača _miša:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Ništa</s:String>
+        <s:String>Prikaži/sakrij prozor</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Sakrij _crtu programske trake dok je skrivena</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Dopusti drukčiji izg_led kad je prozor maksimiziran</s:String>
     <s:String x:Key="version">Verzija {0}</s:String>
     <s:String x:Key="visit_on_github">Posjete RetroBar na GitHubu</s:String>
     <s:String x:Key="taskbar_scale">Omjer programske trake</s:String>
@@ -77,7 +84,7 @@
     <s:String x:Key="debug_logging">Omogući _bilježenje</s:String>
     <s:String x:Key="check_for_updates">Provjeravaj za a_žuriranja</s:String>
     <s:String x:Key="show_exit_menu_item">Prikaži _Izlaznu opciju u kontekstnom izborniku</s:String>
-    <s:String x:Key="show_end_task_button">Prikaži opciju _Ugasi program u konteksnom izborniku</s:String>
+    <s:String x:Key="show_end_task_button">Prikaži opciju _Ugasi program u kontekstnom izborniku</s:String>
     <s:String x:Key="slide_taskbar_buttons">_Klizanje gumbova programske trake</s:String>
     <s:String x:Key="show_clock_seconds">_Prikaži sekunde na satu</s:String>
     <s:String x:Key="open_custom_themes_folder">Otvori mapu za prilagođene teme</s:String>
@@ -88,16 +95,23 @@
         <s:String>Otvori stavku Brzog pokretača</s:String>
     </x:Array>
     <s:String x:Key="hotkey_warning_title">RetroBar prečaci</s:String>
-    <s:String x:Key="hotkey_warning_text">RetroBar će nadjačati prečace Windows programske trake. Iako je RetroBar ugašen i neće se vratiti na Windowsove dok se ne odjavite i ponovno prijavite.</s:String>
+    <s:String x:Key="hotkey_warning_text">RetroBar će nadjačati prečace Windows programske trake. Čak i kada je RetroBar ugašen, prečaci se neće vratiti na zadane postavke sustava Windows dok se ne odjavite i ponovno prijavite.</s:String>
     <s:String x:Key="allow_blur_behind">Omogući _zamućenje iza prozirne programske trake</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
+    <s:String x:Key="clock_format_help">Prikaži dostupne opcije za formatiranje sata</s:String>
+    <s:String x:Key="clock_format_warning">Napomena: Prilagođeno formatiranje sata možda neće raditi kao očekivano ako vaša odabrana tema sadrži vlastiti posebni format.</s:String>
+    <s:String x:Key="override_clock_format">_Format prilagoženog sata:</s:String>
+    <s:String x:Key="override_ampm_designators">Prilagođene vremenske _oznake:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
+
     <s:String x:Key="customize_notifications">Prilagodi obavijesti</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar prikazuje ikone aktivnih i hitnih obavijesti, a sakriva neaktivne. Takvo ponašanje možete promijeniti za stavke na popisu.</s:String>
-    <s:String x:Key="customize_notifications_instruction">Odaberi savku, onda odaberite njezino obavjesno ponašanje:</s:String>
-    <s:String x:Key="hide_when_inactive">Sakriji kad je neaktivno</s:String>
-    <s:String x:Key="always_show">Uvjek prikaži</s:String>
-    <s:String x:Key="always_hide">Uvjek sakriji</s:String>
+    <s:String x:Key="customize_notifications_instruction">Odaberi stavku, onda odaberite njezino obavijesno ponašanje:</s:String>
+    <s:String x:Key="hide_when_inactive">Sakrij kad je neaktivno</s:String>
+    <s:String x:Key="always_show">Uvijek prikaži</s:String>
+    <s:String x:Key="always_hide">Uvijek sakrij</s:String>
     <s:String x:Key="remove">Ukloni</s:String>
     <s:String x:Key="name_heading">Naziv</s:String>
     <s:String x:Key="behavior_heading">Ponašanje</s:String>
@@ -110,7 +124,7 @@
     <s:String x:Key="start_button_tip_vista">Početak</s:String>
 
     <s:String x:Key="retrobar_title">RetroBar programska traka</s:String>
-    <s:String x:Key="toolbars">_Alatne take</s:String>
+    <s:String x:Key="toolbars">_Alatne trake</s:String>
     <s:String x:Key="quick_launch">_Brzo pokretanje</s:String>
     <s:String x:Key="new_toolbar">_Nove alatne trake...</s:String>
     <s:String x:Key="set_time">Podesi _Datum/Vrijeme</s:String>
@@ -122,12 +136,13 @@
     <s:String x:Key="undo_cascade">_Poništi kaskadno redanje</s:String>
     <s:String x:Key="undo_tile">_Poništi vodoravno/okomito redanje</s:String>
     <s:String x:Key="undo_minimize_all">_Poništi umanjenje svega</s:String>
-    <s:String x:Key="show_taskman_2k">_Uparvitelj zadataka...</s:String>
-    <s:String x:Key="show_taskman">_Uparvitelj zadataka</s:String>
-    <s:String x:Key="tray_properties">S_vojstava</s:String>
+    <s:String x:Key="show_taskman_2k">_Upravitelj zadataka...</s:String>
+    <s:String x:Key="show_taskman">_Upravitelj zadataka</s:String>
+    <s:String x:Key="tray_properties">S_vojstva</s:String>
     <s:String x:Key="update_available">_Ažuriranje dostupno...</s:String>
     <s:String x:Key="exit_retrobar">_Izađi iz RetroBara</s:String>
-    <s:String x:Key="customize_notifications_menu">Prilagod_i obavjesti...</s:String>
+    <s:String x:Key="restart_retrobar">Ponovno _pokreni RetroBar</s:String>
+    <s:String x:Key="customize_notifications_menu">Prilagod_i obavijesti...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Zaključaj programsku traku</s:String>
 
     <s:String x:Key="show_desktop_tip_95">Pojavi/vrati se na radnu površinu</s:String>
@@ -145,9 +160,9 @@
     <s:String x:Key="end_task">_Ugasi program</s:String>
 
     <s:String x:Key="show_hidden">Prikaži sakrivene ikone</s:String>
-    <s:String x:Key="hide">Sakriji</s:String>
+    <s:String x:Key="hide">Sakrij</s:String>
 
-    <s:String x:Key="open_folder">&amp;Otvori Datoteku</s:String>
+    <s:String x:Key="open_folder">&amp;Otvori mapu</s:String>
 
     <s:String x:Key="ime_input_tip_enabled">Pritisnite desni gumb miša za IME opcije</s:String>
     <s:String x:Key="ime_input_tip_disabled">IME onemogućen</s:String>
@@ -164,7 +179,8 @@
     <s:String x:Key="ime_input_key">Način _unosa</s:String>
     <s:String x:Key="ime_input_key_roma">_Romaji unos</s:String>
     <s:String x:Key="ime_input_key_kana">_Kana unos</s:String>
-    <s:String x:Key="ime_conversion">Način prijetvorbe</s:String>
+    <s:String x:Key="ime_conversion">Način pretvorbe</s:String>
     <s:String x:Key="ime_conversion_general">_Generalno</s:String>
-    <s:String x:Key="ime_conversion_none">_Bez prijetvorbe</s:String>
+    <s:String x:Key="ime_conversion_none">_Bez pretvorbe</s:String>
+    <s:String x:Key="input_switcher_item_format">{0} — {1}</s:String>
 </ResourceDictionary>
