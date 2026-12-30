@@ -2,185 +2,189 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:s="clr-namespace:System;assembly=mscorlib">
 
-    <s:String x:Key="retrobar_properties">Właściwości RetroBar</s:String>
-    <s:String x:Key="taskbar_tab">Pasek zadań</s:String>
-    <s:String x:Key="advanced_tab">Zaawansowane</s:String>
-    <s:String x:Key="taskbar_appearance">Wygląd paska zadań</s:String>
-    <s:String x:Key="notification_area">Obszar powiadomień</s:String>
-    <s:String x:Key="general_heading">Ogólne</s:String>
-    <s:String x:Key="clock_heading">Zegar</s:String>
-    <s:String x:Key="autostart">Uruchamiaj podczas startu systemu</s:String>
-    <s:String x:Key="language_text">_Język:</s:String>
-    <s:String x:Key="language_tip">Wybierz język.</s:String>
-    <s:String x:Key="theme_text">_Motyw:</s:String>
-    <s:String x:Key="theme_tip">Zainstaluj motywy w folderze Themes.</s:String>
-    <s:String x:Key="location_text">Lokalizacja:</s:String>
-    <s:String x:Key="location_tip">Zmień umiejscowienie paska zadań na ekranie.</s:String>
+    <s:String x:Key="retrobar_properties">RetroBar Properties</s:String>
+    <s:String x:Key="taskbar_tab">Taskbar</s:String>
+    <s:String x:Key="advanced_tab">Advanced</s:String>
+    <s:String x:Key="taskbar_appearance">Taskbar appearance</s:String>
+    <s:String x:Key="notification_area">Notification area</s:String>
+    <s:String x:Key="general_heading">General</s:String>
+    <s:String x:Key="clock_heading">Clock</s:String>
+    <s:String x:Key="autostart">Automatically start at _logon</s:String>
+    <s:String x:Key="language_text">Lan_guage:</s:String>
+    <s:String x:Key="language_tip">Select the language to use.</s:String>
+    <s:String x:Key="theme_text">_Theme:</s:String>
+    <s:String x:Key="theme_tip">Install themes in the Themes folder.</s:String>
+    <s:String x:Key="location_text">Locat_ion:</s:String>
+    <s:String x:Key="location_tip">Change the taskbar location on screen.</s:String>
     <x:Array x:Key="location_values" Type="s:String">
-        <s:String>Po lewej</s:String>
-        <s:String>Na górze</s:String>
-        <s:String>Po prawej</s:String>
-        <s:String>Na dole</s:String>
+        <s:String>Left</s:String>
+        <s:String>Top</s:String>
+        <s:String>Right</s:String>
+        <s:String>Bottom</s:String>
     </x:Array>
-    <s:String x:Key="rowcount_text">Liczba wierszy:</s:String>
-    <s:String x:Key="rowcount_tip">Liczba wierszy na pasku zadań, gdy jest on na górze lub na dole.</s:String>
-    <s:String x:Key="taskbar_width">Szerokość paska zadań:</s:String>
-    <s:String x:Key="allow_font_smoothing">_Zezwól na wygładzanie czcionek</s:String>
-    <s:String x:Key="allow_font_smoothing_menu">Zezwól na wygładzanie czcionek w _menu</s:String>
-    <s:String x:Key="collapse_tray_icons">Zwiń ikony w pasku powiadomień</s:String>
-    <s:String x:Key="customize">_Dostosuj...</s:String>
-    <s:String x:Key="show_input_language">Pokaż ję_zyk wprowadzania</s:String>
-    <s:String x:Key="show_clock">_Pokaż zegar</s:String>
-    <s:String x:Key="show_multi_mon">Pokaż pasek zadań na wielu ekranach</s:String>
-    <s:String x:Key="show_start_button_multi_mon">Pokaż przycisk "Start" na wszystkich paskach zadań</s:String>
-    <s:String x:Key="show_quick_launch">Pokaż pasek szybkiego uruchamiania</s:String>
-    <s:String x:Key="select_location">_Wybierz lokalizację...</s:String>
-    <s:String x:Key="quick_launch_folder">Pasek szybkiego uruchamiania - Wybierz folder</s:String>
-    <s:String x:Key="show_badges">Pokaż _odznaki</s:String>
-    <s:String x:Key="show_window_previews">Pokaż podgląd okien</s:String>
-    <s:String x:Key="use_software_rendering">_Użyj renderowania oprogramowania</s:String>
-    <s:String x:Key="add_show_desktop_button">Dodaj przycisk "pokaż pulpit"</s:String>
-    <s:String x:Key="enable_auto_hide">A_utoukrywanie</s:String>
-    <s:String x:Key="lock_taskbar">_Zablokuj pasek zadań</s:String>
-    <s:String x:Key="multiple_displays">Wiele monitorów</s:String>
-    <s:String x:Key="show_tasks_on">Pokaż zadania na:</s:String>
+    <s:String x:Key="rowcount_text">Number of _rows:</s:String>
+    <s:String x:Key="rowcount_tip">The number of rows on the taskbar when on top or bottom.</s:String>
+    <s:String x:Key="taskbar_width">Taskba_r width:</s:String>
+    <s:String x:Key="allow_font_smoothing">_Allow font smoothing</s:String>
+    <s:String x:Key="allow_font_smoothing_menu">_Allow font smoothing in menus</s:String>
+    <s:String x:Key="collapse_tray_icons">Collapse _notification area icons</s:String>
+    <s:String x:Key="customize">_Customize...</s:String>
+    <s:String x:Key="show_input_language">Show the input _language</s:String>
+    <s:String x:Key="show_clock">Show the cloc_k</s:String>
+    <s:String x:Key="show_multi_mon">Show on _multiple displays</s:String>
+    <s:String x:Key="show_start_button_multi_mon">Show _Start button on all taskbars</s:String>
+    <s:String x:Key="show_quick_launch">Show _Quick Launch</s:String>
+    <s:String x:Key="select_location">_Select location...</s:String>
+    <s:String x:Key="quick_launch_folder">Quick Launch - Choose a folder</s:String>
+    <s:String x:Key="show_badges">Show _badges</s:String>
+    <s:String x:Key="show_window_previews">Show _window previews (thumbnails)</s:String>
+    <s:String x:Key="use_software_rendering">_Use software rendering</s:String>
+    <s:String x:Key="add_show_desktop_button">Add the Show _Desktop button</s:String>
+    <s:String x:Key="enable_auto_hide">A_uto-hide the taskbar</s:String>
+    <s:String x:Key="lock_taskbar">_Lock the taskbar</s:String>
+    <s:String x:Key="multiple_displays">Multiple displays</s:String>
+    <s:String x:Key="show_tasks_on">S_how tasks on:</s:String>
     <x:Array x:Key="show_tasks_on_values" Type="s:String">
-        <s:String>Wszystkich paskach zadań</s:String>
-        <s:String>Ten sam pasek zadań co okno</s:String>
-        <s:String>Ten sam pasek zadań co okno i główny pasek zadań</s:String>
+        <s:String>All taskbars</s:String>
+        <s:String>Same taskbar as window</s:String>
+        <s:String>Same taskbar as window and primary taskbar</s:String>
     </x:Array>
-    <s:String x:Key="invert_grayscale_colors">Oodwróć kolory skali szarości:</s:String>
+    <s:String x:Key="invert_grayscale_colors">_Invert grayscale colors:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
-        <s:String>Gdy potrzebuje tego motyw</s:String>
-        <s:String>Zawsze</s:String>
-        <s:String>Nigdy</s:String>
+        <s:String>When needed by theme</s:String>
+        <s:String>Always</s:String>
+        <s:String>Never</s:String>
     </x:Array>
-    <s:String x:Key="middle_mouse_task_action">Akcja środkowego przycisku myszy:</s:String>
+    <s:String x:Key="middle_mouse_task_action">M_iddle-click action:</s:String>
     <x:Array x:Key="middle_mouse_task_action_values" Type="s:String">
-        <s:String>Nic nie rób</s:String>
-        <s:String>Otwórz nowe okno</s:String>
-        <s:String>Zamknij</s:String>
+        <s:String>Do nothing</s:String>
+        <s:String>Open a new instance</s:String>
+        <s:String>Close the task</s:String>
     </x:Array>
-    <s:String x:Key="clock_click_action">_Kliknięcie na zegar:</s:String>
+    <s:String x:Key="clock_click_action">Clock click _action:</s:String>
     <x:Array x:Key="clock_click_action_values" Type="s:String">
-        <s:String>Nic nie rób</s:String>
-        <s:String>Otwórz kalendarz Aero</s:String>
-        <s:String>Otwórz kalendarz Modern</s:String>
-        <s:String>Otwórz Centrum powiadomień</s:String>
+        <s:String>Do nothing</s:String>
+        <s:String>Open Aero calendar</s:String>
+        <s:String>Open Modern calendar</s:String>
+        <s:String>Open Notification Center</s:String>
     </x:Array>
-    <s:String x:Key="task_wheel_action">Akcja przycisku kółka:</s:String>
+    <s:String x:Key="task_wheel_action">M_ouse wheel action:</s:String>
     <x:Array x:Key="task_wheel_action_values" Type="s:String">
-        <s:String>Nic nie rób</s:String>
-        <s:String>Minimalizuj/przywróć okno</s:String>
+        <s:String>Do nothing</s:String>
+        <s:String>Minimize/restore window</s:String>
     </x:Array>
-    <s:String x:Key="auto_hide_transparent">Ukryj także linię paska zadań, gdy jest on ukryty przez Autoukrywanie</s:String>
-    <s:String x:Key="allow_alternate_maximized_appearance">Zezwól na alternatywny wygląd przy zmaksymalizowanym oknie</s:String>
-    <s:String x:Key="version">Wersja {0}</s:String>
-    <s:String x:Key="visit_on_github">Zobacz na GitHub</s:String>
-    <s:String x:Key="taskbar_scale">Skala paska zadań</s:String>
+    <s:String x:Key="auto_hide_transparent">Hide _taskbar line when hidden with auto-hide</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">A_llow alternate appearance with maximized window</s:String>
+    <s:String x:Key="version">Version {0}</s:String>
+    <s:String x:Key="visit_on_github">Visit RetroBar on GitHub</s:String>
+    <s:String x:Key="taskbar_scale">Taskbar scale</s:String>
     <s:String x:Key="taskbar_scale_1x">100%</s:String>
     <s:String x:Key="taskbar_scale_2x">200%</s:String>
-    <s:String x:Key="taskbar_scale_current">Aktualne ustawienie: {0}%</s:String>
-    <s:String x:Key="debug_logging">Włącz debugowanie</s:String>
-    <s:String x:Key="check_for_updates">Sprawdź aktualizacje</s:String>
-    <s:String x:Key="show_exit_menu_item">Pokaż opcję "Wyjdź z RetroBar" w menu podręcznym (prawy przycisk myszy)</s:String>
-    <s:String x:Key="show_end_task_button">Pokaż opcję "Zakończ zadanie" w menu podręcznym (prawy przycisk myszy)</s:String>
-    <s:String x:Key="slide_taskbar_buttons">Stosuj efekt ślizgania przy przesuwaniu przycisków paska zadań</s:String>
-    <s:String x:Key="show_clock_seconds">Pokaż sekundy na zegarze</s:String>
-    <s:String x:Key="open_custom_themes_folder">Otwórz folder motywów własnych ("themes")</s:String>
-    <s:String x:Key="win_num_hotkeys_action">Akcje klawiszy skrótów Win+[0-9]:</s:String>
+    <s:String x:Key="taskbar_scale_current">Current setting: {0}%</s:String>
+    <s:String x:Key="debug_logging">Enable _debug logging</s:String>
+    <s:String x:Key="check_for_updates">Check for u_pdates</s:String>
+    <s:String x:Key="show_exit_menu_item">Show E_xit option in right-click menu</s:String>
+    <s:String x:Key="show_end_task_button">Show End task option in _right-click menu</s:String>
+    <s:String x:Key="slide_taskbar_buttons">Slid_e taskbar buttons</s:String>
+    <s:String x:Key="show_clock_seconds">S_how seconds in the clock</s:String>
+    <s:String x:Key="open_custom_themes_folder">Open custom themes folder</s:String>
+    <s:String x:Key="win_num_hotkeys_action">_Win+[0-9] hotkeys action:</s:String>
     <x:Array x:Key="win_num_hotkeys_action_values" Type="s:String">
-        <s:String>Domyślne dla systemu Windows</s:String>
-        <s:String>Przełączanie zadań</s:String>
-        <s:String>Otwieranie skrótów z Szybkiego uruchamiania</s:String>
+        <s:String>Windows default</s:String>
+        <s:String>Switch tasks</s:String>
+        <s:String>Open Quick Launch item</s:String>
     </x:Array>
-    <s:String x:Key="hotkey_warning_title">Klawisze skrótów RetroBar</s:String>
-    <s:String x:Key="hotkey_warning_text">RetroBar zamieni istniejące klawisze skrótów paska zadań systemu Windows. Nawet po zamknięciu RetroBar klawisze skrótów systemu Windows nie będą przywrócone aż do wylogowania się i ponownego zalogowania się do systemu Windows.</s:String>
-    <s:String x:Key="allow_blur_behind">Pozwolić na rozmycie za przeźroczystym paskiem zadań?</s:String>
+    <s:String x:Key="hotkey_warning_title">RetroBar Hotkeys</s:String>
+    <s:String x:Key="hotkey_warning_text">RetroBar will override Windows taskbar hotkeys. Even if RetroBar is closed, they will not be restored to Windows until you log out and back in.</s:String>
+    <s:String x:Key="allow_blur_behind">Allow _blur behind transparent taskbar</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
-    <s:String x:Key="clock_format_help">Zobacz dostępne opcje formatowania</s:String>
-    <s:String x:Key="clock_format_warning">Niestandardowe ustawienia zegara mogą nie dawać zamierzonych efektów jeżeli twój wybrany motyw preferuje własne ustawienia.</s:String>
-    <s:String x:Key="override_clock_format">Własny format zegara:</s:String>
-    <s:String x:Key="override_ampm_designators">Własne oznaczenia:</s:String>
+    <s:String x:Key="clock_format_help">View available formatting options</s:String>
+    <s:String x:Key="clock_format_warning">Note: Custom clock formatting may not work as expected if your selected theme specifies its own format.</s:String>
+    <s:String x:Key="override_clock_format">Custom clock _format:</s:String>
+    <s:String x:Key="override_ampm_designators">Custom d_esignators:</s:String>
     <s:String x:Key="am_designator">AM:</s:String>
     <s:String x:Key="pm_designator">PM:</s:String>
 
-    <s:String x:Key="customize_notifications">Dostosuj powiadomienia</s:String>
-    <s:String x:Key="customize_notifications_info">RetroBar wyświetla ikony aktywnych i pilnych powiadomień oraz ukrywa nieaktywne. Możesz zmienić to zachowanie dla elementów z poniższej listy.</s:String>
-    <s:String x:Key="customize_notifications_instruction">Wybierz element, a następnie wybierz jego sposób powiadamiania:</s:String>
-    <s:String x:Key="hide_when_inactive">Ukryj, gdy jest nieaktywny</s:String>
-    <s:String x:Key="always_show">Zawsze pokazuj</s:String>
-    <s:String x:Key="always_hide">Zawsze ukrywaj</s:String>
-    <s:String x:Key="remove">Usuń</s:String>
-    <s:String x:Key="name_heading">Nazwa</s:String>
-    <s:String x:Key="behavior_heading">Zachowanie</s:String>
-    <s:String x:Key="invert_heading">Odwróć</s:String>
+    <s:String x:Key="customize_notifications">Customize Notifications</s:String>
+    <s:String x:Key="customize_notifications_info">RetroBar displays icons for active and urgent notifications, and hides inactive ones. You can change this behavior for items in the list below.</s:String>
+    <s:String x:Key="customize_notifications_instruction">Select an item, then choose its notification behavior:</s:String>
+    <s:String x:Key="hide_when_inactive">Hide when inactive</s:String>
+    <s:String x:Key="always_show">Always show</s:String>
+    <s:String x:Key="always_hide">Always hide</s:String>
+    <s:String x:Key="remove">Remove</s:String>
+    <s:String x:Key="name_heading">Name</s:String>
+    <s:String x:Key="behavior_heading">Behavior</s:String>
+    <s:String x:Key="invert_heading">Invert</s:String>
 
     <s:String x:Key="start_text">Start</s:String>
-    <s:String x:Key="start_text_xp">Start</s:String>
-    <s:String x:Key="start_button_tip_98">Kliknij, aby rozpocząć.</s:String>
-    <s:String x:Key="start_button_tip">Kliknij, aby rozpocząć</s:String>
+    <s:String x:Key="start_text_xp">start</s:String>
+    <s:String x:Key="start_button_tip_98">Click here to begin.</s:String>
+    <s:String x:Key="start_button_tip">Click here to begin</s:String>
     <s:String x:Key="start_button_tip_vista">Start</s:String>
 
-    <s:String x:Key="retrobar_title">Pasek zadań RetroBar</s:String>
-    <s:String x:Key="toolbars">P_aski narzędzi</s:String>
-    <s:String x:Key="quick_launch">_Pasek szybkiego uruchamiania</s:String>
-    <s:String x:Key="new_toolbar">_Nowy pasek narzędzi...</s:String>
-    <s:String x:Key="set_time">_Dostosuj datę i godzinę</s:String>
-    <s:String x:Key="cascade">Okna kaskadowe</s:String>
-    <s:String x:Key="horiz_tile">Ułóż okna poziomo</s:String>
-    <s:String x:Key="vert_tile">Ułóż okna pionowo</s:String>
-    <s:String x:Key="toggle_desktop">Pokaż pulpit</s:String>
-    <s:String x:Key="hide_desktop">Pokaż otwarte okna</s:String>
-    <s:String x:Key="undo_cascade">Cofnij okna kaskadowe</s:String>
-    <s:String x:Key="undo_tile">Cofnij kafelki</s:String>
-    <s:String x:Key="undo_minimize_all">Cofnij minimalizacje</s:String>
-    <s:String x:Key="show_taskman_2k">Menedżer zadań...</s:String>
-    <s:String x:Key="show_taskman">Menedżer zadań</s:String>
-    <s:String x:Key="tray_properties">Właś_ciwości</s:String>
-    <s:String x:Key="update_available">_Dostępna aktualizacja...</s:String>
-    <s:String x:Key="exit_retrobar">_Wyjdź z RetroBar</s:String>
-    <s:String x:Key="restart_retrobar">Restartuj RetroBar</s:String>
-    <s:String x:Key="customize_notifications_menu">_Dostosuj powiadomienia...</s:String>
-    <s:String x:Key="lock_taskbar_menu">_Zablokuj pasek zadań</s:String>
+    <s:String x:Key="retrobar_title">RetroBar Taskbar</s:String>
+    <s:String x:Key="toolbars">_Toolbars</s:String>
+    <s:String x:Key="quick_launch">_Quick Launch</s:String>
+    <s:String x:Key="new_toolbar">_New Toolbar...</s:String>
+    <s:String x:Key="set_time">_Adjust Date/Time</s:String>
+    <s:String x:Key="cascade">Ca_scade Windows</s:String>
+    <s:String x:Key="horiz_tile">Tile Windows _Horizontally</s:String>
+    <s:String x:Key="vert_tile">Tile Windows V_ertically</s:String>
+    <s:String x:Key="toggle_desktop">_Show the Desktop</s:String>
+    <s:String x:Key="hide_desktop">_Show Open Windows</s:String>
+    <s:String x:Key="undo_cascade">_Undo Cascade</s:String>
+    <s:String x:Key="undo_tile">_Undo Tile</s:String>
+    <s:String x:Key="undo_minimize_all">_Undo Minimize All</s:String>
+    <s:String x:Key="show_taskman_2k">Tas_k Manager...</s:String>
+    <s:String x:Key="show_taskman">Tas_k Manager</s:String>
+    <s:String x:Key="tray_properties">P_roperties</s:String>
+    <s:String x:Key="update_available">_Update available...</s:String>
+    <s:String x:Key="exit_retrobar">_Exit RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Rest_art RetroBar</s:String>
+    <s:String x:Key="customize_notifications_menu">_Customize Notifications...</s:String>
+    <s:String x:Key="lock_taskbar_menu">_Lock the Taskbar</s:String>
 
-    <s:String x:Key="show_desktop_tip_95">Przywracanie pulpitu</s:String>
-    <s:String x:Key="show_desktop_tip">Pokaż pulpit</s:String>
-    <s:String x:Key="show_desktop_95">Pulpit</s:String>
-    <s:String x:Key="show_desktop">Pokaż pulpit</s:String>
-    <s:String x:Key="peek_at_desktop">Zerknij na Pulpit</s:String>
+    <s:String x:Key="show_desktop_tip_95">Surface/Restore Desktop</s:String>
+    <s:String x:Key="show_desktop_tip">Show Desktop</s:String>
+    <s:String x:Key="show_desktop_95">_Desktop</s:String>
+    <s:String x:Key="show_desktop">_Show Desktop</s:String>
+    <s:String x:Key="peek_at_desktop">_Peek at desktop</s:String>
 
-    <s:String x:Key="restore">_Przywróć</s:String>
-    <s:String x:Key="move">Prz_enieś</s:String>
-    <s:String x:Key="size">_Rozmiar</s:String>
-    <s:String x:Key="minimize">_Minimalizuj</s:String>
-    <s:String x:Key="maximize">Mak_symalizuj</s:String>
-    <s:String x:Key="close">Zam_knij</s:String>
-    <s:String x:Key="end_task">Zakończyć polecenie</s:String>
+    <s:String x:Key="restore">_Restore</s:String>
+    <s:String x:Key="move">_Move</s:String>
+    <s:String x:Key="size">_Size</s:String>
+    <s:String x:Key="minimize">Mi_nimize</s:String>
+    <s:String x:Key="maximize">Ma_ximize</s:String>
+    <s:String x:Key="close">_Close</s:String>
+    <s:String x:Key="end_task">_End task</s:String>
 
-    <s:String x:Key="show_hidden">Pokaż ukryte ikony</s:String>
-    <s:String x:Key="hide">Ukryj</s:String>
+    <s:String x:Key="show_hidden">Show hidden icons</s:String>
+    <s:String x:Key="hide">Hide</s:String>
 
-    <s:String x:Key="open_folder">&amp;Otwórz folder</s:String>
+    <s:String x:Key="open_folder">&amp;Open Folder</s:String>
 
-    <s:String x:Key="ime_input_tip_enabled">Kliknięcie prawym przyciskiem myszy otwiera opcje IME</s:String>
-    <s:String x:Key="ime_input_tip_disabled">IME jest nieaktywne</s:String>
-    <s:String x:Key="ime_input_full_shape_hiragana">Hiragana</s:String>
-    <s:String x:Key="ime_input_full_shape_katakana">Katakana o pełnej szerokosci</s:String>
-    <s:String x:Key="ime_input_full_shape_alphanumeric">Alphanumeryczne o pełnej szerokości</s:String>
-    <s:String x:Key="ime_input_katakana">Katakana o połowie szerokości</s:String>
-    <s:String x:Key="ime_input_alphanumeric">Alfanumeryczne o połowie szerokosci</s:String>
-    <s:String x:Key="ime_input_direct">Wprowadzanie bezpośrednie</s:String>
-    <s:String x:Key="ime_open_pad">Konsola edytora IME</s:String>
-    <s:String x:Key="ime_open_add_word_dictionary">Dodaj słowo</s:String>
-    <s:String x:Key="ime_open_dictionary_tool">Słownik dodatkowy</s:String>
-    <s:String x:Key="ime_open_properties">Ustawienia</s:String>
-    <s:String x:Key="ime_input_key">Metoda wprowadzania</s:String>
-    <s:String x:Key="ime_input_key_roma">Wprowadzanie znaków Romaji</s:String>
-    <s:String x:Key="ime_input_key_kana">Wprowadzanie znaków Kana</s:String>
-    <s:String x:Key="ime_conversion">Tryb konwersji</s:String>
-    <s:String x:Key="ime_conversion_general">Ogólna</s:String>
-    <s:String x:Key="ime_conversion_none">Bez konwersji</s:String>
+    <s:String x:Key="ime_input_tip_enabled">Right-click to open IME options.</s:String>
+    <s:String x:Key="ime_input_tip_disabled">IME disabled</s:String>
+    <s:String x:Key="ime_input_full_shape_hiragana">_Hiragana</s:String>
+    <s:String x:Key="ime_input_full_shape_katakana">Full-width _Katakana</s:String>
+    <s:String x:Key="ime_input_full_shape_alphanumeric">Full-_width Alphanumeric</s:String>
+    <s:String x:Key="ime_input_katakana">Half-width Kataka_na</s:String>
+    <s:String x:Key="ime_input_alphanumeric">Hal_f-width Alphanumeric</s:String>
+    <s:String x:Key="ime_input_direct">_Direct Input</s:String>
+    <s:String x:Key="ime_open_pad">IME _Pad</s:String>
+    <s:String x:Key="ime_open_add_word_dictionary">Add W_ord</s:String>
+    <s:String x:Key="ime_open_dictionary_tool">User Dictionary _Tool</s:String>
+    <s:String x:Key="ime_open_properties">P_roperties</s:String>
+    <s:String x:Key="ime_input_key">Input _Method</s:String>
+    <s:String x:Key="ime_input_key_roma">_Romaji Input</s:String>
+    <s:String x:Key="ime_input_key_kana">Kana Inpu_t</s:String>
+    <s:String x:Key="ime_conversion">_Conversion mode</s:String>
+    <s:String x:Key="ime_conversion_general">_General</s:String>
+    <s:String x:Key="ime_conversion_none">N_o Conversion</s:String>
     <s:String x:Key="input_switcher_item_format">{0} — {1}</s:String>
+
+    <!-- Items below are settings, and should always be in English -->
+    <FlowDirection x:Key="flow_direction">LeftToRight</FlowDirection>
+    <FontFamily x:Key="start_text_xp_font_family">Franklin Gothic</FontFamily>
 </ResourceDictionary>
