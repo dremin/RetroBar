@@ -71,7 +71,7 @@
     <s:String x:Key="task_wheel_action">Acțiune cu rotița mouse-ului:</s:String>
     <x:Array x:Key="task_wheel_action_values" Type="s:String">
         <s:String>Nu fă nimic</s:String>
-        <s:String>Minimizează fereastra</s:String>
+        <s:String>Minimizează/restabilește fereastra</s:String>
     </x:Array>
     <s:String x:Key="auto_hide_transparent">Ascundeți _linia barei de activități atunci când se ascunde automat</s:String>
     <s:String x:Key="allow_alternate_maximized_appearance">Permiteți aspect alternativ când fereastra este maximizată</s:String>
