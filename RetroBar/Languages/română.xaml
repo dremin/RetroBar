@@ -49,6 +49,12 @@
         <s:String>Aceeași bară de activități ca fereastra</s:String>
         <s:String>Aceeași bară de activități ca fereastra și bara de activități principală</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">_Inversați culorile în tonuri de gri:</s:String>
+    <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
+        <s:String>Când necesită tema</s:String>
+        <s:String>Mereu</s:String>
+        <s:String>Niciodată</s:String>
+    </x:Array>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Doar când este nevoie</s:String>
         <s:String>Mereu</s:String>
@@ -67,7 +73,13 @@
         <s:String>Deschideți calendarul Modern</s:String>
         <s:String>Deschideți Centrul de Notificații</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Acțiune cu rotița mouse-ului:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Nu fă nimic</s:String>
+        <s:String>Minimizează fereastra</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Ascundeți _linia barei de activități atunci când se ascunde automat</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Permiteți aspect alternativ când fereastra este maximizată</s:String>
     <s:String x:Key="version">Versiunea {0}</s:String>
     <s:String x:Key="visit_on_github">Vizitați RetroBar pe GitHub</s:String>
     <s:String x:Key="taskbar_scale">Scara barei de activități</s:String>
@@ -91,6 +103,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar va suprascrie tastele rapide din bara de activități Windows. Chiar dacă RetroBar este închis, acestea nu vor fi restaurate în Windows până când nu vă deconectați și vă reconectați.</s:String>
     <s:String x:Key="allow_blur_behind">Permite _estomparea în spatele barei de activități transparente</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Vizualizează opțiunile de formatare ale ceasului</s:String>
+    <s:String x:Key="clock_format_warning">Atenție: Formatarea personalizată a ceasului s-ar putea să nu funcționeze dacă tema selectată specifică propriul format.</s:String>
+    <s:String x:Key="override_clock_format">Format personalizat al _ceasului:</s:String>
+    <s:String x:Key="override_ampm_designators">Indicative _personalizate:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Personalizați Notificările</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar arată pictograme pentru notificări active și urgente, și le ascunde pe cele inactive. Puteți schimba acest comportament pentru următoarele din lista de jos.</s:String>
@@ -168,4 +187,5 @@
     <s:String x:Key="ime_conversion_general">General</s:String>
     <s:String x:Key="ime_conversion_none">Fără conversie</s:String>
     <s:String x:Key="input_switcher_item_format">{0} — {1}</s:String>
+
 </ResourceDictionary>
