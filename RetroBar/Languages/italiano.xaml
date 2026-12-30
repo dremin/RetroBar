@@ -9,92 +9,92 @@
     <s:String x:Key="notification_area">Area di notifica</s:String>
     <s:String x:Key="general_heading">Generale</s:String>
     <s:String x:Key="clock_heading">Orologio</s:String>
-    <s:String x:Key="autostart">Esegui automaticamente all'a_ccesso</s:String>
+    <s:String x:Key="autostart">Avvia automaticamente all'a_ccesso</s:String>
     <s:String x:Key="language_text">Lin_gua:</s:String>
-    <s:String x:Key="language_tip">Seleziona la lingua da utilizzare.</s:String>
+    <s:String x:Key="language_tip">Selezionare la lingua da utilizzare.</s:String>
     <s:String x:Key="theme_text">_Tema:</s:String>
-    <s:String x:Key="theme_tip">Inserisci i temi all'interno della cartella Themes.</s:String>
+    <s:String x:Key="theme_tip">Inserire i temi nella cartella Themes.</s:String>
     <s:String x:Key="location_text">_Posizione:</s:String>
-    <s:String x:Key="location_tip">Modifica la posizione della barra delle applicazioni.</s:String>
+    <s:String x:Key="location_tip">Modificare la posizione della barra delle applicazioni.</s:String>
     <x:Array x:Key="location_values" Type="s:String">
-        <s:String>Sinistra</s:String>
+        <s:String>A sinistra</s:String>
         <s:String>In alto</s:String>
-        <s:String>Destra</s:String>
+        <s:String>A destra</s:String>
         <s:String>In basso</s:String>
     </x:Array>
     <s:String x:Key="rowcount_text">Numero di righe:</s:String>
-    <s:String x:Key="rowcount_tip">Numero di righe della barra delle applicazioni quando è posizionata in alto o in basso.</s:String>
-    <s:String x:Key="taskbar_width">Ridimensionamento barra delle applicazioni:</s:String>
-    <s:String x:Key="allow_font_smoothing">Attiva anti-a_liasing dei caratteri</s:String>
-    <s:String x:Key="allow_font_smoothing_menu">Attiva anti-aliasing dei caratteri _nei menu</s:String>
-    <s:String x:Key="collapse_tray_icons">Nascondi _icone inattive nell'area di notifica</s:String>
+    <s:String x:Key="rowcount_tip">Specifica il numero di righe della barra delle applicazioni quando è posizionata nella parte superiore o inferiore dello schermo.</s:String>
+    <s:String x:Key="taskbar_width">Larghezza della barra delle applicazioni:</s:String>
+    <s:String x:Key="allow_font_smoothing">Attiva la _smussatura dei caratteri</s:String>
+    <s:String x:Key="allow_font_smoothing_menu">Attiva la smussatura dei caratteri _nei menu</s:String>
+    <s:String x:Key="collapse_tray_icons">Nascondi le _icone inattive nell'area di notifica</s:String>
     <s:String x:Key="customize">Perso_nalizza...</s:String>
-    <s:String x:Key="show_input_language">Mostra indicatore lingua di immissione</s:String>
-    <s:String x:Key="show_clock">M_ostra orologio</s:String>
-    <s:String x:Key="show_multi_mon">Mostra su _più schermi</s:String>
+    <s:String x:Key="show_input_language">Mostra l'indicatore della lingua di input</s:String>
+    <s:String x:Key="show_clock">M_ostra l'orologio</s:String>
+    <s:String x:Key="show_multi_mon">Mostra su _più monitor</s:String>
     <s:String x:Key="show_start_button_multi_mon">Mostra il pulsante Start su tutte le barre delle applicazioni</s:String>
     <s:String x:Key="show_quick_launch">Mostra A_vvio veloce</s:String>
     <s:String x:Key="select_location">Cam_bia cartella...</s:String>
-    <s:String x:Key="quick_launch_folder">Avvio veloce - Selezione cartella</s:String>
-    <s:String x:Key="show_badges">Mostra badge di notifica</s:String>
-    <s:String x:Key="show_window_previews">Mostra anteprime delle finestre (miniature)</s:String>
-    <s:String x:Key="use_software_rendering">_Usa rendering software</s:String>
+    <s:String x:Key="quick_launch_folder">Selezione della cartella Avvio veloce</s:String>
+    <s:String x:Key="show_badges">Mostra gli indicatori di notifica</s:String>
+    <s:String x:Key="show_window_previews">Mostra le anteprime delle finestre</s:String>
+    <s:String x:Key="use_software_rendering">_Usa il rendering software</s:String>
     <s:String x:Key="add_show_desktop_button">Aggiungi il pulsante Mostra desktop</s:String>
     <s:String x:Key="enable_auto_hide">Nascondi automaticamente la barra delle applicazioni</s:String>
     <s:String x:Key="lock_taskbar">_Blocca la barra delle applicazioni</s:String>
-    <s:String x:Key="multiple_displays">Più schermi</s:String>
-    <s:String x:Key="show_tasks_on">Mostra i pulsanti della barra delle applicazioni su:</s:String>
+    <s:String x:Key="multiple_displays">Monitor multipli</s:String>
+    <s:String x:Key="show_tasks_on">Mostra i pulsanti della barra delle applicazioni in:</s:String>
     <x:Array x:Key="show_tasks_on_values" Type="s:String">
         <s:String>Tutte le barre delle applicazioni</s:String>
-        <s:String>Barra delle applicazioni in cui è aperta la finestra</s:String>
-        <s:String>Barra delle applicazioni principale e barra in cui è aperta la finestra</s:String>
+        <s:String>Solo sulla barra delle applicazioni in cui è aperta la finestra</s:String>
+        <s:String>Sulla barra delle applicazioni principale e su quella in cui è aperta la finestra</s:String>
     </x:Array>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Quando richiesto dal tema</s:String>
         <s:String>Sempre</s:String>
         <s:String>Mai</s:String>
     </x:Array>
-    <s:String x:Key="middle_mouse_task_action">A_zione clic centrale del mouse:</s:String>
+    <s:String x:Key="middle_mouse_task_action">A_zione al clic del pulsante centrale del mouse:</s:String>
     <x:Array x:Key="middle_mouse_task_action_values" Type="s:String">
         <s:String>Nessuna azione</s:String>
         <s:String>Apri una nuova istanza</s:String>
         <s:String>Chiudi finestra</s:String>
     </x:Array>
-    <s:String x:Key="clock_click_action">A_zione clic sull'orologio:</s:String>
+    <s:String x:Key="clock_click_action">A_zione al clic sull'orologio:</s:String>
     <x:Array x:Key="clock_click_action_values" Type="s:String">
         <s:String>Nessuna azione</s:String>
-        <s:String>Apri calendario Aero</s:String>
-        <s:String>Apri calendario Modern</s:String>
-        <s:String>Apri Centro notifiche</s:String>
+        <s:String>Apri il calendario Aero</s:String>
+        <s:String>Apri il calendario Modern</s:String>
+        <s:String>Apri il Centro notifiche</s:String>
     </x:Array>
-    <s:String x:Key="auto_hide_transparent">Rendi trasparente la barra quando è nascosta</s:String>
+    <s:String x:Key="auto_hide_transparent">Rendi trasparente la barra delle applicazioni quando è nascosta</s:String>
     <s:String x:Key="version">Versione {0}</s:String>
-    <s:String x:Key="visit_on_github">Visita RetroBar su GitHub</s:String>
+    <s:String x:Key="visit_on_github">Visita la pagina di RetroBar su GitHub</s:String>
     <s:String x:Key="taskbar_scale">Scala della barra delle applicazioni</s:String>
     <s:String x:Key="taskbar_scale_1x">100%</s:String>
     <s:String x:Key="taskbar_scale_2x">200%</s:String>
-    <s:String x:Key="taskbar_scale_current">Impostazione attuale: {0}%</s:String>
-    <s:String x:Key="debug_logging">Abilita _registro di debug</s:String>
-    <s:String x:Key="check_for_updates">Verifica aggiornamenti</s:String>
-    <s:String x:Key="show_exit_menu_item">Mostra l'opzione _Esci nel menu contestuale</s:String>
-    <s:String x:Key="show_end_task_button">Mostra l'opzione _Termina attività nel menu contestuale</s:String>
-    <s:String x:Key="slide_taskbar_buttons">Usa l'effetto di scorrimento per i pulsanti</s:String>
+    <s:String x:Key="taskbar_scale_current">Impostazione corrente: {0}%</s:String>
+    <s:String x:Key="debug_logging">Abilita il _registro di debug</s:String>
+    <s:String x:Key="check_for_updates">Verifica la disponibilità di aggiornamenti</s:String>
+    <s:String x:Key="show_exit_menu_item">Mostra la voce _Esci nel menu di scelta rapida</s:String>
+    <s:String x:Key="show_end_task_button">Mostra la voce _Termina attività nel menu di scelta rapida</s:String>
+    <s:String x:Key="slide_taskbar_buttons">Attiva l'effetto di scorrimento dei pulsanti</s:String>
     <s:String x:Key="show_clock_seconds">Mostra i secondi nell'orologio</s:String>
     <s:String x:Key="open_custom_themes_folder">Apri la cartella dei temi personalizzati</s:String>
-    <s:String x:Key="win_num_hotkeys_action">Azione scorciatoie Win+[0-9]:</s:String>
+    <s:String x:Key="win_num_hotkeys_action">Azione dei tasti di scelta rapida Win+[0-9]:</s:String>
     <x:Array x:Key="win_num_hotkeys_action_values" Type="s:String">
         <s:String>Predefinita di Windows</s:String>
         <s:String>Passa all'attività</s:String>
-        <s:String>Apri elemento in Avvio veloce</s:String>
+        <s:String>Apri l'elemento in Avvio veloce</s:String>
     </x:Array>
     <s:String x:Key="hotkey_warning_title">Tasti di scelta rapida di RetroBar</s:String>
-    <s:String x:Key="hotkey_warning_text">RetroBar sostituirà i tasti di scelta rapida predefiniti della barra delle applicazioni di Windows. Anche chiudendo RetroBar, le scorciatoie non verranno ripristinate fino a quando non si effettuerà la disconnessione o il riavvio.</s:String>
-    <s:String x:Key="allow_blur_behind">Consenti effetto sfocatura _dietro la barra trasparente</s:String>
+    <s:String x:Key="hotkey_warning_text">RetroBar sostituirà i tasti di scelta rapida predefiniti della barra delle applicazioni di Windows. Anche dopo aver chiuso RetroBar, i tasti di scelta rapida non verranno ripristinati fino alla disconnessione o al riavvio del computer.</s:String>
+    <s:String x:Key="allow_blur_behind">Consenti l'effetto di sfocatura _dietro la barra trasparente</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
-    <s:String x:Key="customize_notifications">Personalizza notifiche</s:String>
-    <s:String x:Key="customize_notifications_info">RetroBar mostra le icone per le notifiche attive o urgenti e nasconde quelle inattive. È possibile modificare questo comportamento per gli elementi elencati di seguito.</s:String>
-    <s:String x:Key="customize_notifications_instruction">Selezionare un elemento, quindi sceglierne il comportamento di notifica:</s:String>
+    <s:String x:Key="customize_notifications">Personalizza le notifiche</s:String>
+    <s:String x:Key="customize_notifications_info">RetroBar visualizza le icone delle notifiche attive o urgenti e nasconde quelle inattive. È possibile modificare il comportamento di ciascuna icona nell'elenco seguente.</s:String>
+    <s:String x:Key="customize_notifications_instruction">Selezionare un elemento e scegliere il comportamento della relativa icona:</s:String>
     <s:String x:Key="hide_when_inactive">Nascondi se inattivo</s:String>
     <s:String x:Key="always_show">Mostra sempre</s:String>
     <s:String x:Key="always_hide">Nascondi sempre</s:String>
@@ -109,36 +109,36 @@
     <s:String x:Key="start_button_tip">Fare clic qui per iniziare.</s:String>
     <s:String x:Key="start_button_tip_vista">Start</s:String>
 
-    <s:String x:Key="retrobar_title">Barra delle applicazioni RetroBar</s:String>
+    <s:String x:Key="retrobar_title">Barra delle applicazioni di RetroBar</s:String>
     <s:String x:Key="toolbars">_Barre degli strumenti</s:String>
     <s:String x:Key="quick_launch">A_vvio veloce</s:String>
     <s:String x:Key="new_toolbar">_Nuova barra degli strumenti...</s:String>
     <s:String x:Key="set_time">Mo_difica data e ora...</s:String>
-    <s:String x:Key="cascade">Sovrapponi le finestre a _cascata</s:String>
-    <s:String x:Key="horiz_tile">Affianca le finestre in _orizzontale</s:String>
-    <s:String x:Key="vert_tile">Affianca le finestre in _verticale</s:String>
+    <s:String x:Key="cascade">Finestre _sovrapposte</s:String>
+    <s:String x:Key="horiz_tile">Finestre affiancate _orizzontalmente</s:String>
+    <s:String x:Key="vert_tile">Finestre affiancate _verticalmente</s:String>
     <s:String x:Key="toggle_desktop">Mostra il desktop</s:String>
-    <s:String x:Key="hide_desktop">Mostra finestre aperte</s:String>
-    <s:String x:Key="undo_cascade">Annulla Cascata</s:String>
-    <s:String x:Key="undo_tile">Annulla Affianca</s:String>
-    <s:String x:Key="undo_minimize_all">Annulla Riduci a icona tutte le finestre</s:String>
+    <s:String x:Key="hide_desktop">Mostra le finestre aperte</s:String>
+    <s:String x:Key="undo_cascade">Annulla disposizione a cascata</s:String>
+    <s:String x:Key="undo_tile">Annulla disposizione affiancata</s:String>
+    <s:String x:Key="undo_minimize_all">Annulla la riduzione a icona di tutte le finestre</s:String>
     <s:String x:Key="show_taskman_2k">Gestione attività...</s:String>
     <s:String x:Key="show_taskman">Gestione attività</s:String>
     <s:String x:Key="tray_properties">_Proprietà</s:String>
     <s:String x:Key="update_available">A_ggiornamento disponibile...</s:String>
     <s:String x:Key="exit_retrobar">_Esci da RetroBar</s:String>
-    <s:String x:Key="customize_notifications_menu">Perso_nalizza notifiche...</s:String>
+    <s:String x:Key="customize_notifications_menu">Perso_nalizza le notifiche...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Blocca la barra delle applicazioni</s:String>
 
     <s:String x:Key="show_desktop_tip_95">Desktop/Ripristina desktop</s:String>
     <s:String x:Key="show_desktop_tip">Mostra desktop</s:String>
     <s:String x:Key="show_desktop_95">_Desktop</s:String>
-    <s:String x:Key="show_desktop">_Mostra desktop</s:String>
-    <s:String x:Key="peek_at_desktop">_Mostra anteprima desktop</s:String>
+    <s:String x:Key="show_desktop">_Mostra il desktop</s:String>
+    <s:String x:Key="peek_at_desktop">Mostra l'anteprima del _desktop</s:String>
 
     <s:String x:Key="restore">_Ripristina</s:String>
     <s:String x:Key="move">_Sposta</s:String>
-    <s:String x:Key="size">_Dimensioni</s:String>
+    <s:String x:Key="size">_Ridimensiona</s:String>
     <s:String x:Key="minimize">_Riduci a icona</s:String>
     <s:String x:Key="maximize">_Ingrandisci</s:String>
     <s:String x:Key="close">_Chiudi</s:String>
@@ -149,7 +149,7 @@
 
     <s:String x:Key="open_folder">Apri cartella</s:String>
 
-    <s:String x:Key="ime_input_tip_enabled">Fare clic con il pulsante destro del mouse per le opzioni IME</s:String>
+    <s:String x:Key="ime_input_tip_enabled">Fare clic con il pulsante destro del mouse per visualizzare le opzioni IME</s:String>
     <s:String x:Key="ime_input_tip_disabled">IME disattivato</s:String>
     <s:String x:Key="ime_input_full_shape_hiragana">Hiragana a larghezza intera</s:String>
     <s:String x:Key="ime_input_full_shape_katakana">Katakana a larghezza intera</s:String>
@@ -157,13 +157,13 @@
     <s:String x:Key="ime_input_katakana">Katakana a mezza larghezza</s:String>
     <s:String x:Key="ime_input_alphanumeric">Alfanumerico a mezza larghezza</s:String>
     <s:String x:Key="ime_input_direct">Immissione diretta</s:String>
-    <s:String x:Key="ime_open_pad">Assistente IME</s:String>
-    <s:String x:Key="ime_open_add_word_dictionary">Aggiungi parola</s:String>
-    <s:String x:Key="ime_open_dictionary_tool">Strumento dizionario</s:String>
+    <s:String x:Key="ime_open_pad">Pannello IME</s:String>
+    <s:String x:Key="ime_open_add_word_dictionary">Aggiungi parola al dizionario</s:String>
+    <s:String x:Key="ime_open_dictionary_tool">Strumento del dizionario</s:String>
     <s:String x:Key="ime_open_properties">Proprietà</s:String>
     <s:String x:Key="ime_input_key">Metodo di immissione</s:String>
-    <s:String x:Key="ime_input_key_roma">Immissione Romaji</s:String>
-    <s:String x:Key="ime_input_key_kana">Immissione Kana</s:String>
+    <s:String x:Key="ime_input_key_roma">Immissione in romaji</s:String>
+    <s:String x:Key="ime_input_key_kana">Immissione in kana</s:String>
     <s:String x:Key="ime_conversion">Modalità di conversione</s:String>
     <s:String x:Key="ime_conversion_general">Generale</s:String>
     <s:String x:Key="ime_conversion_none">Nessuna conversione</s:String>
