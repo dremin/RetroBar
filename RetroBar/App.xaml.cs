@@ -29,7 +29,11 @@ namespace RetroBar
         private readonly ShellManager _shellManager;
         private readonly StartMenuMonitor _startMenuMonitor;
         private readonly Updater _updater;
-        private readonly HotkeyManager _hotkeyManager;
+        private HotkeyManager _hotkeyManager;
+        private Controls.Superbar.TaskbarToolbars _toolbars;
+        internal Controls.Superbar.TaskbarToolbars Toolbars => _toolbars ??= new Controls.Superbar.TaskbarToolbars(
+            (System.Collections.ObjectModel.ObservableCollection<ManagedShell.WindowsTasks.ApplicationWindow>)
+                _shellManager.Tasks.GroupedWindows.SourceCollection);
 
         public App()
         {
@@ -39,7 +43,6 @@ namespace RetroBar
             _startMenuMonitor = new StartMenuMonitor(new AppVisibilityHelper(false));
             _dictionaryManager = new DictionaryManager();
             _updater = new Updater();
-            _hotkeyManager = new HotkeyManager();
 
             Settings.Instance.PropertyChanged += Settings_PropertyChanged;
         }
@@ -59,6 +62,7 @@ namespace RetroBar
 
             _dictionaryManager.SetLanguageFromSettings();
             loadTheme();
+            _hotkeyManager = new HotkeyManager();
             _windowManager = new WindowManager(_dictionaryManager, _explorerMonitor, _shellManager, _startMenuMonitor, _updater, _hotkeyManager);
             _startMenuMonitor.SetWindowManager(_windowManager);
         }
@@ -143,6 +147,7 @@ namespace RetroBar
             _explorerMonitor.Dispose();
             _windowManager.Dispose();
             _dictionaryManager.Dispose();
+            _toolbars?.Dispose();
             _shellManager.Dispose();
             _startMenuMonitor.Dispose();
             _updater.Dispose();

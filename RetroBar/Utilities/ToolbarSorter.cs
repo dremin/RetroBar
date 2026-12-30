@@ -18,7 +18,7 @@ namespace RetroBar.Utilities
         {
             if (x is ShellItem a && y is ShellItem b)
             {
-                List<string> desiredSort = Settings.Instance.QuickLaunchOrder;
+                List<string> desiredSort = Settings.Instance.CurrentQuickLaunchOrder;
 
                 // If reordering, modify the desired sort to reflect the in-flight drop.
                 if (_toolbar.DropHandler.DropInFlight != null && 

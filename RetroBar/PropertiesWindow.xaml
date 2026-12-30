@@ -132,16 +132,16 @@
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
-        <TabControl Grid.Row="0">
+        <TabControl x:Name="PropertiesTabs" Grid.Row="0">
             <TabItem Header="{DynamicResource taskbar_tab}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Vertical"
                             Margin="10"
                             x:Name="FirstTabContent">
                     <GroupBox x:Name="gbRetroBar">
                         <StackPanel Orientation="Vertical">
                             <CheckBox x:Name="cbAutoStart"
-                                      Checked="CbAutoStart_OnChecked"
-                                      Unchecked="CbAutoStart_OnChecked">
+                                      Click="CbAutoStart_OnClick">
                                 <Label Content="{DynamicResource autostart}" />
                             </CheckBox>
                             <CheckBox x:Name="cbCheckForUpdates"
@@ -161,7 +161,8 @@
                     </GroupBox>
                     <GroupBox Header="{DynamicResource taskbar_appearance}">
                         <StackPanel Orientation="Vertical">
-                            <Border Style="{StaticResource PreviewBorder}">
+                            <ContentControl x:Name="AeroBarSample" Visibility="Collapsed" Margin="0,0,0,5" />
+                            <Border x:Name="ClassicBarSample" Style="{StaticResource PreviewBorder}">
                                 <ContentControl x:Name="TaskbarAppearancePreviewControl"
                                                 IsHitTestVisible="False"
                                                 Focusable="False"
@@ -265,10 +266,16 @@
                                           SelectionChanged="CboRowCount_SelectionChanged" />
                             </DockPanel>
                             <DockPanel Visibility="{Binding Source={x:Static Settings:Settings.Instance}, Path=Edge, Converter={StaticResource edgeOrientationVisibilityConverter}, ConverterParameter='vertical'}">
-                                <Label VerticalAlignment="Center"
+                                <Label x:Name="SideWidthLabel" VerticalAlignment="Center"
                                        Target="{Binding ElementName=sldTaskbarWidth}">
                                     <AccessText Text="{DynamicResource taskbar_width}" />
                                 </Label>
+                                <Slider x:Name="sldSuperbarSideWidth" Visibility="Collapsed"
+                                        Minimum="{Binding Source={x:Static Settings:Settings.SuperbarSideMinimum}, Mode=OneTime}"
+                                        Maximum="{Binding Source={x:Static Settings:Settings.Instance}, Path=SuperbarSideMaximum}"
+                                        Value="{Binding Source={x:Static Settings:Settings.Instance}, Path=SuperbarSideWidth, UpdateSourceTrigger=PropertyChanged}"
+                                        SmallChange="1" LargeChange="10" TickFrequency="1" IsSnapToTickEnabled="True"
+                                        AutoToolTipPlacement="TopLeft" HorizontalAlignment="Right" Margin="0,4,0,3" Width="193"/>
                                 <Slider x:Name="sldTaskbarWidth"
                                         Orientation="Horizontal"
                                         IsSnapToTickEnabled="True"
@@ -294,15 +301,19 @@
                                 <Label Content="{DynamicResource show_badges}" />
                             </CheckBox>
                             <CheckBox x:Name="cbShowWindowPreviews"
-                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowTaskThumbnails, UpdateSourceTrigger=PropertyChanged}">
+                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentThumbnails, UpdateSourceTrigger=PropertyChanged}">
                                 <Label Content="{DynamicResource show_window_previews}" />
                             </CheckBox>
+                            <CheckBox x:Name="cbDesktopPeek" Visibility="Collapsed"
+                                      IsEnabled="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowAeroDesktopButton}"
+                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=AeroDesktopPeek}">
+                                <Label Content="{DynamicResource aero_desktop_peek}" />
+                            </CheckBox>
                             <CheckBox x:Name="cbSlideTaskbarButtons"
-                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=SlideTaskbarButtons, UpdateSourceTrigger=PropertyChanged}"
-                                      Visibility="{Binding Source={x:Static Settings:Settings.Instance}, Path=Edge, Converter={StaticResource edgeOrientationVisibilityConverter}, ConverterParameter='horizontal'}">
+                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentSlideButtons, UpdateSourceTrigger=PropertyChanged}">
                                 <Label Content="{DynamicResource slide_taskbar_buttons}" />
                             </CheckBox>
-                            <DockPanel>
+                            <DockPanel x:Name="ClassicQuickLaunch">
                                 <CheckBox x:Name="cbShowQuickLaunch"
                                           IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowQuickLaunch, UpdateSourceTrigger=PropertyChanged}">
                                     <Label Content="{DynamicResource show_quick_launch}" />
@@ -339,12 +350,17 @@
                         </StackPanel>
                     </GroupBox>
                 </StackPanel>
+                </ScrollViewer>
             </TabItem>
+            <TabItem x:Name="SuperbarTab" Header="Superbar" Visibility="Collapsed" />
+            <TabItem x:Name="AeroTab" Header="Aero" Visibility="Collapsed" />
             <TabItem Header="{DynamicResource notification_area}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Orientation="Vertical"
                             Margin="10"
                             MinHeight="{Binding ElementName=FirstTabContent, Path=ActualHeight}">
-                    <Border Style="{StaticResource PreviewBorder}">
+                    <ContentControl x:Name="AeroTraySample" Visibility="Collapsed" Margin="0,0,0,5" />
+                    <Border x:Name="ClassicTraySample" Style="{StaticResource PreviewBorder}">
                         <ContentControl x:Name="NotificationAreaPreviewControl"
                                         IsHitTestVisible="False"
                                         Focusable="False"
@@ -428,7 +444,7 @@
                                 <Label Content="{DynamicResource show_clock_seconds}" />
                             </CheckBox>
                             <CheckBox x:Name="cbShowDesktopButton"
-                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowDesktopButton, UpdateSourceTrigger=PropertyChanged}">
+                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentDesktopButton, UpdateSourceTrigger=PropertyChanged}">
                                 <Label Content="{DynamicResource add_show_desktop_button}" />
                             </CheckBox>
                             <DockPanel>
@@ -438,7 +454,7 @@
                                 </Label>
                                 <ComboBox x:Name="cboClockAction"
                                           ItemsSource="{DynamicResource clock_click_action_values}"
-                                          SelectedIndex="{Binding Source={x:Static Settings:Settings.Instance}, Path=ClockClickAction, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource enumConverter}}"
+                                          SelectedIndex="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentClockAction, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource enumConverter}}"
                                           SelectionChanged="CboClockAction_SelectionChanged" />
                             </DockPanel>
                             <DockPanel>
@@ -491,8 +507,10 @@
                         </StackPanel>
                     </GroupBox>
                 </StackPanel>
+                </ScrollViewer>
             </TabItem>
             <TabItem Header="{DynamicResource advanced_tab}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <DockPanel Margin="10"
                            MinHeight="{Binding ElementName=FirstTabContent, Path=ActualHeight}">
                     <GroupBox Header="{DynamicResource general_heading}" DockPanel.Dock="Top">
@@ -538,10 +556,25 @@
                                        Target="{Binding ElementName=cboWinNumHotkeysAction}">
                                     <AccessText Text="{DynamicResource win_num_hotkeys_action}" />
                                 </Label>
-                                <ComboBox x:Name="cboWinNumHotkeysAction"
+                                <ComboBox x:Name="cboWinNumHotkeysAction" AlternationCount="3"
                                           ItemsSource="{DynamicResource win_num_hotkeys_action_values}"
-                                          SelectedIndex="{Binding Source={x:Static Settings:Settings.Instance}, Path=WinNumHotkeysAction, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource enumConverter}}"
-                                          SelectionChanged="CboWinNumHotkeysAction_SelectionChanged" />
+                                          SelectedIndex="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentWinNumHotkeysAction, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource enumConverter}}"
+                                          SelectionChanged="CboWinNumHotkeysAction_SelectionChanged">
+                                    <ComboBox.ItemContainerStyle>
+                                        <Style TargetType="ComboBoxItem">
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding RelativeSource={RelativeSource Self},Path=(ItemsControl.AlternationIndex)}" Value="2"/>
+                                                        <Condition Binding="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentQuickLaunch}" Value="False"/>
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Setter Property="IsEnabled" Value="False"/>
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ComboBox.ItemContainerStyle>
+                                </ComboBox>
                             </DockPanel>
                             <DockPanel>
                                 <Label VerticalAlignment="Center"
@@ -568,12 +601,12 @@
                     <GroupBox Header="{DynamicResource multiple_displays}" DockPanel.Dock="Top">
                         <StackPanel Orientation="Vertical">
                             <CheckBox x:Name="cbShowMultiMon"
-                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowMultiMon, UpdateSourceTrigger=PropertyChanged}">
+                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentMultiMon, UpdateSourceTrigger=PropertyChanged}">
                                 <Label Content="{DynamicResource show_multi_mon}" />
                             </CheckBox>
                             <CheckBox x:Name="cbShowStartButtonMultiMon"
-                                      IsEnabled="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowMultiMon, UpdateSourceTrigger=PropertyChanged}"
-                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowStartButtonMultiMon, UpdateSourceTrigger=PropertyChanged}">
+                                      IsEnabled="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentMultiMon, UpdateSourceTrigger=PropertyChanged}"
+                                      IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentStartButtonMultiMon, UpdateSourceTrigger=PropertyChanged}">
                                 <Label Content="{DynamicResource show_start_button_multi_mon}" />
                             </CheckBox>
                             <DockPanel>
@@ -582,9 +615,9 @@
                                     <AccessText Text="{DynamicResource show_tasks_on}" />
                                 </Label>
                                 <ComboBox x:Name="cboMultiMonMode"
-                                          IsEnabled="{Binding Source={x:Static Settings:Settings.Instance}, Path=ShowMultiMon, UpdateSourceTrigger=PropertyChanged}"
+                                          IsEnabled="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentMultiMon, UpdateSourceTrigger=PropertyChanged}"
                                           ItemsSource="{DynamicResource show_tasks_on_values}"
-                                          SelectedIndex="{Binding Source={x:Static Settings:Settings.Instance}, Path=MultiMonMode, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource enumConverter}}"
+                                          SelectedIndex="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentMultiMonMode, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource enumConverter}}"
                                           SelectionChanged="CboMultiMonMode_SelectionChanged" />
                             </DockPanel>
                         </StackPanel>
@@ -615,6 +648,7 @@
                     </TextBlock>
                     <StackPanel></StackPanel>
                 </DockPanel>
+                </ScrollViewer>
             </TabItem>
         </TabControl>
         <StackPanel Orientation="Horizontal"

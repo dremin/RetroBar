@@ -31,6 +31,7 @@ namespace RetroBar.Controls
 
         private readonly DispatcherTimer _clock = new DispatcherTimer(DispatcherPriority.Background);
         private bool _isLoaded;
+        private Aero.AeroCalendarWindow _calendar;
 
         private const int LOCALE_NAME_MAX_LENGTH = 85;
 
@@ -71,6 +72,7 @@ namespace RetroBar.Controls
 
         private void StopClock()
         {
+            _calendar?.Close();
             _clock.Stop();
 
             Visibility = Visibility.Collapsed;
@@ -80,6 +82,11 @@ namespace RetroBar.Controls
         {
             switch (e.PropertyName)
             {
+                case nameof(Settings.CurrentClockAction):
+                case nameof(Settings.Theme):
+                case nameof(Settings.Edge):
+                    _calendar?.Close();
+                    break;
                 case nameof(Settings.ShowClock):
                     if (Settings.Instance.ShowClock)
                     {
@@ -134,7 +141,7 @@ namespace RetroBar.Controls
             }
         }
 
-        private void UpdateUserCulture()
+        internal static CultureInfo GetClockCulture()
         {
             CultureInfo userCulture;
 
@@ -187,6 +194,12 @@ namespace RetroBar.Controls
                 }
             }
 
+            return userCulture;
+        }
+
+        private void UpdateUserCulture()
+        {
+            var userCulture = GetClockCulture();
             SetConverterCultureRecursively(this, userCulture);
             SetConverterCultureRecursively(ClockTip, userCulture);
         }
@@ -203,6 +216,7 @@ namespace RetroBar.Controls
         private void SetTime()
         {
             Now = DateTime.Now;
+            _calendar?.Panel.SetTime(Now);
         }
 
         private static string GetUserDefaultLocaleNameWrapper()
@@ -218,16 +232,32 @@ namespace RetroBar.Controls
         [DllImport("kernel32.dll")]
         private static extern int GetUserDefaultLCID();
 
+        private void ToggleCalendar()
+        {
+            if (_calendar != null)
+            {
+                _calendar.Close();
+                return;
+            }
+            if (Window.GetWindow(this) is not Taskbar host) return;
+            _calendar = new Aero.AeroCalendarWindow(host, this, GetClockCulture());
+            _calendar.Closed += (_, _) => _calendar = null;
+            _calendar.Show();
+        }
+
         private void Clock_OnMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (Settings.Instance.ClockClickAction == ClockClickOption.DoNothing)
+            // The settings sample must not invoke any desktop clock action.
+            if (Settings.Instance.UsesAero && Window.GetWindow(this) is not Taskbar) return;
+            var action = Settings.Instance.CurrentClockAction;
+            if (action == ClockClickOption.DoNothing)
             {
                 return;
             }
 
             e.Handled = true;
 
-            switch (Settings.Instance.ClockClickAction)
+            switch (action)
             {
                 case ClockClickOption.OpenModernCalendar:
                     Point screenPosition = PointToScreen(new(0, 0));
@@ -239,6 +269,11 @@ namespace RetroBar.Controls
                     ImmersiveShellHelper.ShowClockFlyout(rect);
                     break;
                 case ClockClickOption.OpenAeroCalendar:
+                    if (Settings.Instance.UsesAero)
+                    {
+                        ToggleCalendar();
+                        break;
+                    }
                     IntPtr hWnd = (PresentationSource.FromVisual(this) as System.Windows.Interop.HwndSource).Handle;
                     ClockFlyoutLauncher.ShowAeroClockFlyout(hWnd);
                     break;
@@ -257,6 +292,8 @@ namespace RetroBar.Controls
 
         private void Clock_OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            if (Settings.Instance.UsesAero && Window.GetWindow(this) is not Taskbar) return;
+            _calendar?.Close();
             ShellHelper.StartProcess("timedate.cpl");
 
             e.Handled = true;

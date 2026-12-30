@@ -80,7 +80,8 @@ namespace RetroBar.Controls
                 // If a notification was received before we started listening, it will be here. Show the first one that is not expired.
                 NotificationBalloon firstUnexpiredNotification = TrayIcon.MissedNotifications.FirstOrDefault(balloon => balloon.Received.AddMilliseconds(balloon.Timeout) > DateTime.Now);
 
-                if (firstUnexpiredNotification != null && Host != null && Host.Screen.Primary)
+                if (firstUnexpiredNotification != null && Host != null && Host.Screen.Primary &&
+                    CanShowBalloon(TrayIcon.GetBehavior()))
                 {
                     BalloonControl.Show(firstUnexpiredNotification, NotifyIconBorder);
                     TrayIcon.MissedNotifications.Remove(firstUnexpiredNotification);
@@ -92,12 +93,19 @@ namespace RetroBar.Controls
 
         private void NotifyIcon_OnUnloaded(object sender, RoutedEventArgs e)
         {
+            _press.Cancel();
             if (TrayIcon != null)
             {
                 TrayIcon.NotificationBalloonShown -= TrayIcon_NotificationBalloonShown;
+                TrayIcon = null;
             }
             isLoaded = false;
         }
+
+        // Opening the overflow creates fresh icon controls. A missed balloon
+        // must follow the same visibility preference as a live notification.
+        internal static bool CanShowBalloon(NotifyIconBehavior behavior) =>
+            behavior is NotifyIconBehavior.AlwaysShow or NotifyIconBehavior.HideWhenInactive;
 
         private void TrayIcon_NotificationBalloonShown(object sender, NotificationBalloonEventArgs e)
         {
@@ -106,7 +114,7 @@ namespace RetroBar.Controls
                 return;
             }
 
-            if (TrayIcon == null || TrayIcon.GetBehavior() == NotifyIconBehavior.AlwaysHide || TrayIcon.GetBehavior() == NotifyIconBehavior.Remove)
+            if (TrayIcon == null || !CanShowBalloon(TrayIcon.GetBehavior()))
             {
                 return;
             }
@@ -123,10 +131,18 @@ namespace RetroBar.Controls
         private void NotifyIcon_OnMouseDown(object sender, MouseButtonEventArgs e)
         {
             e.Handled = true;
+            if (InOverflow) NotifyIconImage.Focus();
             Host?.SetTrayHost();
             if (e.ChangedButton != MouseButton.Left)
             {
                 TrayIcon?.IconMouseDown(e.ChangedButton, MouseHelper.GetCursorPositionParam(), System.Windows.Forms.SystemInformation.DoubleClickTime);
+            }
+            else
+            {
+                _press.Begin(TrayIcon, e.GetPosition(NotifyIconBorder));
+                // Keep fast moves routed through the drag source until OLE takes over.
+                // Leave an existing popup capture intact.
+                if (Settings.Instance.UsesAero && Mouse.Captured == null) NotifyIconBorder.CaptureMouse();
             }
         }
 
@@ -135,7 +151,10 @@ namespace RetroBar.Controls
             e.Handled = true;
             if (e.ChangedButton == MouseButton.Left)
             {
-                TrayIcon?.IconMouseDown(e.ChangedButton, MouseHelper.GetCursorPositionParam(), System.Windows.Forms.SystemInformation.DoubleClickTime);
+                bool click = _press.Release(TrayIcon, e.GetPosition(NotifyIconBorder), DragThreshold);
+                if (NotifyIconBorder.IsMouseCaptured) NotifyIconBorder.ReleaseMouseCapture();
+                if (click) InvokeIcon(MouseButton.Left, MouseHelper.GetCursorPositionParam());
+                return;
             }
             TrayIcon?.IconMouseUp(e.ChangedButton, MouseHelper.GetCursorPositionParam(), System.Windows.Forms.SystemInformation.DoubleClickTime);
         }
@@ -146,12 +165,7 @@ namespace RetroBar.Controls
 
             if (TrayIcon != null)
             {
-                // update icon position for Shell_NotifyIconGetRect
-                Decorator sendingDecorator = sender as Decorator;
-                Point location = sendingDecorator.PointToScreen(new Point(0, 0));
-                double dpiScale = PresentationSource.FromVisual(this).CompositionTarget.TransformToDevice.M11;
-
-                TrayIcon.Placement = new NativeMethods.Rect { Top = (int)location.Y, Left = (int)location.X, Bottom = (int)(sendingDecorator.ActualHeight * dpiScale), Right = (int)(sendingDecorator.ActualWidth * dpiScale) };
+                UpdatePlacement();
                 TrayIcon.IconMouseEnter(MouseHelper.GetCursorPositionParam());
             }
         }
@@ -159,12 +173,15 @@ namespace RetroBar.Controls
         private void NotifyIcon_OnMouseLeave(object sender, MouseEventArgs e)
         {
             e.Handled = true;
+            _press.Cancel();
             TrayIcon?.IconMouseLeave(MouseHelper.GetCursorPositionParam());
         }
 
         private void NotifyIcon_OnMouseMove(object sender, MouseEventArgs e)
         {
             e.Handled = true;
+            if (e.LeftButton == MouseButtonState.Pressed) _press.Move(e.GetPosition(NotifyIconBorder), DragThreshold);
+            else _press.Cancel();
             TrayIcon?.IconMouseMove(MouseHelper.GetCursorPositionParam());
         }
 
@@ -182,8 +199,8 @@ namespace RetroBar.Controls
 
         private void NotifyIcon_OnPreviewMouseWheel(object sender, MouseWheelEventArgs e)
         {
-            HandleNotificationIconMouseWheel(e.Delta > 0);
-            e.Handled = true;
+            // Let the overflow scroll when no icon-specific command consumed the wheel.
+            e.Handled = HandleNotificationIconMouseWheel(e.Delta > 0) || !InOverflow;
         }
     }
 }

@@ -1,0 +1,273 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib"
+                    xmlns:controls="clr-namespace:RetroBar.Controls;assembly=RetroBar"
+                    xmlns:aero="clr-namespace:RetroBar.Controls.Aero;assembly=RetroBar">
+    <!-- DictionaryManager loads System.xaml first. Keep its menu commands, language
+         resources and shell controls, replacing only the chrome around those controls. -->
+    <system:Boolean x:Key="Win7Aero">True</system:Boolean>
+    <system:Boolean x:Key="UseSuperbar">True</system:Boolean>
+    <system:Boolean x:Key="AllowsTransparency">True</system:Boolean>
+    <system:Boolean x:Key="UseLargeIcons">True</system:Boolean>
+    <system:Boolean x:Key="UseFloatingStartButton">False</system:Boolean>
+    <system:Double x:Key="TaskbarHeight">40</system:Double>
+    <system:Double x:Key="TaskbarRowHeight">40</system:Double>
+    <system:Double x:Key="TaskbarWidth">63</system:Double>
+    <system:Double x:Key="TaskButtonWidth">60</system:Double>
+    <system:Double x:Key="TaskButtonMinWidth">40</system:Double>
+    <Thickness x:Key="TaskButtonMargin">0</Thickness>
+    <FontFamily x:Key="GlobalFontFamily">Segoe UI, Microsoft YaHei UI</FontFamily>
+    <system:Double x:Key="GlobalFontSize">12</system:Double>
+    <SolidColorBrush x:Key="ClockForeground" Color="White" />
+    <SolidColorBrush x:Key="InputLanguageForeground" Color="White" />
+    <SolidColorBrush x:Key="InputLanguageBackground" Color="Transparent" />
+    <SolidColorBrush x:Key="InputLanguageSelectorForeground" Color="Black" />
+    <SolidColorBrush x:Key="AeroHot" Color="#38FFFFFF" />
+    <SolidColorBrush x:Key="AeroDown" Color="#44051D35" />
+    <SolidColorBrush x:Key="AeroEdge" Color="#80FFFFFF" />
+
+    <!-- GlassSurface paints through both the host window and this content control.
+         Keep the translate transform used by AppBarWindow auto-hide. -->
+    <Style x:Key="TaskbarWindow" TargetType="Window">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style x:Key="Taskbar" TargetType="ContentControl">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="RenderTransform">
+            <Setter.Value><TranslateTransform /></Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Background="{TemplateBinding Background}">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ToolTip x:Key="StartButtonTip" Content="{DynamicResource start_button_tip_vista}" />
+    <Style x:Key="StartButton" TargetType="ToggleButton">
+        <Setter Property="Width" Value="58" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <aero:AeroGlyph x:Name="StartFace"
+                                    BandHeight="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=DockPanel}}" />
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Top">
+                            <Setter TargetName="StartFace" Property="Edge" Value="Top" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Left">
+                            <Setter TargetName="StartFace" Property="Edge" Value="Left" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Right">
+                            <Setter TargetName="StartFace" Property="Edge" Value="Right" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Vertical">
+                <Setter Property="Height" Value="56" />
+                <Setter Property="Margin" Value="0,0,0,6" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding SmallIcons, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                <Setter Property="Width" Value="46" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Margin" Value="0" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="ShowDesktopButton" TargetType="ToggleButton">
+        <Setter Property="Width" Value="17" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <aero:AeroGlyph x:Name="DesktopFace" IsDesktop="True" />
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Vertical">
+                            <Setter TargetName="DesktopFace" Property="Vertical" Value="True" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Vertical">
+                <Setter Property="Width" Value="Auto" />
+                <Setter Property="Height" Value="15" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Tray" TargetType="GroupBox">
+        <Setter Property="Padding" Value="0,2,2,0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupBox">
+                    <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Top">
+                <Setter Property="Padding" Value="0,0,2,2" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Left">
+                <Setter Property="Padding" Value="0,0,2,2" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Right">
+                <Setter Property="Padding" Value="2,0,0,2" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="TrayIconFrame" TargetType="Border">
+        <Setter Property="Background" Value="Transparent" />
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Horizontal" />
+                    <Condition Binding="{Binding Rows, RelativeSource={RelativeSource AncestorType=Window}}" Value="1" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Height" Value="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=controls:NotifyIconList}}" />
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="NotifyIcon" TargetType="Image">
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Margin" Value="4,4" />
+        <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality" />
+    </Style>
+    <Style x:Key="TrayToggleButton" TargetType="ToggleButton">
+        <Setter Property="AutomationProperties.Name" Value="{DynamicResource notification_area}" />
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="0,0,1,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <aero:AeroTrayChevron x:Name="Arrow" FlowDirection="LeftToRight" />
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Top">
+                            <Setter TargetName="Arrow" Property="Edge" Value="Top" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Left">
+                            <Setter TargetName="Arrow" Property="Edge" Value="Left" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding AppBarEdge, RelativeSource={RelativeSource AncestorType=Window}}" Value="Right">
+                            <Setter TargetName="Arrow" Property="Edge" Value="Right" />
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Arrow" Property="State" Value="Hot" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Arrow" Property="State" Value="Hot" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Arrow" Property="State" Value="Pressed" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Arrow" Property="State" Value="Pressed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Vertical">
+                <Setter Property="Height" Value="23" />
+                <Setter Property="Width" Value="28" />
+                <Setter Property="Margin" Value="0" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="ToolbarButton" TargetType="Button">
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Face" Background="Transparent" Padding="3" BorderThickness="1" CornerRadius="3">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{StaticResource AeroHot}" />
+                            <Setter TargetName="Face" Property="BorderBrush" Value="{StaticResource AeroEdge}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Face" Property="Background" Value="{StaticResource AeroDown}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Clock" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource GlobalFontSize}" />
+        <Setter Property="Foreground" Value="{DynamicResource ClockForeground}" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextOptions.TextRenderingMode" Value="Auto" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Source={x:Static SystemParameters.HighContrast}}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.WindowTextBrushKey}}" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <ControlTemplate x:Key="ClockTemplateKey" TargetType="UserControl">
+        <aero:AeroClockFace x:Name="Face" Padding="8,3">
+            <Viewbox StretchDirection="DownOnly" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock x:Name="ClockText" Style="{DynamicResource Clock}" Text="{Binding Now, StringFormat=t, Mode=OneWay}" />
+                    <TextBlock x:Name="Day" Style="{DynamicResource Clock}" Text="{Binding Now, StringFormat=dddd, Mode=OneWay}" />
+                    <TextBlock x:Name="Date" Style="{DynamicResource Clock}" Text="{Binding Now, StringFormat=d, Mode=OneWay}" />
+                </StackPanel>
+            </Viewbox>
+        </aero:AeroClockFace>
+        <ControlTemplate.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Horizontal" />
+                    <Condition Binding="{Binding Rows, RelativeSource={RelativeSource AncestorType=Window}}" Value="1" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="Day" Property="Visibility" Value="Collapsed" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Horizontal" />
+                    <Condition Binding="{Binding Rows, RelativeSource={RelativeSource AncestorType=Window}}" Value="1" />
+                    <Condition Binding="{Binding SmallIcons, RelativeSource={RelativeSource AncestorType=Window}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="Date" Property="Visibility" Value="Collapsed" />
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Vertical">
+                <Setter TargetName="Face" Property="Padding" Value="1,5" />
+                <Setter TargetName="Face" Property="MinHeight" Value="60" />
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType=Window}}" Value="Vertical" />
+                    <Condition Binding="{Binding Narrow, ElementName=Face}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="Day" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Date" Property="Visibility" Value="Collapsed" />
+            </MultiDataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+</ResourceDictionary>

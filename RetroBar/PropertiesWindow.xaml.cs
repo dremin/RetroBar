@@ -77,6 +77,8 @@ namespace RetroBar
             _screen = screen;
 
             InitializeComponent();
+            if (screen != null)
+                MaxHeight = Math.Max(200, (screen.WorkingArea.Bottom - screen.WorkingArea.Top) / dpiScale - 20);
 
             LoadPreviewHeight();
             LoadAutoStart();
@@ -87,12 +89,16 @@ namespace RetroBar
             LoadWidth();
             LoadAppInfo();
             LoadClockActions();
+            UpdateSuperbarOptions();
+            UpdateAeroOptions();
 
             Settings.Instance.PropertyChanged += Settings_PropertyChanged;
         }
 
         private void Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
+            if (e.PropertyName is nameof(Settings.Theme) or nameof(Settings.Edge)) UpdateSuperbarOptions();
+            UpdateAeroOptions(e.PropertyName);
             if (e.PropertyName == nameof(Settings.LockTaskbar))
             {
                 OnPropertyChanged(nameof(IsLocked));
@@ -146,7 +152,7 @@ namespace RetroBar
         {
             try
             {
-                RegistryKey rKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", false);
+                using RegistryKey rKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", false);
                 List<string> rKeyValueNames = rKey?.GetValueNames().ToList();
 
                 if (rKeyValueNames != null)
@@ -289,12 +295,12 @@ namespace RetroBar
                     Top = (_screen.Bounds.Top / _dpiScale) + _barSize + 10;
                     break;
                 case AppBarEdge.Right:
-                    Left = (_screen.Bounds.Right / _dpiScale) - _barSize - Width - 10;
+                    Left = (_screen.Bounds.Right / _dpiScale) - _barSize - ActualWidth - 10;
                     Top = (_screen.WorkingArea.Top / _dpiScale) + 10;
                     break;
                 case AppBarEdge.Bottom:
                     Left = (_screen.WorkingArea.Left / _dpiScale) + 10;
-                    Top = (_screen.Bounds.Bottom / _dpiScale) - _barSize - Height - 10;
+                    Top = (_screen.Bounds.Bottom / _dpiScale) - _barSize - ActualHeight - 10;
                     break;
             }
         }
@@ -312,11 +318,11 @@ namespace RetroBar
             fbd.UseDescriptionForTitle = true;
 #endif
             fbd.ShowNewFolderButton = false;
-            fbd.SelectedPath = Settings.Instance.QuickLaunchPath;
+            fbd.SelectedPath = Settings.Instance.CurrentQuickLaunchPath;
 
             if (fbd.ShowDialog() == System.Windows.Forms.DialogResult.OK)
             {
-                Settings.Instance.QuickLaunchPath = fbd.SelectedPath;
+                Settings.Instance.CurrentQuickLaunchPath = fbd.SelectedPath;
             }
         }
 
@@ -328,15 +334,33 @@ namespace RetroBar
                 _themesWatcher.Created -= ThemesWatcher_Created;
                 _themesWatcher.Deleted -= ThemesWatcher_Deleted;
                 _themesWatcher.Renamed -= ThemesWatcher_Renamed;
+                _themesWatcher.Dispose();
             }
             Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
         }
 
         private void PropertiesWindow_OnLoaded(object sender, RoutedEventArgs e)
         {
-            Left = 10;
-            Top = (ScreenHelper.PrimaryMonitorDeviceSize.Height / DpiHelper.DpiScale) - Height - 40;
             UpdateWindowPosition();
+            SizeChanged += KeepWithinWorkArea;
+        }
+
+        // Switching to a side bar or opening the color mixer can make the dialog
+        // taller after its initial bottom-edge placement. Preserve manual moves.
+        private void KeepWithinWorkArea(object sender, SizeChangedEventArgs e)
+        {
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() =>
+            {
+                if (!IsVisible) return;
+                var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+                if (!ManagedShell.Interop.NativeMethods.GetWindowRect(handle, out var bounds)) return;
+                var work = Screen.FromHandle(handle).WorkingArea;
+                var dpi = System.Windows.Media.VisualTreeHelper.GetDpi(this);
+                int x = Math.Clamp(bounds.Left, work.Left, Math.Max(work.Left, work.Right - bounds.Width));
+                int y = Math.Clamp(bounds.Top, work.Top, Math.Max(work.Top, work.Bottom - bounds.Height));
+                if (x != bounds.Left) Left += (x - bounds.Left) / dpi.DpiScaleX;
+                if (y != bounds.Top) Top += (y - bounds.Top) / dpi.DpiScaleY;
+            }));
         }
 
         private void PropertiesWindow_OnContentRendered(object sender, EventArgs e)
@@ -344,11 +368,11 @@ namespace RetroBar
             UpdateWindowPosition();
         }
 
-        private void CbAutoStart_OnChecked(object sender, RoutedEventArgs e)
+        private void CbAutoStart_OnClick(object sender, RoutedEventArgs e)
         {
             try
             {
-                RegistryKey rKey = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
+                using RegistryKey rKey = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");
                 var chkBox = (System.Windows.Controls.CheckBox)sender;
 
                 if (chkBox.IsChecked.Equals(false))
@@ -398,7 +422,7 @@ namespace RetroBar
         {
             if (cboMultiMonMode.SelectedItem == null)
             {
-                cboMultiMonMode.SelectedValue = cboMultiMonMode.Items[(int)Settings.Instance.MultiMonMode];
+                cboMultiMonMode.SelectedValue = cboMultiMonMode.Items[(int)Settings.Instance.CurrentMultiMonMode];
             }
         }
 
@@ -422,7 +446,7 @@ namespace RetroBar
         {
             if (cboClockAction.SelectedItem == null)
             {
-                cboClockAction.SelectedValue = cboClockAction.Items[(int)Settings.Instance.ClockClickAction];
+                cboClockAction.SelectedValue = cboClockAction.Items[(int)Settings.Instance.CurrentClockAction];
             }
         }
 
@@ -451,9 +475,10 @@ namespace RetroBar
             }
             if (cboWinNumHotkeysAction.SelectedItem == null)
             {
-                cboWinNumHotkeysAction.SelectedValue = cboWinNumHotkeysAction.Items[(int)Settings.Instance.WinNumHotkeysAction];
+                cboWinNumHotkeysAction.SelectedValue = cboWinNumHotkeysAction.Items[(int)Settings.Instance.CurrentWinNumHotkeysAction];
             }
-            else if (e.RemovedItems.Count > 0 && e.RemovedItems[0] == cboWinNumHotkeysAction.Items[0])
+            else if (cboWinNumHotkeysAction.IsKeyboardFocusWithin && e.RemovedItems.Count > 0 &&
+                e.RemovedItems[0] == cboWinNumHotkeysAction.Items[0])
             {
                 System.Windows.MessageBox.Show((string)System.Windows.Application.Current.FindResource("hotkey_warning_text"), (string)System.Windows.Application.Current.FindResource("hotkey_warning_title"), MessageBoxButton.OK, MessageBoxImage.Information);
             }

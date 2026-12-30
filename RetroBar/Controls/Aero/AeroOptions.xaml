@@ -1,0 +1,41 @@
+<UserControl x:Class="RetroBar.Controls.Aero.AeroOptions" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:Settings="clr-namespace:RetroBar.Utilities">
+    <ScrollViewer x:Name="AeroScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" MaxHeight="610">
+        <StackPanel Margin="10" Width="351">
+            <ContentControl x:Name="AeroOptionsSample" Margin="0,0,0,6" />
+            <GroupBox Header="{DynamicResource aero_colors}" Margin="0,5,0,0">
+                <StackPanel Margin="3,3,3,7">
+                    <UniformGrid x:Name="ColorSwatches" Columns="8" Rows="2" Margin="0,0,0,3"/>
+                    <CheckBox IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=AeroTransparent}">
+                        <Label Content="{DynamicResource aero_transparent}"/>
+                    </CheckBox>
+                    <DockPanel Margin="0,5,0,5">
+                        <Label Content="{DynamicResource aero_intensity}" Target="{Binding ElementName=ColorIntensity}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="StrengthValue" DockPanel.Dock="Right" MinWidth="37" TextAlignment="Right" />
+                        <Slider x:Name="ColorIntensity" Minimum="10" Maximum="100" IsSnapToTickEnabled="True"
+                                TickFrequency="1" ValueChanged="IntensityChanged" />
+                    </DockPanel>
+                    <Expander x:Name="Mixer" Header="{DynamicResource aero_mixer}" Margin="0,2,0,6">
+                        <Grid Margin="12,7,0,3">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="26"/><RowDefinition Height="26"/><RowDefinition Height="26"/></Grid.RowDefinitions>
+                            <Label Grid.Row="0" VerticalAlignment="Center" Content="{DynamicResource aero_hue}" Target="{Binding ElementName=Hue}"/>
+                            <Label Grid.Row="1" VerticalAlignment="Center" Content="{DynamicResource aero_saturation}" Target="{Binding ElementName=Saturation}"/>
+                            <Label Grid.Row="2" VerticalAlignment="Center" Content="{DynamicResource aero_brightness}" Target="{Binding ElementName=Brightness}"/>
+                            <Slider x:Name="Hue" Grid.Row="0" Grid.Column="1" Maximum="360" ValueChanged="MixChanged" />
+                            <Slider x:Name="Saturation" Grid.Row="1" Grid.Column="1" Maximum="100" ValueChanged="MixChanged"/>
+                            <Slider x:Name="Brightness" Grid.Row="2" Grid.Column="1" Maximum="100" ValueChanged="MixChanged"/>
+                        </Grid>
+                    </Expander>
+                    <DockPanel Margin="0,4,0,0">
+                        <Button x:Name="ResetPalette" Content="{DynamicResource aero_restore_color}" DockPanel.Dock="Right" Click="RestoreColors_Click" />
+                        <Border x:Name="SelectedColor" Width="32" Height="20" Margin="0,0,6,0" BorderBrush="#80506070" BorderThickness="1"/>
+                        <TextBlock x:Name="ColorCode" FontFamily="Consolas" />
+                    </DockPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

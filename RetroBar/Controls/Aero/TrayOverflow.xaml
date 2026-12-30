@@ -1,0 +1,77 @@
+<Popup x:Class="RetroBar.Controls.Aero.TrayOverflow" x:ClassModifier="internal"
+       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:local="clr-namespace:RetroBar.Controls"
+       xmlns:dd="urn:gong-wpf-dragdrop"
+       Placement="Custom" AllowsTransparency="True"
+       StaysOpen="False" Opened="Overflow_Opened" Closed="Overflow_Closed">
+    <Border x:Name="OverflowPanel" Focusable="True" UseLayoutRounding="True"
+            KeyboardNavigation.IsTabStop="False" KeyboardNavigation.ControlTabNavigation="Cycle"
+            KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle"
+            PreviewKeyDown="Overflow_KeyDown" SnapsToDevicePixels="True"
+            Background="#E9F2FB" BorderBrush="#5D7287" BorderThickness="1" CornerRadius="5" Padding="3">
+        <Border Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}"
+                BorderBrush="#A6B5C4" BorderThickness="1" CornerRadius="2">
+            <StackPanel>
+                <ScrollViewer x:Name="OverflowScroll" Margin="6" Focusable="False"
+                              HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="OverflowIcons" Focusable="False" MinHeight="32"
+                                  dd:DragDrop.IsDragSource="True" dd:DragDrop.IsDropTarget="True"
+                                  dd:DragDrop.DragDropContext="NotifyIconList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel ItemWidth="32" ItemHeight="32" Background="Transparent"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="Cell" BorderThickness="1" CornerRadius="3">
+                                    <!-- A popup has its own visual tree. Retain the real monitor's tray host. -->
+                                    <local:NotifyIcon Host="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                      AutomationProperties.Name="{Binding Title}" Loaded="OverflowIcon_Loaded">
+                                        <local:NotifyIcon.Resources>
+                                            <Style x:Key="TrayIconFrame" TargetType="Border">
+                                                <Setter Property="Background" Value="Transparent"/>
+                                            </Style>
+                                            <Style TargetType="Image" x:Key="NotifyIcon">
+                                                <Setter Property="FlowDirection" Value="LeftToRight"/>
+                                                <Setter Property="Width" Value="16"/>
+                                                <Setter Property="Height" Value="16"/>
+                                                <Setter Property="Margin" Value="7"/>
+                                                <Setter Property="RenderOptions.BitmapScalingMode" Value="HighQuality"/>
+                                            </Style>
+                                        </local:NotifyIcon.Resources>
+                                    </local:NotifyIcon>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <Trigger SourceName="Cell" Property="IsKeyboardFocusWithin" Value="True">
+                                        <Setter TargetName="Cell" Property="BorderBrush"
+                                                Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                                    </Trigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+                <Border Background="{DynamicResource {x:Static SystemColors.ControlBrushKey}}"
+                        BorderBrush="#DFDFDF" BorderThickness="0,1,0,0" Padding="6,7">
+                    <Button Content="{DynamicResource customize}" Click="OverflowCustomize_Click"
+                            HorizontalAlignment="Center" FontFamily="Segoe UI" FontSize="12"
+                            Foreground="{DynamicResource {x:Static SystemColors.HotTrackBrushKey}}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <AccessText x:Name="Link" Text="{TemplateBinding Content}"/>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Link" Property="TextDecorations" Value="Underline"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Border>
+</Popup>

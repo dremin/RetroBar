@@ -1,0 +1,177 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="JumpDocument">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#718CA9" Geometry="M2,0 H10 L14,4 V16 H2 Z"/>
+                <GeometryDrawing Brush="White" Geometry="M3,1 H9 V5 H13 V15 H3 Z"/>
+                <GeometryDrawing Brush="#6395C4" Geometry="M5,7 H11 V8 H5 Z M5,10 H10 V11 H5 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <LinearGradientBrush x:Key="PinMetal" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#E5FFFF" Offset="0"/>
+        <GradientStop Color="#63D2FF" Offset=".32"/>
+        <GradientStop Color="#158CDB" Offset=".55"/>
+        <GradientStop Color="#07529D" Offset=".82"/>
+        <GradientStop Color="#62C7FF" Offset="1"/>
+    </LinearGradientBrush>
+    <DrawingGroup x:Key="PinHead">
+        <GeometryDrawing Brush="Transparent" Geometry="M0,0 H16 V16 H0 Z"/>
+        <GeometryDrawing Brush="#426B96" Geometry="M3,6 Q4,4 7,5 L11,1 Q13,0 15,3 L15,5 11,9 Q12,12 10,13 Q5,12 3,6 Z"/>
+        <GeometryDrawing Brush="{StaticResource PinMetal}" Geometry="M4,6 L7,6 11,2 Q14,2 14,5 L10,9 10,12 Q6,11 4,6 Z"/>
+        <GeometryDrawing Brush="#C2F1FF" Geometry="M7,6 L11,2 12,3 8,7 Z M4,6 Q8,6 10,11 Q7,8 4,6 Z"/>
+    </DrawingGroup>
+    <DrawingImage x:Key="JumpPin">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#45648A" Geometry="M0,16 L6,8 8,10 Z"/>
+                <StaticResource ResourceKey="PinHead"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="JumpUnpin">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#226BB4" Geometry="M6,7 Q0,5 1,10 C2,16 10,16 9,12 L7,10 Q8,14 5,13 C2,12 1,7 6,9 Z"/>
+                <StaticResource ResourceKey="PinHead"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="JumpClose">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H16 V16 H0 Z"/>
+                <GeometryDrawing Brush="#53697D" Geometry="M2,1 H14 L15,2 V14 L14,15 H2 L1,14 V2 Z"/>
+                <GeometryDrawing Brush="#FCDFBA" Geometry="M2,2 H14 V14 H2 Z"/>
+                <GeometryDrawing Geometry="M3,3 H13 V13 H3 Z">
+                    <GeometryDrawing.Brush>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#ED9B7C" Offset="0"/>
+                            <GradientStop Color="#CD472A" Offset=".5"/>
+                            <GradientStop Color="#A72B0E" Offset=".51"/>
+                            <GradientStop Color="#EB5933" Offset="1"/>
+                        </LinearGradientBrush>
+                    </GeometryDrawing.Brush>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="White" Geometry="M4,5 L5,4 8,7 11,4 12,5 9,8 12,11 11,12 8,9 5,12 4,11 7,8 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <Style x:Key="JumpFrame" TargetType="Border">
+        <Setter Property="Width" Value="230"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="Background" Value="#BF70B8DF"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+    <!-- The eight DIP shadow also keeps the visible frame clear of the taskbar. -->
+    <ControlTemplate x:Key="JumpTemplate" TargetType="ItemsControl">
+        <Grid Margin="8" UseLayoutRounding="True" SnapsToDevicePixels="True"
+              TextElement.FontFamily="Segoe UI, Microsoft YaHei UI" TextElement.FontSize="12"
+              TextOptions.TextFormattingMode="Display">
+            <Border Background="Black" CornerRadius="4" Margin="8" IsHitTestVisible="False">
+                <Border.Effect>
+                    <DropShadowEffect ShadowDepth="1" BlurRadius="26" Opacity=".95"/>
+                </Border.Effect>
+            </Border>
+            <Border x:Name="Glass" Style="{StaticResource JumpFrame}"/>
+            <Border CornerRadius="6" BorderThickness="1" BorderBrush="#CF000C14">
+                <Border CornerRadius="5" BorderThickness="1" BorderBrush="#CFFFFFFF" Padding="4">
+                    <Border BorderBrush="#85FFFFFF" BorderThickness="1" CornerRadius="2">
+                        <Border BorderBrush="#AA001A31" BorderThickness="1" CornerRadius="1" Background="#F1F5FB">
+                            <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          Focusable="False" CanContentScroll="False" Padding="0,8">
+                                <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                            </ScrollViewer>
+                        </Border>
+                    </Border>
+                </Border>
+            </Border>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="Tag" Value="Destinations">
+                <Setter TargetName="Scroll" Property="Padding" Value="0,0,0,8"/>
+                <Setter TargetName="Scroll" Property="Background">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#F0F5FB" Offset="0"/>
+                            <GradientStop Color="White" Offset=".25"/>
+                            <GradientStop Color="#F1F5FB" Offset=".60"/>
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style x:Key="JumpMenu" TargetType="ContextMenu">
+        <Setter Property="Template" Value="{StaticResource JumpTemplate}"/>
+        <Setter Property="HasDropShadow" Value="False"/>
+    </Style>
+    <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="Separator">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Separator">
+                    <Border Margin="0,15,0,0" Height="12">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <GradientStop Color="#C4D3E7" Offset="0"/>
+                                <GradientStop Color="#E7EEF7" Offset=".2"/>
+                                <GradientStop Color="#F1F5FB" Offset=".45"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="MenuItem">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Chrome" Height="23" Margin="2,0" CornerRadius="3" BorderThickness="1"
+                            Background="Transparent" Padding="6,0">
+                        <DockPanel>
+                            <Image Width="16" Height="16" Margin="0,0,6,0"
+                                   Source="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <AccessText VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                        Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Chrome" Property="BorderBrush" Value="#7EB5DE"/>
+                            <Setter TargetName="Chrome" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#F5FBFF" Offset="0"/>
+                                        <GradientStop Color="#CDE9FF" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="#707880"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="Section">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="MenuItem">
+                            <DockPanel Height="27" Margin="7,0,5,0">
+                                <TextBlock Text="{TemplateBinding Header}" VerticalAlignment="Center" Foreground="#003399" Margin="0,0,4,0"/>
+                                <Border Height="1" VerticalAlignment="Center" Background="#AABBDE"/>
+                            </DockPanel>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

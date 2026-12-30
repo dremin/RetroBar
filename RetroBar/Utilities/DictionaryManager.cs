@@ -44,6 +44,8 @@ namespace RetroBar.Utilities
             {
                 SetTheme(Settings.Instance.Theme);
             }
+            Settings.Instance.UsesSuperbar = Application.Current.TryFindResource("UseSuperbar") is true;
+            Settings.Instance.AeroResourcesLoaded = Application.Current.TryFindResource("Win7Aero") is true;
         }
 
         private void SetSystemThemeParams()
@@ -69,7 +71,8 @@ namespace RetroBar.Utilities
         private static ResourceDictionary GetActualThemeDictionary()
         {
             foreach (ResourceDictionary rd in GetMergedDictionaries()
-                .Where(rd => rd.Source.ToString().Contains($"{THEME_FOLDER}/")))
+                .Where(rd => string.Equals(Path.GetFileName(Path.GetDirectoryName(rd.Source?.OriginalString)),
+                    THEME_FOLDER, StringComparison.OrdinalIgnoreCase)))
             {
                 return rd;
             }
@@ -79,9 +82,9 @@ namespace RetroBar.Utilities
 
         private void ClearPreviousThemes()
         {
-            if (GetActualThemeDictionary() != null)
+            while (GetActualThemeDictionary() is ResourceDictionary theme)
             {
-                _ = GetMergedDictionaries().Remove(GetActualThemeDictionary());
+                _ = GetMergedDictionaries().Remove(theme);
             }
         }
 

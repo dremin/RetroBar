@@ -44,7 +44,8 @@ namespace RetroBar.Utilities
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Settings.ShowMultiMon) && AppBarScreen.FromAllScreens().Count > 1)
+            if (e.PropertyName is nameof(Settings.ShowMultiMon) or nameof(Settings.ShowSuperbarMultiMon) &&
+                AppBarScreen.FromAllScreens().Count > 1)
             {
                 ReopenTaskbars();
             }
@@ -125,7 +126,7 @@ namespace RetroBar.Utilities
             }
 
             // In single-monitor mode, just use the primary screen and early-return
-            if (!Settings.Instance.ShowMultiMon)
+            if (!Settings.Instance.CurrentMultiMon)
             {
                 if (_taskbars.Count > 0)
                 {
@@ -165,6 +166,7 @@ namespace RetroBar.Utilities
                 {
                     ShellLogger.Debug($"WindowManager: Updating taskbar on screen {screen.DeviceName}");
                     taskbar.Screen = screen;
+                    taskbar.UpdateMonitorControls();
                     taskbar.UpdatePosition();
                 }
             }
@@ -266,7 +268,7 @@ namespace RetroBar.Utilities
 
             ShellLogger.Debug($"WindowManager: Opening taskbars");
 
-            if (Settings.Instance.ShowMultiMon)
+            if (Settings.Instance.CurrentMultiMon)
             {
                 foreach (var screen in _screenState)
                 {
