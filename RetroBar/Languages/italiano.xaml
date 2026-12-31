@@ -34,7 +34,7 @@
     <s:String x:Key="show_multi_mon">Mostra su _più monitor</s:String>
     <s:String x:Key="show_start_button_multi_mon">Mostra il pulsante Start su tutte le barre delle applicazioni</s:String>
     <s:String x:Key="show_quick_launch">Mostra A_vvio veloce</s:String>
-    <s:String x:Key="select_location">Cam_bia cartella...</s:String>
+    <s:String x:Key="select_location">Ca_mbia cartella...</s:String>
     <s:String x:Key="quick_launch_folder">Selezione della cartella Avvio veloce</s:String>
     <s:String x:Key="show_badges">Mostra gli indicatori di notifica</s:String>
     <s:String x:Key="show_window_previews">Mostra le anteprime delle finestre</s:String>
@@ -49,6 +49,7 @@
         <s:String>Solo sulla barra delle applicazioni in cui è aperta la finestra</s:String>
         <s:String>Sulla barra delle applicazioni principale e su quella in cui è aperta la finestra</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Inverti i colori in scala di _grigi:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Quando richiesto dal tema</s:String>
         <s:String>Sempre</s:String>
@@ -67,7 +68,13 @@
         <s:String>Apri il calendario Modern</s:String>
         <s:String>Apri il Centro notifiche</s:String>
     </x:Array>
-    <s:String x:Key="auto_hide_transparent">Rendi trasparente la barra delle applicazioni quando è nascosta</s:String>
+    <s:String x:Key="task_wheel_action">Azione della rote_llina del mouse:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Nessuna azione</s:String>
+        <s:String>Riduci a icona/ripristina finestra</s:String>
+    </x:Array>
+    <s:String x:Key="allow_alternate_maximized_appearance">Consenti aspetto alternati_vo con finestra ingrandita</s:String>
+    <s:String x:Key="auto_hide_transparent">Nascondi la linea della _barra quando è nascosta automaticamente</s:String>
     <s:String x:Key="version">Versione {0}</s:String>
     <s:String x:Key="visit_on_github">Visita la pagina di RetroBar su GitHub</s:String>
     <s:String x:Key="taskbar_scale">Scala della barra delle applicazioni</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar sostituirà i tasti di scelta rapida predefiniti della barra delle applicazioni di Windows. Anche dopo aver chiuso RetroBar, i tasti di scelta rapida non verranno ripristinati fino alla disconnessione o al riavvio del computer.</s:String>
     <s:String x:Key="allow_blur_behind">Consenti l'effetto di sfocatura _dietro la barra trasparente</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Visualizza le opzioni di formattazione disponibili</s:String>
+    <s:String x:Key="clock_format_warning">Nota: il formato personalizzato dell'orologio potrebbe non funzionare come previsto se il tema selezionato ne specifica uno proprio.</s:String>
+    <s:String x:Key="override_clock_format">_Formato personalizzato dell'orologio:</s:String>
+    <s:String x:Key="override_ampm_designators">Indicatori AM/PM persona_lizzati:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Personalizza le notifiche</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar visualizza le icone delle notifiche attive o urgenti e nasconde quelle inattive. È possibile modificare il comportamento di ciascuna icona nell'elenco seguente.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">_Proprietà</s:String>
     <s:String x:Key="update_available">A_ggiornamento disponibile...</s:String>
     <s:String x:Key="exit_retrobar">_Esci da RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Riavv_ia RetroBar</s:String>
     <s:String x:Key="customize_notifications_menu">Perso_nalizza le notifiche...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Blocca la barra delle applicazioni</s:String>
 
@@ -147,7 +162,7 @@
     <s:String x:Key="show_hidden">Mostra icone nascoste</s:String>
     <s:String x:Key="hide">Nascondi</s:String>
 
-    <s:String x:Key="open_folder">Apri cartella</s:String>
+    <s:String x:Key="open_folder">&amp;Apri cartella</s:String>
 
     <s:String x:Key="ime_input_tip_enabled">Fare clic con il pulsante destro del mouse per visualizzare le opzioni IME</s:String>
     <s:String x:Key="ime_input_tip_disabled">IME disattivato</s:String>
