@@ -49,6 +49,7 @@
         <s:String>Ista opravilna vrstica kot okno</s:String>
         <s:String>Ista opravilna vrstica kot okno in primarna opravilna vrstica</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Obrati barve v sivinski lestvici:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Po potrebi po temi</s:String>
         <s:String>Vedno</s:String>
@@ -66,6 +67,11 @@
         <s:String>Odpri koledar Aero</s:String>
         <s:String>Odpri koledar Modern</s:String>
         <s:String>Odpri center za obvestila</s:String>
+    </x:Array>
+    <s:String x:Key="task_wheel_action">Delovanje kolesca miške:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Ne stori ničesar</s:String>
+        <s:String>Zmanjšaj/ponovno prikaži okno</s:String>
     </x:Array>
     <s:String x:Key="auto_hide_transparent">Skrij vrstico opravilne vrstice, ko je skrita z avtomatskim skritjem</s:String>
     <s:String x:Key="allow_alternate_maximized_appearance">Omogoči drugačen videz pri povečanem oknu</s:String>
@@ -92,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar bo prevladal nad bližnjicami na opravilni vrstici Windows. Tudi če je RetroBar zaprt, se ne bodo obnovile v Windows, dokler se ne odjavite in ponovno prijavite.</s:String>
     <s:String x:Key="allow_blur_behind">Dovoli _zamegljenost za prozorno opravilno vrstico</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Oglejte si razpoložljive možnosti oblikovanja</s:String>
+    <s:String x:Key="clock_format_warning">Opomba: Prilagojeno oblikovanje ure morda ne bo delovalo, kot je pričakovano, če izbrana tema določa lasten format.</s:String>
+    <s:String x:Key="override_clock_format">Prilagojena oblika prikaza ure:</s:String>
+    <s:String x:Key="override_ampm_designators">Po meri oblikovani označevalci:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Prilagajanje obvestil</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar prikaže ikone za aktivna in nujna obvestila, neaktivna pa skrije. To dejanje lahko spremenite za elemente na spodnjem seznamu.</s:String>
@@ -128,6 +141,7 @@
     <s:String x:Key="tray_properties">Lastnosti</s:String>
     <s:String x:Key="update_available">_Na voljo je posodobitev...</s:String>
     <s:String x:Key="exit_retrobar">_Izhod iz RetroBarja</s:String>
+    <s:String x:Key="restart_retrobar">Ponovni zagon RetroBarja</s:String>
     <s:String x:Key="customize_notifications_menu">_Prilagajanje obvestil...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Zakleni opravilno vrstico</s:String>
 
