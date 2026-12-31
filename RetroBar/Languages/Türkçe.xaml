@@ -49,8 +49,9 @@
         <s:String>Pencerenin açıldığı görev çubuğu</s:String>
         <s:String>Ana görev çubuğu ve pencerenin açıldığı görev çubuğu</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">_Gri tonlamalı renkleri ters çevir:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
-        <s:String>Tema için gerekli olduğunda</s:String>
+            <s:String>Tema için gerekli olduğunda</s:String>
         <s:String>Her zaman</s:String>
         <s:String>Asla</s:String>
     </x:Array>
@@ -67,7 +68,13 @@
         <s:String>Modern takvimi aç</s:String>
         <s:String>Bildirim Merkezini aç</s:String>
     </x:Array>
+        <s:String x:Key="task_wheel_action">F_are tekerleği eylemi:</s:String>
+        <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Hiçbir şey yapma</s:String>
+        <s:String>Pencereyi küçült/geri yükle</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Otomatik gizle ile gizlendiğinde görev ç_ubuğu çizgisini gizle</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Pencere ekranı kapladığında alternatif görünüme i_zin ver</s:String>
     <s:String x:Key="version">Sürüm {0}</s:String>
     <s:String x:Key="visit_on_github">RetroBar'ı GitHub'da ziyaret edin</s:String>
     <s:String x:Key="taskbar_scale">Görev çubuğu ölçeği</s:String>
@@ -92,6 +99,13 @@
     <s:String x:Key="allow_blur_behind">Şeffaf görev çubuğunun arkasındaki öğelerin bulanıklaştırılmasına izin ver</s:String>
     <s:String x:Key="ok_dialog">Tamam</s:String>
 
+    <s:String x:Key="clock_format_help">Mevcut biçimlendirme ayarlarını göster</s:String>
+    <s:String x:Key="clock_format_warning">Not: Eğer seçtiğiniz tema kendi biçimlendirme şeklini uyguluyorsa özelleştirilmiş saat tanımlaması beklendiği gibi çalışmayabilir.</s:String>
+    <s:String x:Key="override_clock_format">Özelleştirilmiş saat _biçimi:</s:String>
+    <s:String x:Key="override_ampm_designators">Özelleştirilmiş t_anımlayıcı:</s:String>
+    <s:String x:Key="am_designator">ÖÖ:</s:String>
+    <s:String x:Key="pm_designator">ÖS:</s:String>
+    
     <s:String x:Key="customize_notifications">Bildirimleri Özelleştir</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar, etkin ve acil uyarıların simgelerini gösterirken pasif olanları gizler. Bu durumu aşağıdaki listede bulunan öğeler için değiştirebilirsiniz.</s:String>
     <s:String x:Key="customize_notifications_instruction">Bir öğe seçip bildirim durumunu belirleyin:</s:String>
@@ -124,9 +138,10 @@
     <s:String x:Key="undo_minimize_all">Geri Al Tümünü Simge Durumuna Küçült</s:String>
     <s:String x:Key="show_taskman_2k">_Görev Yöneticisi...</s:String>
     <s:String x:Key="show_taskman">_Görev Yöneticisi...</s:String>
-    <s:String x:Key="tray_properties">Özellikle_r</s:String>
-    <s:String x:Key="update_available">Güncelleme mevc_ut...</s:String>
-    <s:String x:Key="exit_retrobar">R_etroBar'dan Çık</s:String>
+    <s:String x:Key="tray_properties">Ö_zellikler</s:String>
+    <s:String x:Key="update_available">Güncelleme m_evcut...</s:String>
+    <s:String x:Key="exit_retrobar">RetroBar'dan _Çık</s:String>
+    <s:String x:Key="restart_retrobar">RetroBar'ı _Yeniden Başlat</s:String>
     <s:String x:Key="customize_notifications_menu">B_ildirimleri Özelleştir...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Görev Çubuğunu Kilitle</s:String>
 
@@ -143,7 +158,7 @@
     <s:String x:Key="maximize">_Ekranı kapla</s:String>
     <s:String x:Key="close">_Kapat</s:String>
     <s:String x:Key="end_task">_Görevi sonlandır</s:String>
-
+    
     <s:String x:Key="show_hidden">Gizli simgeleri göster</s:String>
     <s:String x:Key="hide">Gizle</s:String>
 
@@ -168,4 +183,8 @@
     <s:String x:Key="ime_conversion_general">_Genel</s:String>
     <s:String x:Key="ime_conversion_none">D_önüştürme yok</s:String>
     <s:String x:Key="input_switcher_item_format">{0} — {1}</s:String>
+    
+    <!-- Items below are settings, and should always be in English -->
+    <FlowDirection x:Key="flow_direction">LeftToRight</FlowDirection>
+    <FontFamily x:Key="start_text_xp_font_family">Franklin Gothic</FontFamily>
 </ResourceDictionary>
