@@ -49,6 +49,7 @@
         <s:String>نفس شريط المهام الذي توجد عليه النافذة</s:String>
         <s:String>نفس شريط المهام الذي توجد عليه النافذة وشريط المهام الرئيسي</s:String>
     </x:Array>
+	<s:String x:Key="invert_grayscale_colors">_عكس ألوان التدرج الرمادي:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>عند الحاجة حسب السمة</s:String>
         <s:String>دائمًا</s:String>
@@ -67,7 +68,13 @@
         <s:String>فتح التقويم الحديث</s:String>
         <s:String>فتح مركز الإشعارات</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">_إجراء عجلة الفأرة:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>عدم تنفيذ أي إجراء</s:String>
+        <s:String>تصغير/استعادة النافذة</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">إخفاء خط شريط الم_هام عند استخدام الإخفاء التلقائي</s:String>
+	<s:String x:Key="allow_alternate_maximized_appearance">_السماح بمظهر بديل عند تكبير النافذة</s:String>
     <s:String x:Key="version">الإصدار {0}</s:String>
     <s:String x:Key="visit_on_github">زيارة RetroBar على GitHub</s:String>
     <s:String x:Key="taskbar_scale">مقياس شريط المهام</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">سيقوم RetroBar باستبدال اختصارات شريط مهام ويندوز. حتى إذا أغلقت RetroBar، فلن تعود الاختصارات الأصلية حتى تقوم بتسجيل الخروج والعودة.</s:String>
 	<s:String x:Key="allow_blur_behind">تمكين تمويه الخلفية خلف شريط المهام الشفاف</s:String>
     <s:String x:Key="ok_dialog">موافق</s:String>
+
+    <s:String x:Key="clock_format_help">عرض خيارات التنسيق المتاحة</s:String>
+    <s:String x:Key="clock_format_warning">ملاحظة: قد لا يعمل تنسيق الساعة المخصص كما هو متوقع إذا كان المظهر المحدد يحدد تنسيقه الخاص.</s:String>
+    <s:String x:Key="override_clock_format">_تنسيق الساعة المخصص:</s:String>
+    <s:String x:Key="override_ampm_designators">_تسميات صباحًا/مساءً مخصصة:</s:String>
+    <s:String x:Key="am_designator">صباحًا:</s:String>
+    <s:String x:Key="pm_designator">مساءً:</s:String>
 
     <s:String x:Key="customize_notifications">تخصيص الإشعارات</s:String>
     <s:String x:Key="customize_notifications_info">يعرض RetroBar أيقونات للإشعارات النشطة والعاجلة ويخفي غير النشطة. يمكنك تغيير هذا السلوك للعناصر في القائمة أدناه.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">_خصائص</s:String>
     <s:String x:Key="update_available">_تحديث متاح...</s:String>
     <s:String x:Key="exit_retrobar">_خروج من RetroBar</s:String>
+	<s:String x:Key="restart_retrobar">_إعادة تشغيل RetroBar</s:String>
     <s:String x:Key="customize_notifications_menu">_تخصيص الإشعارات...</s:String>
     <s:String x:Key="lock_taskbar_menu">_قفل شريط المهام</s:String>
 
