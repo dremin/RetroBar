@@ -70,7 +70,7 @@
     </x:Array>
     <s:String x:Key="task_wheel_action">Aðgerð músarhjólsins:</s:String>
     <x:Array x:Key="task_wheel_action_values" Type="s:String">
-        <s:String>Do nothing</s:String>
+        <s:String>Gerðu ekkert</s:String>
         <s:String>Minnka/endurheimta glugga</s:String>
     </x:Array>
     <s:String x:Key="auto_hide_transparent">Fela _verkstikuna þegar hún er falin með sjálfvirkri fellingu</s:String>
