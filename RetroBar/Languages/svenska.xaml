@@ -49,6 +49,7 @@
         <s:String>Samma aktivitetsfält som fönster</s:String>
         <s:String>Samma aktivitetsfält som fönster och primärt aktivitetsfält</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Invertera gråskalans färger:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>När det behövs efter tema</s:String>
         <s:String>Alltid</s:String>
@@ -67,7 +68,13 @@
         <s:String>Öppna Modern-kalendern</s:String>
         <s:String>Öppna meddelandecentret</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Musrullens funktion:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Gör ingenting</s:String>
+        <s:String>Minimera/återställ fönster</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Dölj aktivitetsfältet linje när det är dolt med automatisk döljning</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Tillåt alternativt utseende när fönstret är maximerat</s:String>
     <s:String x:Key="version">Version {0}</s:String>
     <s:String x:Key="visit_on_github">Besök RetroBar på GitHub</s:String>
     <s:String x:Key="taskbar_scale">Aktivitetsfältets skala</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar åsidosätter Windows aktivitetsfältets snabbtangenter. Även om RetroBar stängs återställs de inte till Windows förrän du loggar ut och loggar in igen.</s:String>
     <s:String x:Key="allow_blur_behind">Tillåt _oskärpa bakom transparent aktivitetsfält</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Visa tillgängliga formateringsalternativ</s:String>
+    <s:String x:Key="clock_format_warning">Obs! Anpassad klockformatering kanske inte fungerar som förväntat om det valda temat anger ett eget format.</s:String>
+    <s:String x:Key="override_clock_format">Anpassat klockformat:</s:String>
+    <s:String x:Key="override_ampm_designators">Anpassade beteckningar:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Anpassa meddelanden</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar visar ikoner för aktiva och brådskande meddelanden, men inaktiva meddelanden döljs. Du kan ange hur meddelanden som rör objekten i listan nedan ska visas.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">Egenskape_r</s:String>
     <s:String x:Key="update_available">_Uppdatering tillgänglig...</s:String>
     <s:String x:Key="exit_retrobar">A_vsluta RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Starta om RetroBar</s:String>
     <s:String x:Key="customize_notifications_menu">A_npassa meddelanden...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Lock the Taskbar</s:String>
 
