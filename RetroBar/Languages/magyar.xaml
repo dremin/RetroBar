@@ -49,6 +49,7 @@
         <s:String>Ugyanaz a tálca, mint az ablaké</s:String>
         <s:String>Ugyanaz a tálca, mint az ablaké és az elsődleges tálca</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">A szürkeárnyalatok színeinek megfordítása:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Téma szerint, ha szükséges</s:String>
         <s:String>Mindig</s:String>
@@ -67,7 +68,13 @@
         <s:String>Megnyitja a Modern naptárat</s:String>
         <s:String>Megnyitja az Értesítési központot</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Az egérgörgő működése:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Semmit sem tesz</s:String>
+        <s:String>Ablak minimalizálása/visszaállítása</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">A tálca sorának elrejtése, ha az automatikus elrejtés funkcióval el van rejtve</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Engedélyezze az alternatív megjelenést maximális ablakméret esetén</s:String>
     <s:String x:Key="version">Verzió {0}</s:String>
     <s:String x:Key="visit_on_github">Látogass el a RetroBar oldalára a GitHubon</s:String>
     <s:String x:Key="taskbar_scale">A tálca mérete</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">A RetroBar felülírja a Windows tálcájának gyorsbillentyűit. Még akkor is, ha a RetroBar bezárva van, ezek a beállítások csak akkor állnak vissza a Windows-ba, ha kijelentkezel, majd újra bejelentkezel.</s:String>
     <s:String x:Key="allow_blur_behind">Az átlátszó tálca mögötti elmosódás engedélyezése</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">A rendelkezésre álló formázási lehetőségek megtekintése</s:String>
+    <s:String x:Key="clock_format_warning">Megjegyzés: Az egyéni óraformázás nem biztos, hogy a várt módon működik, ha a kiválasztott téma saját formátumot határoz meg.</s:String>
+    <s:String x:Key="override_clock_format">Egyéni óraformátum:</s:String>
+    <s:String x:Key="override_ampm_designators">Egyedi jelölők:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Értesítések testreszabása</s:String>
     <s:String x:Key="customize_notifications_info">A RetroBar az aktív és sürgős értesítésekhez ikonokat jelenít meg, az inaktívakat pedig elrejti. Az alábbi listában szereplő elemek esetében módosíthatod ezt a viselkedést.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">_Tulajdonságok</s:String>
     <s:String x:Key="update_available">_Frissítés elérhető...</s:String>
     <s:String x:Key="exit_retrobar">_Kilépés a RetroBarból</s:String>
+    <s:String x:Key="restart_retrobar">Indítsa újra a RetroBaról</s:String>
     <s:String x:Key="customize_notifications_menu">Értesítések testreszabása...</s:String>
     <s:String x:Key="lock_taskbar_menu">A tálca rögzítése</s:String>
 
