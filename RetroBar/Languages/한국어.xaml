@@ -141,7 +141,7 @@
     <s:String x:Key="tray_properties">속성(_R)</s:String>
     <s:String x:Key="update_available">업데이트 가능(_U)...</s:String>
     <s:String x:Key="exit_retrobar">RetroBar 종료(_E)</s:String>
-    <s:String x:Key="restart_retrobar">Retrobar 다시 시작</s:String>
+    <s:String x:Key="restart_retrobar">RetroBar 다시 시작</s:String>
     <s:String x:Key="customize_notifications_menu">알림 사용자 지정(_C)...</s:String>
     <s:String x:Key="lock_taskbar_menu">작업 표시줄 잠금</s:String>
 
