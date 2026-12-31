@@ -49,6 +49,7 @@
         <s:String>Иста плоча со задачи како прозорец</s:String>
         <s:String>Иста плоча со задачи како прозорец и главна плоча со задачи</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Превртете ги боите на сива скала:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Кога е потребно од темата</s:String>
         <s:String>Секогаш</s:String>
@@ -67,7 +68,13 @@
         <s:String>Отвори го календарот Modern</s:String>
         <s:String>Отвори центар за известувања</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Дејство на тркалцето на глувчето:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Не прави ништо</s:String>
+        <s:String>Минимизирај/врати го прозорецот</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Скриј ја плочата со задачи кога е скриена со автоматско скривање</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Дозволете алтернативен изглед со максимизираниот прозорец</s:String>
     <s:String x:Key="version">Верзија {0}</s:String>
     <s:String x:Key="visit_on_github">Посетете го RetroBar на GitHub</s:String>
     <s:String x:Key="taskbar_scale">Скала на плочата со задачи</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar ќе ги препише кратенките на лентата со задачи во Windows. Дури и ако RetroBar е затворен, тие нема да бидат вратени во Windows сè додека не се одјавите и повторно најавите.</s:String>
     <s:String x:Key="allow_blur_behind">Дозволете _замаглување зад транспарентната лента со задачи</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Прикажи достапни опции за форматирање</s:String>
+    <s:String x:Key="clock_format_warning">Забелешка: Прилагоденото форматирање на часовникот може да не функционира како што се очекува ако вашата избрана тема има сопствен формат.</s:String>
+    <s:String x:Key="override_clock_format">Прилагоден формат на часовник:</s:String>
+    <s:String x:Key="override_ampm_designators">Прилагодени означувачи:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Прилагоди известувања</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar прикажува икони за активни и итни известувања, а ги крие неактивните. Можете да го промените ова однесување за елементите во списокот подолу.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">С_војства</s:String>
     <s:String x:Key="update_available">_Достапно ажурирање...</s:String>
     <s:String x:Key="exit_retrobar">_Излез од RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Рестартирај RetroBar</s:String>
     <s:String x:Key="customize_notifications_menu">_Прилагоди известувања...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Заклучи ја плочата со задачи</s:String>
 
