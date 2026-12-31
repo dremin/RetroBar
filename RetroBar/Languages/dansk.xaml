@@ -49,6 +49,7 @@
         <s:String>Samme opgavebjælke som vindue</s:String>
         <s:String>Samme opgavebjælke som vindue og primær opgavebjælke</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Vend gråskalafarverne:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Når det er nødvendigt efter tema</s:String>
         <s:String>Altid</s:String>
@@ -67,7 +68,13 @@
         <s:String>Åbn Modern-kalender</s:String>
         <s:String>Åbn meddelelsescenter</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Musens rullehjulsfunktion:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Gør ingenting</s:String>
+        <s:String>Minimer/genopret vindue</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Hide _taskbar line when hidden with auto-hide</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Tillad et alternativt udseende når vinduet er maksimeret</s:String>
     <s:String x:Key="version">Version {0}</s:String>
     <s:String x:Key="visit_on_github">Besøg RetroBar på GitHub</s:String>
     <s:String x:Key="taskbar_scale">Opgavebjælke skala</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar tilsidesætter Windows-opgavebbjælkens genvejstaster. Selv hvis RetroBar lukkes, vil de ikke blive gendannet til Windows, før du logger ud og ind igen.</s:String>
     <s:String x:Key="allow_blur_behind">Tillad _sløring bag gennemsigtig opgavebbjælke</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Se de tilgængelige formateringsmuligheder</s:String>
+    <s:String x:Key="clock_format_warning">Bemærk: Brugerdefineret klokkeformatering fungerer muligvis ikke som forventet, hvis det valgte tema angiver sit eget format.</s:String>
+    <s:String x:Key="override_clock_format">Brugerdefineret urformat:</s:String>
+    <s:String x:Key="override_ampm_designators">Brugerdefinerede betegnelser:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Tilpas meddelelser</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar viser ikoner for aktive og vigtige meddelelser og skjuler inaktive meddelelser. Du kan ændre denne indstilling for elementer i listen nedenfor.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">Egenskaber</s:String>
     <s:String x:Key="update_available">_Opdatering tilgængelig...</s:String>
     <s:String x:Key="exit_retrobar">_Afslut RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Genstart RetroBar</s:String>
     <s:String x:Key="customize_notifications_menu">_Tilpas meddelelser...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Lås opgavebjælken</s:String>
 

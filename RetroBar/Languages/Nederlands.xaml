@@ -7,6 +7,8 @@
     <s:String x:Key="advanced_tab">Geavanceerd</s:String>
     <s:String x:Key="taskbar_appearance">Taakbalkweergave</s:String>
     <s:String x:Key="notification_area">Systeemvak</s:String>
+    <s:String x:Key="general_heading">Algemeen</s:String>
+    <s:String x:Key="clock_heading">Klok</s:String>
     <s:String x:Key="autostart">_Automatisch starten bij aanmelden</s:String>
     <s:String x:Key="language_text">T_aal:</s:String>
     <s:String x:Key="language_tip">Hiermee selecteert u de taal om te gebruiken.</s:String>
@@ -24,6 +26,7 @@
     <s:String x:Key="rowcount_tip">Het aantal rijen op de taakbalk wanneer deze bovenaan of onderaan staat.</s:String>
     <s:String x:Key="taskbar_width">Taakbalk breedte:</s:String>
     <s:String x:Key="allow_font_smoothing">_Lettertype vloeiend maken</s:String>
+    <s:String x:Key="allow_font_smoothing_menu">_Lettertype-afvlakking in menu’s toestaan</s:String>
     <s:String x:Key="collapse_tray_icons">_Niet-actieve pictogrammen opruimen</s:String>
     <s:String x:Key="customize">Aanpassen...</s:String>
     <s:String x:Key="show_input_language">De invoertaal weergeven</s:String>
@@ -46,6 +49,7 @@
         <s:String>Dezelfde taakbalk als venster</s:String>
         <s:String>Dezelfde taakbalk als venster en primaire taakbalk</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Grijstinten omkeren:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Indien nodig per thema</s:String>
         <s:String>Altijd</s:String>
@@ -64,7 +68,13 @@
         <s:String>Open Modern-kalender</s:String>
         <s:String>Open meldingencentrum</s:String>
     </x:Array>
-    <s:String x:Key="auto_hide_transparent">Hide _taskbar line when hidden with auto-hide</s:String>
+    <s:String x:Key="task_wheel_action">Werking van het muiswiel:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Do nothing</s:String>
+        <s:String>Venster minimaliseren/herstellen</s:String>
+    </x:Array>
+    <s:String x:Key="auto_hide_transparent">De taakbalk verbergen wanneer deze automatisch wordt verborgen</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Een alternatieve weergave toestaan wanneer het venster gemaximaliseerd is</s:String>
     <s:String x:Key="version">Versie {0}</s:String>
     <s:String x:Key="visit_on_github">Bezoek RetroBar op GitHub</s:String>
     <s:String x:Key="taskbar_scale">Taakbalk schaal</s:String>
@@ -86,8 +96,15 @@
     </x:Array>
     <s:String x:Key="hotkey_warning_title">RetroBar sneltoetsen</s:String>
     <s:String x:Key="hotkey_warning_text">RetroBar overschrijft de sneltoetsen van de Windows-taakbalk. Zelfs als RetroBar is gesloten, worden ze pas weer in Windows hersteld als u zich afmeldt en opnieuw aanmeldt.</s:String>
-    <s:String x:Key="ok_dialog">OK</s:String>
     <s:String x:Key="allow_blur_behind">Wazigheid achter transparante taakbalk toestaan</s:String>
+    <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Bekijk de beschikbare opmaakopties</s:String>
+    <s:String x:Key="clock_format_warning">Opmerking: Aangepaste kloknotatie werkt mogelijk niet zoals verwacht als het door u geselecteerde thema een eigen notatie heeft.</s:String>
+    <s:String x:Key="override_clock_format">Aangepaste kloknotatie:</s:String>
+    <s:String x:Key="override_ampm_designators">Aangepaste aanduidingen:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Meldingen aanpassen</s:String>
     <s:String x:Key="customize_notifications_info">Retrobar geeft standaard alleen pictogrammen voor actuele en urgente meldingen weer, en verbergt alle andere pictogrammen. U kunt dit gedrag voor de onderstaande items wijzigen.</s:String>
@@ -124,6 +141,7 @@
     <s:String x:Key="tray_properties">Ei_genschappen</s:String>
     <s:String x:Key="update_available">_Updates beschikbaar...</s:String>
     <s:String x:Key="exit_retrobar">RetroBar _afsluiten</s:String>
+    <s:String x:Key="restart_retrobar">Start RetroBar opnieuw op</s:String>
     <s:String x:Key="customize_notifications_menu">Meld_ingen aanpassen...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Vergrendel de taakbalk</s:String>
 
@@ -164,7 +182,7 @@
     <s:String x:Key="ime_conversion">Conversiemodus</s:String>
     <s:String x:Key="ime_conversion_general">Algemeen</s:String>
     <s:String x:Key="ime_conversion_none">Geen conversie</s:String>
-
+    <s:String x:Key="input_switcher_item_format">{0} — {1}</s:String>
 
     <!-- Items below are settings, and should always be in English -->
     <FlowDirection x:Key="flow_direction">LeftToRight</FlowDirection>

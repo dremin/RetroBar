@@ -26,6 +26,7 @@
     <s:String x:Key="rowcount_tip">Rivien määrä tehtäväpalkissa, kun se on ylhäällä tai alhaalla.</s:String>
     <s:String x:Key="taskbar_width">Tehtäväpalkin leveys:</s:String>
     <s:String x:Key="allow_font_smoothing">_Salli fontin pehmennys</s:String>
+    <s:String x:Key="allow_font_smoothing_menu">_Salli fonttien tasoitus valikoissa</s:String>
     <s:String x:Key="collapse_tray_icons">Piilota _ilmoitusalueen kuvakkeet</s:String>
     <s:String x:Key="customize">_Mukauta...</s:String>
     <s:String x:Key="show_input_language">Näytä syötteen _kieli</s:String>
@@ -48,6 +49,7 @@
         <s:String>Saman ikkunan tehtäväpalkilla</s:String>
         <s:String>Pää- ja ikkunan tehtäväpalkilla</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Käännä harmaasävyt:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Kun teema tarvitsee</s:String>
         <s:String>Aina</s:String>
@@ -66,7 +68,13 @@
         <s:String>Avaa Modern-kalenteri</s:String>
         <s:String>Avaa ilmoituskeskus</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Hiiren rullan toiminta:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Älä tee mitään</s:String>
+        <s:String>Pienennä/palauta ikkuna</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Piilota tehtäväpalkin viiva, kun se on piilotettu automaattisen piilotuksen avulla</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Salli vaihtoehtoinen ulkoasu, kun ikkuna on suurennettuna</s:String>
     <s:String x:Key="version">Versio {0}</s:String>
     <s:String x:Key="visit_on_github">RetroBarin GitHub</s:String>
     <s:String x:Key="taskbar_scale">Tehtäväpalkin skaalaus</s:String>
@@ -91,6 +99,12 @@
     <s:String x:Key="allow_blur_behind">Salli läpinäkyvän tehtäväpalkin takana oleva hämärtyminen</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
 
+    <s:String x:Key="clock_format_help">Tarkastele käytettävissä olevia muotoiluvaihtoehtoja</s:String>
+    <s:String x:Key="clock_format_warning">Huomautus: Kellon mukautettu muotoilu ei välttämättä toimi odotetulla tavalla, jos valitsemassasi teemassa on määritetty oma muoto.</s:String>
+    <s:String x:Key="override_clock_format">Mukautettu kellonäyttömuoto:</s:String>
+    <s:String x:Key="override_ampm_designators">Mukautetut tunnisteet:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Mukauta ilmoitukset</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar näyttää aktiivisten ja kiireellisten ilmoitusten kuvakkeet ja piilottaa passiiviset. Voit muuttaa tätä asetusta alla olevien kohteiden kohdalla.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">Ominaisuudet</s:String>
     <s:String x:Key="update_available">Päivitys saatavilla...</s:String>
     <s:String x:Key="exit_retrobar">_Sulje RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Käynnistä RetroBar uudelleen</s:String>
     <s:String x:Key="customize_notifications_menu">Mukauta ilmoitukset...</s:String>
     <s:String x:Key="lock_taskbar_menu">Lukitse tehtäväpalkki</s:String>
 

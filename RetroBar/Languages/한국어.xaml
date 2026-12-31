@@ -49,6 +49,7 @@
         <s:String>창이 있는 작업 표시줄</s:String>
         <s:String>창이 있는 작업 표시줄 및 기본 작업 표시줄</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">회색조 색상 반전:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>테마에서 필요할 때만</s:String>
         <s:String>항상</s:String>
@@ -67,7 +68,13 @@
         <s:String>Modern 달력 열기</s:String>
         <s:String>알림 센터 열기</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">마우스 휠 작동:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>아무 것도 안 함</s:String>
+        <s:String>창 최소화/원래 크기 복원</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">자동 숨김 시 작업 표시줄 선 숨기기</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">창을 최대화했을 때 다른 모양으로 표시하도록 허용</s:String>
     <s:String x:Key="version">버전 {0}</s:String>
     <s:String x:Key="visit_on_github">GitHub에서 RetroBar 방문</s:String>
     <s:String x:Key="taskbar_scale">작업 표시줄 크기</s:String>
@@ -89,8 +96,15 @@
     </x:Array>
     <s:String x:Key="hotkey_warning_title">RetroBar 바로 가기 키</s:String>
     <s:String x:Key="hotkey_warning_text">RetroBar가 Windows 작업 표시줄 바로 가기 키를 덮어씁니다. RetroBar를 종료한 후에도 로그오프한 다음 다시 로그온하기 전까지 Windows의 바로 가기 키로 복원되지 않습니다.</s:String>
-    <s:String x:Key="ok_dialog">확인</s:String>
     <s:String x:Key="allow_blur_behind">투명한 작업 표시줄 뒤에 흐림 효과 허용</s:String>
+    <s:String x:Key="ok_dialog">확인</s:String>
+
+    <s:String x:Key="clock_format_help">사용 가능한 서식 옵션을 확인하세요</s:String>
+    <s:String x:Key="clock_format_warning">참고: 선택한 테마에서 자체적인 시계 표시 형식을 지정하고 있는 경우, 사용자 지정 시계 표시 형식이 예상대로 작동하지 않을 수 있습니다.</s:String>
+    <s:String x:Key="override_clock_format">사용자 지정 시계 형식:</s:String>
+    <s:String x:Key="override_ampm_designators">사용자 정의 식별자:</s:String>
+    <s:String x:Key="am_designator">오전:</s:String>
+    <s:String x:Key="pm_designator">오후:</s:String>
 
     <s:String x:Key="customize_notifications">알림 사용자 지정</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar에서는 사용 중이거나 긴급한 알림 아이콘은 표시하고 사용하지 않은 아이콘은 감춥니다. 아래 목록에 있는 항목의 동작을 변경할 수 있습니다.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">속성(_R)</s:String>
     <s:String x:Key="update_available">업데이트 가능(_U)...</s:String>
     <s:String x:Key="exit_retrobar">RetroBar 종료(_E)</s:String>
+    <s:String x:Key="restart_retrobar">RetroBar 다시 시작</s:String>
     <s:String x:Key="customize_notifications_menu">알림 사용자 지정(_C)...</s:String>
     <s:String x:Key="lock_taskbar_menu">작업 표시줄 잠금</s:String>
 

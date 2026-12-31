@@ -49,6 +49,7 @@
         <s:String>L-istess taskbar bħall-tieqa</s:String>
         <s:String>L-istess taskbar bħall-tieqa u t-taskbar primarja</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Inverti l-kuluri tal-iskala tal-griż:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Meta jkun meħtieġ mit-tema</s:String>
         <s:String>Dejjem</s:String>
@@ -67,7 +68,13 @@
         <s:String>Ftaħ il-kalendarju Modern</s:String>
         <s:String>Ftaħ iċ-Ċentru tan-Notifiki</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Azzjoni tar-rota tal-maws:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Ma tagħmilx xejn</s:String>
+        <s:String>Minimizza/Irrestawra t-tieqa</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Aħbi l-linja tal-bar tal-kompiti meta tkun moħbija b'moħbija awtomatika</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Ħalli dehra alternattiva b'tieqa massimizzata</s:String>
     <s:String x:Key="version">Verżjoni {0}</s:String>
     <s:String x:Key="visit_on_github">Żur RetroBar fuq GitHub</s:String>
     <s:String x:Key="taskbar_scale">Is-skala tal-bar tal-kompitu</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar se jissostitwixxi l-hotkeys tal-bar tal-kompiti ta' Windows. Anki jekk RetroBar ikun magħluq, dawn ma jerġgħux jiġu restawrati f'Windows sakemm ma toħroġx u terġa' tidħol.</s:String>
     <s:String x:Key="allow_blur_behind">Ħalli _sfumat wara l-bar tal-kompiti trasparenti</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Ara l-għażliet ta' format disponibbli</s:String>
+    <s:String x:Key="clock_format_warning">Nota: il-formatizzazzjoni personalizzata tal-arloġġ tista' ma taħdimx kif mistenni jekk it-tema magħżula tispeċifika format tagħha stess.</s:String>
+    <s:String x:Key="override_clock_format">Format personalizzat tal-arloġġ:</s:String>
+    <s:String x:Key="override_ampm_designators">CDesignaturi personalizzati:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Personalizza n-notifiki</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar juri ikoni għan-notifiki attivi u urġenti, u jaħbi dawk inattivi. Tista' tbiddel dan l-imġiba għall-oġġetti fil-lista hawn taħt.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">Proprjetajiet</s:String>
     <s:String x:Key="update_available">_Aġġornament disponibbli...</s:String>
     <s:String x:Key="exit_retrobar">_Ħruġ mir-RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Irrisettja RetroBar</s:String>
     <s:String x:Key="customize_notifications_menu">_Personalizza n-notifiki...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Iblokka l-bar tal-kompiti</s:String>
 

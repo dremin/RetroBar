@@ -49,6 +49,7 @@
         <s:String>Ten sam pasek zadań co okno</s:String>
         <s:String>Ten sam pasek zadań co okno i główny pasek zadań</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">Oodwróć kolory skali szarości:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Gdy potrzebuje tego motyw</s:String>
         <s:String>Zawsze</s:String>
@@ -67,7 +68,13 @@
         <s:String>Otwórz kalendarz Modern</s:String>
         <s:String>Otwórz Centrum powiadomień</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Akcja przycisku kółka:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Nic nie rób</s:String>
+        <s:String>Minimalizuj/przywróć okno</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Ukryj także linię paska zadań, gdy jest on ukryty przez Autoukrywanie</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Zezwól na alternatywny wygląd przy zmaksymalizowanym oknie</s:String>
     <s:String x:Key="version">Wersja {0}</s:String>
     <s:String x:Key="visit_on_github">Zobacz na GitHub</s:String>
     <s:String x:Key="taskbar_scale">Skala paska zadań</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar zamieni istniejące klawisze skrótów paska zadań systemu Windows. Nawet po zamknięciu RetroBar klawisze skrótów systemu Windows nie będą przywrócone aż do wylogowania się i ponownego zalogowania się do systemu Windows.</s:String>
     <s:String x:Key="allow_blur_behind">Pozwolić na rozmycie za przeźroczystym paskiem zadań?</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Zobacz dostępne opcje formatowania</s:String>
+    <s:String x:Key="clock_format_warning">Niestandardowe ustawienia zegara mogą nie dawać zamierzonych efektów jeżeli twój wybrany motyw preferuje własne ustawienia.</s:String>
+    <s:String x:Key="override_clock_format">Własne ustawienia zegara:</s:String>
+    <s:String x:Key="override_ampm_designators">Własne oznaczenia:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Dostosuj powiadomienia</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar wyświetla ikony aktywnych i pilnych powiadomień oraz ukrywa nieaktywne. Możesz zmienić to zachowanie dla elementów z poniższej listy.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">Właś_ciwości</s:String>
     <s:String x:Key="update_available">_Dostępna aktualizacja...</s:String>
     <s:String x:Key="exit_retrobar">_Wyjdź z RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Restartuj RetroBar</s:String>
     <s:String x:Key="customize_notifications_menu">_Dostosuj powiadomienia...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Zablokuj pasek zadań</s:String>
 

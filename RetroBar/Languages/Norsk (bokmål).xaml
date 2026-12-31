@@ -49,6 +49,7 @@
         <s:String>Samme oppgavelinje som vinduet</s:String>
         <s:String>Samme oppgavelinje som vindu og primær oppgavelinje</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">_Inverter fargene i gråskalaen:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>Når det er nødvendig etter tema</s:String>
         <s:String>Alltid</s:String>
@@ -67,7 +68,13 @@
         <s:String>Åpne Modern-kalenderen</s:String>
         <s:String>Åpne varslingssenteret</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">Funksjon av mushjulet:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>Ikke gjør noe</s:String>
+        <s:String>Minimer/gjenopprett vinduet</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">Skjul _oppgavelinjen når den er skjult med automatisk skjuling</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">Tillat alternativ visning når vinduet er maksimert</s:String>
     <s:String x:Key="version">Versjon {0}</s:String>
     <s:String x:Key="visit_on_github">Besøk RetroBar på GitHub</s:String>
     <s:String x:Key="taskbar_scale">Oppgavelinjens skala</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar vil overstyre hurtigtastene i Windows-oppgavelinjen. Selv om RetroBar er lukket, vil de ikke bli gjenopprettet i Windows før du logger ut og logger inn igjen.</s:String>
     <s:String x:Key="allow_blur_behind">Tillat _uskarphet bak gjennomsiktig oppgavelinje</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">Vis tilgjengelige formateringsalternativer</s:String>
+    <s:String x:Key="clock_format_warning">Merk: Tilpasset klokkeformatering fungerer kanskje ikke som forventet hvis det valgte temaet angir sitt eget format.</s:String>
+    <s:String x:Key="override_clock_format">Egendefinert klokkeformat:</s:String>
+    <s:String x:Key="override_ampm_designators">Egendefinerte betegnelser:</s:String>
+    <s:String x:Key="am_designator">AM:</s:String>
+    <s:String x:Key="pm_designator">PM:</s:String>
 
     <s:String x:Key="customize_notifications">Tilpass varslinger</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar viser ikoner for aktive og viktige varsler, og skjuler de som er inaktive. Du kan endre denne virkemåten for elementer i listen nedenfor.</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">Egenskaper</s:String>
     <s:String x:Key="update_available">_Oppdatering tilgjengelig...</s:String>
     <s:String x:Key="exit_retrobar">_Avslutt RetroBar</s:String>
+    <s:String x:Key="restart_retrobar">Start RetroBar på nytt</s:String>
     <s:String x:Key="customize_notifications_menu">_Tilpass varslinger...</s:String>
     <s:String x:Key="lock_taskbar_menu">_Lås oppgavelinjen</s:String>
 

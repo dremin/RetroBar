@@ -49,6 +49,7 @@
         <s:String>ウィンドウと同じ画面のタスクバー</s:String>
         <s:String>ウィンドウと同じ画面とプライマリタスクバー</s:String>
     </x:Array>
+    <s:String x:Key="invert_grayscale_colors">グレースケールの色を反転させる:</s:String>
     <x:Array x:Key="invert_grayscale_colors_values" Type="s:String">
         <s:String>テーマによって必要な場合</s:String>
         <s:String>常に反転</s:String>
@@ -67,7 +68,13 @@
         <s:String>Modernカレンダーを開く</s:String>
         <s:String>通知センターを開く</s:String>
     </x:Array>
+    <s:String x:Key="task_wheel_action">マウスホイールの動作:</s:String>
+    <x:Array x:Key="task_wheel_action_values" Type="s:String">
+        <s:String>何もしない</s:String>
+        <s:String>ウィンドウを最小化/復元</s:String>
+    </x:Array>
     <s:String x:Key="auto_hide_transparent">自動的に隠す時にタスクバーの線を隠す(_T)</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">ウィンドウを最大化している場合でも、別の外観を表示できるようにする</s:String>
     <s:String x:Key="version">バージョン {0}</s:String>
     <s:String x:Key="visit_on_github">GitHubのRetroBarを見る</s:String>
     <s:String x:Key="taskbar_scale">タスクバー表示倍率</s:String>
@@ -91,6 +98,13 @@
     <s:String x:Key="hotkey_warning_text">RetroBar は Windows タスクバーのショートカットキーを上書きします。RetroBar を閉じても、サインアウトして再サインインするまで Windows に復元されません。</s:String>
     <s:String x:Key="allow_blur_behind">透明なタスクバーの背景のぼかしを許可する(_B)</s:String>
     <s:String x:Key="ok_dialog">OK</s:String>
+
+    <s:String x:Key="clock_format_help">利用可能な書式設定オプションを表示する</s:String>
+    <s:String x:Key="clock_format_warning">注：選択したテーマで独自の時刻表示形式が指定されている場合、カスタム時刻表示形式が期待どおりに機能しないことがあります。</s:String>
+    <s:String x:Key="override_clock_format">カスタム時刻表示形式:</s:String>
+    <s:String x:Key="override_ampm_designators">カスタム指定子:</s:String>
+    <s:String x:Key="am_designator">午前:</s:String>
+    <s:String x:Key="pm_designator">午後:</s:String>
 
     <s:String x:Key="customize_notifications">通知領域のカスタマイズ</s:String>
     <s:String x:Key="customize_notifications_info">RetroBar は、アクティブな通知と緊急の通知のアイコンを表示し、非アクティブな通知は非表示にします。この動作は以下のリストで変更できます。</s:String>
@@ -127,6 +141,7 @@
     <s:String x:Key="tray_properties">プロパティ(_R)</s:String>
     <s:String x:Key="update_available">更新が可能です(_U)...</s:String>
     <s:String x:Key="exit_retrobar">RetroBarを終了(_E)</s:String>
+    <s:String x:Key="restart_retrobar">RetroBarを再起動する</s:String>
     <s:String x:Key="customize_notifications_menu">通知領域のカスタマイズ(_C)...</s:String>
     <s:String x:Key="lock_taskbar_menu">タスクバーを固定する(_L)</s:String>
 
