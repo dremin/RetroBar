@@ -71,7 +71,7 @@
     <s:String x:Key="task_wheel_action">マウスホイールの動作:</s:String>
     <x:Array x:Key="task_wheel_action_values" Type="s:String">
         <s:String>何もしない</s:String>
-        <s:String>ウィンドウを最小化</s:String>
+        <s:String>ウィンドウを最小化/復元</s:String>
     </x:Array>
     <s:String x:Key="auto_hide_transparent">自動的に隠す時にタスクバーの線を隠す(_T)</s:String>
     <s:String x:Key="allow_alternate_maximized_appearance">ウィンドウを最大化している場合でも、別の外観を表示できるようにする</s:String>
