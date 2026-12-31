@@ -70,7 +70,7 @@ namespace RetroBar.Controls
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Settings.QuickLaunchOrder))
+            if (e.PropertyName == nameof(Settings.CurrentQuickLaunchOrder))
             {
                 if (_ignoreNextUpdate)
                 {
@@ -131,7 +131,7 @@ namespace RetroBar.Controls
             // small optimization, only other toolbars with this folder need to reload when the setting is saved.
             _ignoreNextUpdate = true;
 
-            Settings.Instance.QuickLaunchOrder = itemPaths;
+            Settings.Instance.CurrentQuickLaunchOrder = itemPaths;
         }
 
         public void AddToSource(StringCollection filesToAdd)
@@ -168,7 +168,7 @@ namespace RetroBar.Controls
         {
             if (sender is Toolbar toolbar)
             {
-                toolbar.SetupFolder((string)e.NewValue);
+                if (toolbar.IsVisible && e.NewValue is string path) toolbar.SetupFolder(path);
             }
         }
 
@@ -232,7 +232,8 @@ namespace RetroBar.Controls
 
         private void Toolbar_TaskbarHotkeyPressed(object sender, HotkeyManager.TaskbarHotkeyEventArgs e)
         {
-            if (Settings.Instance.WinNumHotkeysAction == WinNumHotkeysOption.InvokeQuickLaunch && Host.Screen.Primary)
+            if (IsVisible && Folder != null && Host?.Screen.Primary == true &&
+                Settings.Instance.CurrentWinNumHotkeysAction == WinNumHotkeysOption.InvokeQuickLaunch)
             {
                 try
                 {

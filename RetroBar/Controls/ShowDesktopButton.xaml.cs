@@ -19,6 +19,8 @@ namespace RetroBar.Controls
         private bool isWindows81OrBetter = EnvironmentHelper.IsWindows81OrBetter;
         private bool isLoaded;
         private DelayedActivationHandler dragHandler;
+        private System.Windows.Threading.DispatcherTimer peekTimer;
+        private bool peekActive;
 
         public static DependencyProperty TasksServiceProperty = DependencyProperty.Register(nameof(TasksService), typeof(TasksService), typeof(ShowDesktopButton), new PropertyMetadata(TasksChangedCallback));
 
@@ -70,33 +72,57 @@ namespace RetroBar.Controls
 
         private void PeekAtDesktop(uint shouldPeek)
         {
-            if (Settings.Instance.PeekAtDesktop && NativeMethods.DwmIsCompositionEnabled())
+            if (shouldPeek == 0 ? !peekActive : !Settings.Instance.CurrentDesktopPeek) return;
+            if (NativeMethods.DwmIsCompositionEnabled())
             {
-                if (isWindows81OrBetter)
+                try
                 {
-                    NativeMethods.DwmActivateLivePreview(shouldPeek, taskbarHandle,
-                        IntPtr.Zero, NativeMethods.AeroPeekType.Desktop, IntPtr.Zero);
+                    if (Settings.Instance.UsesAero && Window.GetWindow(this) is Taskbar bar)
+                        NativeMethods.DwmActivateLivePreview(shouldPeek, IntPtr.Zero,
+                            bar.Handle, NativeMethods.AeroPeekType.Desktop, IntPtr.Zero);
+                    else if (isWindows81OrBetter)
+                        NativeMethods.DwmActivateLivePreview(shouldPeek, taskbarHandle,
+                            IntPtr.Zero, NativeMethods.AeroPeekType.Desktop, IntPtr.Zero);
+                    else
+                        NativeMethods.DwmActivateLivePreview(shouldPeek, taskbarHandle,
+                            IntPtr.Zero, NativeMethods.AeroPeekType.Desktop);
+                    peekActive = shouldPeek != 0;
                 }
-                else
-                {
-                    NativeMethods.DwmActivateLivePreview(shouldPeek, taskbarHandle,
-                        IntPtr.Zero, NativeMethods.AeroPeekType.Desktop);
-                }
+                catch (EntryPointNotFoundException) { peekActive = false; }
             }
         }
 
         private void ShowDesktop_OnMouseEnter(object sender, RoutedEventArgs e)
         {
-            PeekAtDesktop(1);
+            if (!isLoaded || !Settings.Instance.CurrentDesktopPeek) return;
+            if (!Settings.Instance.UsesAero) { PeekAtDesktop(1); return; }
+            if (peekTimer == null)
+            {
+                peekTimer = new System.Windows.Threading.DispatcherTimer();
+                peekTimer.Tick += (_, _) =>
+                {
+                    peekTimer.Stop();
+                    if (ShowDesktop.IsMouseOver && isLoaded) PeekAtDesktop(1);
+                };
+            }
+            peekTimer.Interval = TimeSpan.FromMilliseconds(Superbar.HoverController.ReadSetting("DesktopLivePreviewHoverTime", 500));
+            peekTimer.Start();
         }
 
         private void ShowDesktop_OnMouseLeave(object sender, RoutedEventArgs e)
         {
+            StopPeek();
+        }
+
+        private void StopPeek()
+        {
+            peekTimer?.Stop();
             PeekAtDesktop(0);
         }
 
         private void ShowDesktop_OnClick(object sender, RoutedEventArgs e)
         {
+            StopPeek();
             // If the user activates a window other than the desktop, HandleWindowActivated will deselect the button.
             ToggleDesktop();
         }
@@ -121,6 +147,7 @@ namespace RetroBar.Controls
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
+            if (e.PropertyName == nameof(Settings.CurrentDesktopPeek)) StopPeek();
             if (e.PropertyName == nameof(Settings.TaskbarScale))
             {
                 SetIconSize();
@@ -156,6 +183,7 @@ namespace RetroBar.Controls
 
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
+            StopPeek();
             if (isLoaded && TasksService != null)
             {
                 TasksService.WindowActivated -= HandleWindowActivated;

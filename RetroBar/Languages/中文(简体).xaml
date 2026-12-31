@@ -184,4 +184,63 @@
     <s:String x:Key="input_switcher_item_format">{0} — {1}</s:String>
 
     <FontFamily x:Key="start_text_xp_font_family">SimSun</FontFamily>
+    <s:String x:Key="superbar_buttons">任务栏按钮</s:String>
+    <s:String x:Key="superbar_combine">合并方式</s:String>
+    <s:String x:Key="superbar_small_icons">使用小图标</s:String>
+    <s:String x:Key="superbar_manage_pins">管理固定程序…</s:String>
+    <s:String x:Key="aero_colors">颜色和外观</s:String>
+    <s:String x:Key="aero_transparent">启用透明效果</s:String>
+    <s:String x:Key="aero_intensity">颜色浓度</s:String>
+    <s:String x:Key="aero_mixer">颜色混合器</s:String>
+    <s:String x:Key="aero_hue">色调</s:String>
+    <s:String x:Key="aero_saturation">饱和度</s:String>
+    <s:String x:Key="aero_brightness">亮度</s:String>
+    <s:String x:Key="aero_restore_color">恢复默认配色</s:String>
+    <s:String x:Key="superbar_compatibility">兼容选项</s:String>
+    <s:String x:Key="superbar_pins">固定的程序</s:String>
+    <s:String x:Key="superbar_pin_new">添加…</s:String>
+    <s:String x:Key="superbar_unpin">取消固定</s:String>
+    <s:String x:Key="superbar_up">上移</s:String>
+    <s:String x:Key="superbar_down">下移</s:String>
+    <s:String x:Key="superbar_pins_help">选择程序或快捷方式。更改将应用到所有显示器上的 Superbar。</s:String>
+    <s:String x:Key="superbar_pin_filter">程序和快捷方式|*.exe;*.lnk</s:String>
+    <s:String x:Key="aero_color_pick">选择颜色</s:String>
+    <s:String x:Key="aero_preview">Aero 任务栏预览</s:String>
+    <s:String x:Key="aero_desktop_peek">使用 Aero Peek 预览桌面</s:String>
+    <s:String x:Key="superbar_cancel">取消</s:String>
+    <s:String x:Key="superbar_restore_all">全部还原</s:String>
+    <s:String x:Key="superbar_minimize_all">全部最小化</s:String>
+    <s:String x:Key="superbar_maximize_all">全部最大化</s:String>
+    <s:String x:Key="superbar_explorer">Windows 资源管理器</s:String>
+    <s:String x:Key="superbar_pin_taskbar">将此程序固定到任务栏</s:String>
+    <s:String x:Key="superbar_unpin_taskbar">将此程序从任务栏解锁</s:String>
+    <s:String x:Key="superbar_choose_program">选择程序或快捷方式…</s:String>
+    <s:String x:Key="superbar_pin_program">选择要固定的程序或快捷方式</s:String>
+    <s:String x:Key="superbar_close_window">关闭窗口</s:String>
+    <s:String x:Key="superbar_close_all">关闭所有窗口</s:String>
+    <s:String x:Key="superbar_recent">最近使用</s:String>
+    <s:String x:Key="superbar_frequent">常用</s:String>
+    <s:String x:Key="superbar_select_window">选择窗口</s:String>
+    <s:String x:Key="superbar_scroll_up">向上滚动</s:String>
+    <s:String x:Key="superbar_scroll_down">向下滚动</s:String>
+    <s:String x:Key="superbar_preview_unavailable">暂时无法预览</s:String>
+    <s:String x:Key="superbar_launch">启动 {0}</s:String>
+    <s:String x:Key="superbar_close_named">关闭 {0}</s:String>
+    <s:String x:Key="superbar_pinned_idle">已固定，未运行</s:String>
+    <s:String x:Key="superbar_windows">{0} 个窗口</s:String>
+    <s:String x:Key="superbar_active">，当前应用</s:String>
+    <s:String x:Key="superbar_flashing">，请求注意</s:String>
+    <s:String x:Key="superbar_progress">，进度 {0:P0}</s:String>
+    <s:String x:Key="superbar_working">，正在处理</s:String>
+    <s:String x:Key="superbar_error">，错误 {0:P0}</s:String>
+    <s:String x:Key="superbar_paused">，暂停 {0:P0}</s:String>
+    <s:String x:Key="superbar_pins_invalid">固定项配置格式有误。</s:String>
+    <s:String x:Key="superbar_pin_file_type">请选择 .exe 程序或 .lnk 快捷方式。</s:String>
+    <s:String x:Key="superbar_pin_missing">找不到选定的文件。</s:String>
+    <s:String x:Key="superbar_pins_changed">固定项已更改，请重新打开列表再保存。</s:String>
+    <x:Array x:Key="superbar_combine_values" Type="s:String">
+        <s:String>始终合并，隐藏标签</s:String>
+        <s:String>任务栏被占满时合并</s:String>
+        <s:String>从不合并</s:String>
+    </x:Array>
 </ResourceDictionary>

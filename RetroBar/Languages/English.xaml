@@ -187,4 +187,63 @@
     <!-- Items below are settings, and should always be in English -->
     <FlowDirection x:Key="flow_direction">LeftToRight</FlowDirection>
     <FontFamily x:Key="start_text_xp_font_family">Franklin Gothic</FontFamily>
+    <s:String x:Key="superbar_buttons">Taskbar buttons</s:String>
+    <s:String x:Key="superbar_combine">Combine buttons</s:String>
+    <s:String x:Key="superbar_small_icons">Use small icons</s:String>
+    <s:String x:Key="superbar_manage_pins">Pinned programs…</s:String>
+    <s:String x:Key="aero_colors">Window color and appearance</s:String>
+    <s:String x:Key="aero_transparent">Enable transparency</s:String>
+    <s:String x:Key="aero_intensity">Color intensity</s:String>
+    <s:String x:Key="aero_mixer">Color mixer</s:String>
+    <s:String x:Key="aero_hue">Hue</s:String>
+    <s:String x:Key="aero_saturation">Saturation</s:String>
+    <s:String x:Key="aero_brightness">Brightness</s:String>
+    <s:String x:Key="aero_restore_color">Restore default color</s:String>
+    <s:String x:Key="superbar_compatibility">Compatibility</s:String>
+    <s:String x:Key="superbar_pins">Pinned programs</s:String>
+    <s:String x:Key="superbar_pin_new">Add…</s:String>
+    <s:String x:Key="superbar_unpin">Unpin</s:String>
+    <s:String x:Key="superbar_up">Move up</s:String>
+    <s:String x:Key="superbar_down">Move down</s:String>
+    <s:String x:Key="superbar_pins_help">Use an app or a shortcut. Changes apply to all monitors using the Superbar.</s:String>
+    <s:String x:Key="superbar_pin_filter">Applications and shortcuts|*.exe;*.lnk</s:String>
+    <s:String x:Key="aero_color_pick">Choose color</s:String>
+    <s:String x:Key="aero_preview">Aero taskbar preview</s:String>
+    <s:String x:Key="aero_desktop_peek">Use Aero Peek to preview the desktop</s:String>
+    <s:String x:Key="superbar_cancel">Cancel</s:String>
+    <s:String x:Key="superbar_restore_all">Restore all</s:String>
+    <s:String x:Key="superbar_minimize_all">Minimize all</s:String>
+    <s:String x:Key="superbar_maximize_all">Maximize all</s:String>
+    <s:String x:Key="superbar_explorer">Windows Explorer</s:String>
+    <s:String x:Key="superbar_pin_taskbar">Pin this program to taskbar</s:String>
+    <s:String x:Key="superbar_unpin_taskbar">Unpin this program from taskbar</s:String>
+    <s:String x:Key="superbar_choose_program">Choose a program or shortcut…</s:String>
+    <s:String x:Key="superbar_pin_program">Choose a program or shortcut to pin</s:String>
+    <s:String x:Key="superbar_close_window">Close window</s:String>
+    <s:String x:Key="superbar_close_all">Close all windows</s:String>
+    <s:String x:Key="superbar_recent">Recent</s:String>
+    <s:String x:Key="superbar_frequent">Frequent</s:String>
+    <s:String x:Key="superbar_select_window">Select a window</s:String>
+    <s:String x:Key="superbar_scroll_up">Scroll up</s:String>
+    <s:String x:Key="superbar_scroll_down">Scroll down</s:String>
+    <s:String x:Key="superbar_preview_unavailable">Preview unavailable</s:String>
+    <s:String x:Key="superbar_launch">Launch {0}</s:String>
+    <s:String x:Key="superbar_close_named">Close {0}</s:String>
+    <s:String x:Key="superbar_pinned_idle">Pinned, not running</s:String>
+    <s:String x:Key="superbar_windows">{0} windows</s:String>
+    <s:String x:Key="superbar_active">, active</s:String>
+    <s:String x:Key="superbar_flashing">, needs attention</s:String>
+    <s:String x:Key="superbar_progress">, progress {0:P0}</s:String>
+    <s:String x:Key="superbar_working">, in progress</s:String>
+    <s:String x:Key="superbar_error">, error {0:P0}</s:String>
+    <s:String x:Key="superbar_paused">, paused {0:P0}</s:String>
+    <s:String x:Key="superbar_pins_invalid">The list of pinned programs is invalid.</s:String>
+    <s:String x:Key="superbar_pin_file_type">Select an .exe file or an .lnk shortcut.</s:String>
+    <s:String x:Key="superbar_pin_missing">The selected file could not be found.</s:String>
+    <s:String x:Key="superbar_pins_changed">The pinned programs have changed. Reopen the list before saving.</s:String>
+    <x:Array x:Key="superbar_combine_values" Type="s:String">
+        <s:String>Always combine, hide labels</s:String>
+        <s:String>Combine when taskbar is full</s:String>
+        <s:String>Never combine</s:String>
+    </x:Array>
 </ResourceDictionary>

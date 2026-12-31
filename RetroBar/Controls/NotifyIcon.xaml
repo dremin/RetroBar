@@ -2,10 +2,11 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:RetroBar.Controls"
+             xmlns:aero="clr-namespace:RetroBar.Controls.Aero"
              Loaded="NotifyIcon_OnLoaded"
              Unloaded="NotifyIcon_OnUnloaded">
     <StackPanel>
-        <Border x:Name="NotifyIconBorder"
+        <aero:AeroTrayIcon x:Name="NotifyIconBorder" Style="{DynamicResource TrayIconFrame}"
                 ToolTip="{Binding Path=Title}"
                 MouseUp="NotifyIcon_OnMouseUp"
                 MouseDown="NotifyIcon_OnMouseDown"
@@ -15,9 +16,11 @@
                 PreviewMouseWheel="NotifyIcon_OnPreviewMouseWheel">
             <Image Source="{Binding Path=Icon, Mode=OneWay}"
                    Focusable="True"
+                   AutomationProperties.Name="{Binding Title}"
+                   PreviewKeyDown="NotifyIcon_KeyDown"
                    Name="NotifyIconImage"
                    Style="{DynamicResource NotifyIcon}" />
-        </Border>
+        </aero:AeroTrayIcon>
         <local:NotifyBalloon x:Name="BalloonControl" />
     </StackPanel>
 </UserControl>

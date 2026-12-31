@@ -85,6 +85,7 @@ namespace RetroBar
             }
 
             DataContext = _shellManager;
+            CreateTaskArea();
             
             StartButton.StartMenuMonitor = startMenuMonitor;
             
@@ -96,17 +97,17 @@ namespace RetroBar
 
             Settings.Instance.PropertyChanged += Settings_PropertyChanged;
 
-            if (Settings.Instance.ShowQuickLaunch)
+            if (Settings.Instance.CurrentQuickLaunch)
             {
                 QuickLaunchToolbar.Visibility = Visibility.Visible;
             }
 
-            if (Settings.Instance.ShowDesktopButton)
+            if (Settings.Instance.CurrentDesktopButton)
             {
                 ShowDesktopButtonTray.Visibility = Visibility.Visible;
             }
 
-            UpdateStartButton();
+            UpdateMonitorControls();
 
             AutoHideElement = TaskbarContentControl;
 
@@ -159,21 +160,22 @@ namespace RetroBar
             {
                 bool newTransparency = AppBarMode == AppBarMode.AutoHide || (Application.Current.FindResource("AllowsTransparency") as bool? ?? false);
 
-                if (AllowsTransparency != newTransparency && Screen.Primary)
+                if (AllowsTransparency != newTransparency || UsingSuperbar != Settings.Instance.UsesSuperbar)
                 {
-                    // Transparency cannot be changed on an open window.
-                    windowManager.ReopenTaskbars();
+                    // Recreate all bars together, including when two transparent themes
+                    // need different window subscriptions and composition backends.
+                    if (Screen.Primary) windowManager.ReopenTaskbars();
                     return;
                 }
 
-                SetBlur(AllowsBlur());
+                UpdateBackground();
                 PeekDuringAutoHide();
                 RecalculateSize();
                 UpdateMaximizedWindowTimer();
             }
-            else if (e.PropertyName == nameof(Settings.ShowQuickLaunch))
+            else if (e.PropertyName == nameof(Settings.CurrentQuickLaunch))
             {
-                if (Settings.Instance.ShowQuickLaunch)
+                if (Settings.Instance.CurrentQuickLaunch)
                 {
                     QuickLaunchToolbar.Visibility = Visibility.Visible;
                 }
@@ -187,6 +189,13 @@ namespace RetroBar
                 PeekDuringAutoHide();
                 AppBarEdge = Settings.Instance.Edge;
                 UpdatePosition();
+                if (Settings.Instance.UsesAero) UpdateBackground();
+            }
+            else if (e.PropertyName == nameof(Settings.SuperbarSmallIcons) && UsingSuperbar)
+            {
+                OnPropertyChanged(nameof(SmallIcons));
+                PeekDuringAutoHide();
+                RecalculateSize();
             }
             else if (e.PropertyName == nameof(Settings.Language))
             {
@@ -199,9 +208,9 @@ namespace RetroBar
                     return;
                 }
             }
-            else if (e.PropertyName == nameof(Settings.ShowDesktopButton))
+            else if (e.PropertyName == nameof(Settings.CurrentDesktopButton))
             {
-                if (Settings.Instance.ShowDesktopButton)
+                if (Settings.Instance.CurrentDesktopButton)
                 {
                     ShowDesktopButtonTray.Visibility = Visibility.Visible;
                 }
@@ -223,6 +232,7 @@ namespace RetroBar
                 if (AllowsTransparency == newTransparency)
                 {
                     AppBarMode = Settings.Instance.AutoHide ? AppBarMode.AutoHide : AppBarMode.Normal;
+                    RecalculateSize();
                 }
                 else if (Screen.Primary)
                 {
@@ -243,12 +253,12 @@ namespace RetroBar
                 RecalculateSize();
                 OnPropertyChanged(nameof(Rows));
             }
-            else if (e.PropertyName == nameof(Settings.TaskbarWidth))
+            else if (e.PropertyName == (UsingSuperbar ? nameof(Settings.SuperbarSideWidth) : nameof(Settings.TaskbarWidth)))
             {
                 PeekDuringAutoHide();
                 RecalculateSize();
             }
-            else if (e.PropertyName == nameof(Settings.ShowStartButtonMultiMon))
+            else if (e.PropertyName == nameof(Settings.CurrentStartButtonMultiMon))
             {
                 UpdateStartButton();
             }
@@ -256,9 +266,9 @@ namespace RetroBar
             {
                 PeekDuringAutoHide();
             }
-            else if (e.PropertyName == nameof(Settings.AllowBlurBehind))
+            else if (e.PropertyName == nameof(Settings.AllowBlurBehind) && !Settings.Instance.UsesAero)
             {
-                SetBlur(AllowsBlur());
+                UpdateBackground();
             }
             else if (e.PropertyName == nameof(Settings.AllowAlternateMaximizedAppearance))
             {
@@ -292,12 +302,12 @@ namespace RetroBar
                 return false;
             }
 
-            if (!Settings.Instance.ShowMultiMon || Settings.Instance.MultiMonMode == MultiMonOption.AllTaskbars)
+            if (!Settings.Instance.CurrentMultiMon || Settings.Instance.CurrentMultiMonMode == MultiMonOption.AllTaskbars)
             {
                 return true;
             }
 
-            if (Settings.Instance.MultiMonMode == MultiMonOption.SameAsWindowAndPrimary && Screen.Primary)
+            if (Settings.Instance.CurrentMultiMonMode == MultiMonOption.SameAsWindowAndPrimary && Screen.Primary)
             {
                 return true;
             }
@@ -335,7 +345,7 @@ namespace RetroBar
             base.OnSourceInitialized(sender, e);
 
             SetLayoutRounding();
-            SetBlur(AllowsBlur());
+            UpdateBackground();
             UpdateTrayPosition();
         }
             
@@ -352,7 +362,7 @@ namespace RetroBar
                 // If the color scheme changes, re-apply the current theme to get updated colors.
                 _dictionaryManager.SetThemeFromSettings();
             }
-            else if (msg == (int)NativeMethods.WM.SETTINGCHANGE && wParam == (IntPtr)NativeMethods.SPI.SETWORKAREA && Settings.Instance.ShowMultiMon)
+            else if (msg == (int)NativeMethods.WM.SETTINGCHANGE && wParam == (IntPtr)NativeMethods.SPI.SETWORKAREA && Settings.Instance.CurrentMultiMon)
             {
                 windowManager.NotifyWorkAreaChange();
             }
@@ -374,6 +384,8 @@ namespace RetroBar
                 _maximizedWindowTimer = null;
             }
 
+            _glass?.Dispose();
+            DisposeTaskArea();
             QuickLaunchToolbar.Visibility = Visibility.Collapsed;
 
             Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
@@ -391,7 +403,7 @@ namespace RetroBar
                 return;
             }
 
-            if (Settings.Instance.ShowMultiMon)
+            if (Settings.Instance.CurrentMultiMon)
             {
                 // Re-create RetroBar windows based on new screen setup
                 windowManager.NotifyDisplayChange(reason);
@@ -405,7 +417,7 @@ namespace RetroBar
 
         protected override bool ShouldAllowAutoHide()
         {
-            return (!_startMenuOpen || !Screen.Primary) && _openMenus < 1 && base.ShouldAllowAutoHide();
+            return !TaskAreaBusy && (!_startMenuOpen || !Screen.Primary) && _openMenus < 1 && base.ShouldAllowAutoHide();
         }
 
         protected override void OnAutoHideAnimationBegin(bool isHiding)
@@ -424,6 +436,7 @@ namespace RetroBar
             {
                 StartButton?.UpdateFloatingStartVisible(true);
             }
+            _glass?.TrackAutoHide(true);
         }
 
         protected override void OnAutoHideAnimationComplete(bool isHiding)
@@ -439,6 +452,7 @@ namespace RetroBar
             {
                 StartButton?.UpdateFloatingStartVisible(false);
             }
+            _glass?.TrackAutoHide(false);
         }
         
         protected override void OnFullScreenEnter(FullScreenApp app)
@@ -509,7 +523,9 @@ namespace RetroBar
             ShellHelper.StartProcess("timedate.cpl");
         }
 
-        private void CustomizeNotificationsMenuItem_OnClick(object sender, RoutedEventArgs e)
+        private void CustomizeNotificationsMenuItem_OnClick(object sender, RoutedEventArgs e) => ShowCustomizeNotifications();
+
+        internal void ShowCustomizeNotifications()
         {
             PropertiesWindow propWindow = PropertiesWindow.Open(_shellManager.NotificationArea, _dictionaryManager, Screen, DpiScale, Orientation == Orientation.Horizontal ? DesiredHeight : DesiredWidth);
             propWindow.OpenCustomizeNotifications();
@@ -550,9 +566,12 @@ namespace RetroBar
         private void RecalculateSize(bool performResize = true)
         {
             _unlockedMargin = Settings.Instance.TaskbarScale * (Application.Current.FindResource("TaskbarUnlockedSize") as double? ?? 0);
-            DesiredRowHeight = Settings.Instance.TaskbarScale * (Application.Current.FindResource("TaskbarRowHeight") as double? ?? 0);
-            double newWidth = (Settings.Instance.TaskbarScale * (Application.Current.FindResource("TaskbarWidth") as double? ?? 0)) + DesiredRowHeight * (Settings.Instance.TaskbarWidth - 1);
-            double newHeight = (Settings.Instance.TaskbarScale * (Application.Current.FindResource("TaskbarHeight") as double? ?? 0)) + DesiredRowHeight * (Rows - 1);
+            double scale = Settings.Instance.TaskbarScale;
+            DesiredRowHeight = scale * (SmallIcons ? 30 : Application.Current.FindResource("TaskbarRowHeight") as double? ?? 0);
+            double newWidth = UsingSuperbar
+                ? scale * (_sideDragWidth ?? Settings.Instance.SuperbarSideWidth)
+                : scale * (Application.Current.FindResource("TaskbarWidth") as double? ?? 0) + DesiredRowHeight * (Settings.Instance.TaskbarWidth - 1);
+            double newHeight = scale * (SmallIcons ? 30 : Application.Current.FindResource("TaskbarHeight") as double? ?? 0) + DesiredRowHeight * (Rows - 1);
 
             if (AppBarMode == AppBarMode.AutoHide || !Settings.Instance.LockTaskbar)
             {
@@ -647,7 +666,7 @@ namespace RetroBar
 
         private void UpdateStartButton()
         {
-            if (!Screen.Primary && !Settings.Instance.ShowStartButtonMultiMon)
+            if (!Screen.Primary && !Settings.Instance.CurrentStartButtonMultiMon)
             {
                 StartButton.Visibility = Visibility.Collapsed;
                 return;
@@ -765,6 +784,12 @@ namespace RetroBar
                         return;
                     }
 
+                    if (_sideDragWidth.HasValue)
+                    {
+                        ResizeSideBar(e.HookStruct.pt.X);
+                        return;
+                    }
+
                     if (_mouseDragResize)
                     {
                         Dispatcher.BeginInvoke(() => {
@@ -830,7 +855,7 @@ namespace RetroBar
                 case NativeMethods.WM.RBUTTONDOWN:
                 case NativeMethods.WM.XBUTTONUP:
                 case NativeMethods.WM.XBUTTONDOWN:
-                    StopMouseDragHook();
+                    StopMouseDragHook(e.HookStruct.pt.X);
                     break;
             }
         }
@@ -847,12 +872,15 @@ namespace RetroBar
             _mouseDragHook.Initialize();
             _mouseDragStart = new Point(System.Windows.Forms.Cursor.Position.X, System.Windows.Forms.Cursor.Position.Y);
             _mouseDragResize = IsMouseInResizeArea();
+            if (_mouseDragResize && UsingSuperbar && Orientation == Orientation.Vertical)
+                _sideDragWidth = _sideDragOrigin = Settings.Instance.SuperbarSideWidth;
 
             ShellLogger.Debug($"Mouse drag hook started");
         }
 
-        private void StopMouseDragHook()
+        private void StopMouseDragHook(int mouseX)
         {
+            if (_sideDragWidth.HasValue) ResizeSideBar(mouseX, true);
             _mouseDragHook.LowLevelMouseEvent -= MouseDragHook_LowLevelMouseEvent;
             _mouseDragHook.Dispose();
             _mouseDragHook = null;

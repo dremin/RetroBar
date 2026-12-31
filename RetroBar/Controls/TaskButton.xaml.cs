@@ -188,31 +188,30 @@ namespace RetroBar.Controls
         {
             if (Window != null)
             {
-                ForceEndTask();
+                ForceEndTask(Window);
             }
         }
 
-        private void ForceEndTask()
+        internal static void ForceEndTask(ApplicationWindow window)
         {
             try
             {
-                if (Window.ProcId.HasValue && Window.ProcId.Value != 0)
+                if (window.ProcId.HasValue && window.ProcId.Value != 0)
                 {
                     // Don't kill RetroBar itself - just close the window gracefully
-                    int currentProcId = Process.GetCurrentProcess().Id;
-                    if (Window.ProcId.Value == currentProcId)
+                    if (window.ProcId.Value == Environment.ProcessId)
                     {
-                        Window?.Close();
+                        window.Close();
                         return;
                     }
 
-                    Process process = Process.GetProcessById((int)Window.ProcId.Value);
+                    using Process process = Process.GetProcessById((int)window.ProcId.Value);
                     process.Kill();
                 }
             }
             catch (Exception)
             {
-                Window?.Close();
+                window?.Close();
             }
         }
 

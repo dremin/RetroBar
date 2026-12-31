@@ -24,7 +24,7 @@
                         Click="ShowDesktop_OnClick" />
                 <MenuItem Header="{DynamicResource peek_at_desktop}"
                         IsCheckable="True"
-                        IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=PeekAtDesktop, UpdateSourceTrigger=PropertyChanged}"
+                        IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=CurrentDesktopPeek, UpdateSourceTrigger=PropertyChanged}"
                         Name="PeekAtDesktopItem" />
                 <MenuItem Header="{DynamicResource tray_properties}"
                         Name="PropertiesItem"

@@ -18,7 +18,7 @@ namespace RetroBar.Utilities
         {
             _listenerWindow = new HotkeyListenerWindow(this);
 
-            if (Settings.Instance.WinNumHotkeysAction != WinNumHotkeysOption.WindowsDefault)
+            if (Settings.Instance.CurrentWinNumHotkeysAction != WinNumHotkeysOption.WindowsDefault)
             {
                 _listenerWindow.RegisterHotkeys();
             }
@@ -28,6 +28,7 @@ namespace RetroBar.Utilities
 
         public void Dispose()
         {
+            Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
             if (_listenerWindow.IsRegistered)
             {
                 _listenerWindow.UnregisterHotkeys();
@@ -41,21 +42,27 @@ namespace RetroBar.Utilities
         {
             public int index;
             public bool isShiftPressed;
+            public bool isControlPressed;
         }
 
         public event EventHandler<TaskbarHotkeyEventArgs> TaskbarHotkeyPressed;
 
         private void Settings_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Settings.WinNumHotkeysAction))
+            if (e.PropertyName == nameof(Settings.CurrentWinNumHotkeysAction))
             {
-                if (!_listenerWindow.IsRegistered && Settings.Instance.WinNumHotkeysAction != WinNumHotkeysOption.WindowsDefault)
+                bool useWindowsDefault = Settings.Instance.CurrentWinNumHotkeysAction == WinNumHotkeysOption.WindowsDefault;
+                if (!_listenerWindow.IsRegistered && !useWindowsDefault)
                 {
                     _listenerWindow.RegisterHotkeys();
                 }
-                else if (_listenerWindow.IsRegistered && Settings.Instance.WinNumHotkeysAction == WinNumHotkeysOption.WindowsDefault)
+                else if (_listenerWindow.IsRegistered && useWindowsDefault)
                 {
                     _listenerWindow.UnregisterHotkeys();
+                }
+                else if (_listenerWindow.IsRegistered)
+                {
+                    _listenerWindow.UpdateControlHotkeys();
                 }
             }
         }
@@ -86,11 +93,12 @@ namespace RetroBar.Utilities
                     {
                         // Determine if this is a Shift+Win+[0-9] hotkey based on the ID
                         bool isShiftPressed = hotkeyId >= 10 && hotkeyId <= 19;
-                        int taskIndex = isShiftPressed ? hotkeyId - 10 : hotkeyId; // Extract the original task index (0-9)
+                        int taskIndex = hotkeyId % 10;
                         
                         _manager.TaskbarHotkeyPressed?.Invoke(this, new TaskbarHotkeyEventArgs { 
                             index = taskIndex,
-                            isShiftPressed = isShiftPressed 
+                            isShiftPressed = isShiftPressed,
+                            isControlPressed = hotkeyId >= 20
                         });
                         ShellLogger.Debug($"HotkeyManager: Hotkey pressed: ID={hotkeyId}, TaskIndex={taskIndex}, Shift={isShiftPressed}");
                     }
@@ -137,6 +145,7 @@ namespace RetroBar.Utilities
                     RegisterWinKey(VK.KEY_8, 17, MOD.SHIFT);
                     RegisterWinKey(VK.KEY_9, 18, MOD.SHIFT);
                     RegisterWinKey(VK.KEY_0, 19, MOD.SHIFT);
+                    UpdateControlHotkeys();
                 }
                 catch (Exception ex)
                 {
@@ -181,6 +190,26 @@ namespace RetroBar.Utilities
                 catch (Exception ex)
                 {
                     ShellLogger.Warning($"HotkeyManager: Failed to find real Explorer tray window - {ex.Message}");
+                }
+            }
+
+            // Ctrl+Win+[1-9,0] cycles windows in a Superbar task group (IDs 20-29).
+            public void UpdateControlHotkeys()
+            {
+                bool enabled = Settings.Instance.UsesSuperbar &&
+                    Settings.Instance.CurrentWinNumHotkeysAction == WinNumHotkeysOption.SwitchTasks;
+                for (int i = 0; i < 10; i++)
+                {
+                    int id = 20 + i;
+                    bool registered = _registeredHotkeys.Contains(id);
+                    if (enabled && !registered)
+                    {
+                        RegisterWinKey(i == 9 ? VK.KEY_0 : VK.KEY_1 + i, id, MOD.CONTROL);
+                    }
+                    else if (!enabled && registered && UnregisterHotKey(Handle, id))
+                    {
+                        _registeredHotkeys.Remove(id);
+                    }
                 }
             }
 

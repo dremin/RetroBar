@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 
 namespace RetroBar.Utilities
 {
-    internal class Settings : INotifyPropertyChanged, IMigratableSettings
+    internal partial class Settings : INotifyPropertyChanged, IMigratableSettings
     {
         private static Settings instance;
 
@@ -19,6 +19,7 @@ namespace RetroBar.Utilities
                 if (instance == null)
                 {
                     instance = _settingsManager.Settings;
+                    instance.InitializeSideWidth();
                     _isInitializing = false;
                 }
 
@@ -42,7 +43,7 @@ namespace RetroBar.Utilities
 
         private void Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (_isInitializing)
+            if (_isInitializing || !ReferenceEquals(this, instance) || e is ThemeOptionChangedEventArgs)
             {
                 return;
             }
@@ -53,6 +54,7 @@ namespace RetroBar.Utilities
         protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = "")
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+            NotifyThemeOptions(propertyName);
         }
 
         protected void Set<T>(ref T field, T value, [CallerMemberName] string propertyName = "")

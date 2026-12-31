@@ -23,8 +23,8 @@ namespace RetroBar.Controls
     {
         private bool _isLoaded;
         private ObservableCollection<Tray.NotifyIcon> promotedIcons = new ObservableCollection<Tray.NotifyIcon>();
-        private NotifyIconDropHandler dropHandler;
         private ListCollectionView collectionView;
+        private ListCollectionView unpinnedView;
 
         public static DependencyProperty NotificationAreaProperty = DependencyProperty.Register(nameof(NotificationArea), typeof(NotificationArea), typeof(NotifyIconList), new PropertyMetadata(NotificationAreaChangedCallback));
 
@@ -41,62 +41,74 @@ namespace RetroBar.Controls
 
         private bool IsCollapsed()
         {
-            return Settings.Instance.CollapseNotifyIcons && NotifyIconToggleButton.IsChecked != true;
+            return Settings.Instance.CollapseNotifyIcons &&
+                   (Settings.Instance.UsesAero || NotifyIconToggleButton.IsChecked != true);
         }
 
         private void Settings_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(Settings.CollapseNotifyIcons))
+            if (!_isLoaded) return;
+            if (e.PropertyName is nameof(Settings.CollapseNotifyIcons) or nameof(Settings.UsesAero))
             {
-                if (Settings.Instance.CollapseNotifyIcons)
-                {
-                    SetToggleVisibility();
-                }
-                else
-                {
-                    NotifyIconToggleButton.IsChecked = false;
-                    NotifyIconToggleButton.Visibility = Visibility.Collapsed;
-                }
+                overflow?.Close();
+                if (e.PropertyName == nameof(Settings.UsesAero)) ConfigureTray();
                 collectionView?.Refresh();
+                unpinnedView?.Refresh();
+                SetToggleVisibility();
             }
-            else if (e.PropertyName == nameof(Settings.InvertIconsMode) || e.PropertyName == nameof(Settings.InvertNotifyIcons) || e.PropertyName == nameof(Settings.NotifyIconOrder))
+            else if (e.PropertyName is nameof(Settings.InvertIconsMode) or nameof(Settings.InvertNotifyIcons)
+                or nameof(Settings.NotifyIconOrder) or nameof(Settings.NotifyIconBehaviors))
             {
-                // Reload icons
                 collectionView?.Refresh();
+                unpinnedView?.Refresh();
             }
+            else if (e.PropertyName is nameof(Settings.Edge) or nameof(Settings.TaskbarScale) or nameof(Settings.RowCount)
+                or nameof(Settings.SuperbarSmallIcons) or nameof(Settings.TaskbarWidth) or nameof(Settings.SuperbarSideWidth)
+                or nameof(Settings.AutoHide))
+            {
+                overflow?.Close();
+                QueueTrayLayout();
+            }
+        }
+
+        private ListCollectionView CreateView(Predicate<object> filter)
+        {
+            var view = new ListCollectionView(NotificationArea.TrayIcons)
+            {
+                CustomSort = new NotifyIconComparer(this),
+                Filter = filter
+            };
+            view.LiveFilteringProperties.Add(nameof(Tray.NotifyIcon.IsHidden));
+            view.LiveFilteringProperties.Add(nameof(Tray.NotifyIcon.IsPinned));
+            view.IsLiveFiltering = true;
+            return view;
         }
 
         private void SetNotificationAreaCollections()
         {
-            if (!_isLoaded && NotificationArea != null)
+            if (IsLoaded && !_isLoaded && NotificationArea != null)
             {
                 NotificationArea.NotificationBalloonShown += NotificationArea_NotificationBalloonShown;
-                NotificationArea.UnpinnedIcons.CollectionChanged += UnpinnedIcons_CollectionChanged;
-                NotificationArea.UnpinnedIcons.Filter = UnpinnedNotifyIcons_Filter;
                 Settings.Instance.PropertyChanged += Settings_PropertyChanged;
 
-                collectionView = new ListCollectionView(NotificationArea.TrayIcons);
-                collectionView.CustomSort = new NotifyIconComparer(this);
-                collectionView.Filter = NotifyIcons_Filter;
-                var collectionViewShaping = collectionView as ICollectionViewLiveShaping;
-                collectionViewShaping.IsLiveFiltering = true;
-                collectionViewShaping.LiveFilteringProperties.Add("IsHidden");
-                collectionViewShaping.LiveFilteringProperties.Add("IsPinned");
+                // The shell's UnpinnedIcons view is shared between monitors. Keep each
+                // bar's filter and sort local, using the same tray objects for both views.
+                collectionView = CreateView(NotifyIcons_Filter);
+                unpinnedView = CreateView(UnpinnedNotifyIcons_Filter);
+                ((INotifyCollectionChanged)collectionView).CollectionChanged += VisibleIcons_CollectionChanged;
+                ((INotifyCollectionChanged)unpinnedView).CollectionChanged += UnpinnedIcons_CollectionChanged;
                 NotifyIcons.ItemsSource = collectionView;
-
-                if (Settings.Instance.CollapseNotifyIcons)
-                {
-                    SetToggleVisibility();
-                }
-
+                ConfigureTray();
+                SetToggleVisibility();
                 _isLoaded = true;
             }
         }
 
         private static void NotificationAreaChangedCallback(DependencyObject sender, DependencyPropertyChangedEventArgs e)
         {
-            if (sender is NotifyIconList notifyIconList && e.OldValue == null && e.NewValue != null)
+            if (sender is NotifyIconList notifyIconList)
             {
+                notifyIconList.ClearViews(e.OldValue as NotificationArea);
                 notifyIconList.SetNotificationAreaCollections();
             }
         }
@@ -105,22 +117,19 @@ namespace RetroBar.Controls
         {
             if (icon is Tray.NotifyIcon notifyIcon)
             {
-                return (!IsCollapsed() || notifyIcon.IsPinned)
-                    && !notifyIcon.IsHidden
-                    && notifyIcon.GetBehavior() != NotifyIconBehavior.Remove;
+                return IsEligible(notifyIcon) && (!IsCollapsed() || notifyIcon.IsPinned)
+                    && !overflowed.Contains(notifyIcon);
             }
             return false;
         }
 
+        private static bool IsEligible(Tray.NotifyIcon icon) =>
+            !icon.IsHidden && icon.GetBehavior() != NotifyIconBehavior.Remove;
+
         private bool UnpinnedNotifyIcons_Filter(object obj)
         {
-            // This filter is used when we check if the toggle should hide
-            if (obj is Tray.NotifyIcon notifyIcon)
-            {
-                return !notifyIcon.IsPinned && !notifyIcon.IsHidden && notifyIcon.GetBehavior() != NotifyIconBehavior.Remove;
-            }
-
-            return true;
+            return obj is Tray.NotifyIcon icon && IsEligible(icon) && (overflowed.Contains(icon)
+                || (!icon.IsPinned && (!Settings.Instance.UsesAero || Settings.Instance.CollapseNotifyIcons)));
         }
 
         private void NotificationArea_NotificationBalloonShown(object sender, NotificationBalloonEventArgs e)
@@ -154,6 +163,7 @@ namespace RetroBar.Controls
 
             notifyIcon.IsPinned = true;
             promotedIcons.Add(notifyIcon);
+            QueueTrayLayout();
 
             DispatcherTimer unpromoteTimer = new DispatcherTimer
             {
@@ -169,6 +179,7 @@ namespace RetroBar.Controls
                         notifyIcon.IsPinned = false;
                     }
                     promotedIcons.Remove(notifyIcon);
+                    QueueTrayLayout();
                 }
                 unpromoteTimer.Stop();
             };
@@ -178,51 +189,50 @@ namespace RetroBar.Controls
         private void NotifyIconList_Loaded(object sender, RoutedEventArgs e)
         {
             SetNotificationAreaCollections();
-
-            // Set up drag/drop handler
-            if (dropHandler == null)
-            {
-                dropHandler = new NotifyIconDropHandler(this);
-                GongSolutions.Wpf.DragDrop.DragDrop.SetDropHandler(NotifyIcons, dropHandler);
-            }
         }
 
         private void NotifyIconList_OnUnloaded(object sender, RoutedEventArgs e)
         {
-            if (!_isLoaded)
-            {
-                return;
-            }
+            ClearViews(NotificationArea);
+        }
 
-            if (NotificationArea != null)
-            {
-                NotificationArea.NotificationBalloonShown -= NotificationArea_NotificationBalloonShown;
-                NotificationArea.UnpinnedIcons.CollectionChanged -= UnpinnedIcons_CollectionChanged;
-                NotificationArea.UnpinnedIcons.Filter = UnpinnedNotifyIcons_Filter;
-                Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
-            }
-
+        private void ClearViews(NotificationArea area)
+        {
+            if (!_isLoaded) return;
             _isLoaded = false;
+            ClearOverflow();
+            if (area != null) area.NotificationBalloonShown -= NotificationArea_NotificationBalloonShown;
+            Settings.Instance.PropertyChanged -= Settings_PropertyChanged;
+            ((INotifyCollectionChanged)collectionView).CollectionChanged -= VisibleIcons_CollectionChanged;
+            ((INotifyCollectionChanged)unpinnedView).CollectionChanged -= UnpinnedIcons_CollectionChanged;
+
+            NotifyIcons.ItemsSource = null;
+            collectionView.DetachFromSourceCollection();
+            unpinnedView.DetachFromSourceCollection();
+            collectionView = unpinnedView = null;
+            NotifyIconToggleButton.Visibility = Visibility.Collapsed;
         }
 
         private void UnpinnedIcons_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             SetToggleVisibility();
+            QueueTrayLayout();
         }
 
         private void NotifyIconToggleButton_OnClick(object sender, RoutedEventArgs e)
         {
-            collectionView?.Refresh();
+            if (!Settings.Instance.UsesAero) collectionView?.Refresh();
+            else if (NotifyIconToggleButton.IsChecked == true) ShowOverflow();
+            else overflow?.Close();
         }
 
         private void SetToggleVisibility()
         {
-            if (!Settings.Instance.CollapseNotifyIcons) return;
-
-            if (NotificationArea.UnpinnedIcons.IsEmpty)
+            if ((!Settings.Instance.UsesAero && !Settings.Instance.CollapseNotifyIcons) ||
+                (unpinnedView.IsEmpty && !draggingToOverflow))
             {
+                overflow?.Close();
                 NotifyIconToggleButton.Visibility = Visibility.Collapsed;
-
                 if (NotifyIconToggleButton.IsChecked == true)
                 {
                     NotifyIconToggleButton.IsChecked = false;
@@ -231,6 +241,7 @@ namespace RetroBar.Controls
             else
             {
                 NotifyIconToggleButton.Visibility = Visibility.Visible;
+                if (overflow?.IsOpen == true) overflow.Resize(unpinnedView.Count);
             }
         }
 
@@ -258,13 +269,18 @@ namespace RetroBar.Controls
                 {
                     visibleIcons.Remove(draggedIcon);
                 }
-                visibleIcons.Insert(insertIndex, draggedIcon);
+                visibleIcons.Insert(Math.Clamp(insertIndex, 0, visibleIcons.Count), draggedIcon);
             }
             else
             {
                 return;
             }
-            
+
+            SaveIconOrder(visibleIcons);
+        }
+
+        private static void SaveIconOrder(List<Tray.NotifyIcon> visibleIcons)
+        {
             // Never overwrite the list to prevent clearing out settings for non-visible icons
             var oldOrder = Settings.Instance.NotifyIconOrder ?? new List<string>();
             var result = new List<string>();

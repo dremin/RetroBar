@@ -9,6 +9,7 @@
         Left="0"
         LocationChanged="Taskbar_OnLocationChanged"
         SizeChanged="Taskbar_OnSizeChanged"
+        PreviewMouseLeftButtonDown="Taskbar_PreviewMouseLeftButtonDown"
         MouseLeftButtonDown="Taskbar_OnMouseLeftButtonDown"
         MouseMove="Taskbar_MouseMove"
         Deactivated="Taskbar_Deactivated"
@@ -22,7 +23,7 @@
             <converters:DockOrientationConverter x:Key="dockOrientationConverter" />
             <converters:BoolToVisibilityConverter x:Key="boolToVisibilityConverter" />
             <MenuItem x:Shared="false" x:Key="ToolbarsItem" Header="{DynamicResource toolbars}">
-                <MenuItem Header="{DynamicResource quick_launch}" IsCheckable="true" IsChecked="{Binding Source={x:Static utilities:Settings.Instance}, Path=ShowQuickLaunch, UpdateSourceTrigger=PropertyChanged}" />
+                <MenuItem Header="{DynamicResource quick_launch}" IsCheckable="true" IsChecked="{Binding Source={x:Static utilities:Settings.Instance}, Path=CurrentQuickLaunch, UpdateSourceTrigger=PropertyChanged}" />
                 <Separator />
                 <MenuItem Header="{DynamicResource new_toolbar}" x:Name="NewToolbarMenuItem" />
             </MenuItem>
@@ -53,7 +54,7 @@
                             CenterX="0"
                             CenterY="0" />
         </ContentControl.LayoutTransform>
-        <DockPanel>
+        <DockPanel x:Name="GlassSurface">
             <Button Visibility="Collapsed" x:Name="FocusDummyButton" />
             <controls:StartButton x:Name="StartButton"
                                   Host="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}">
@@ -66,7 +67,7 @@
             </controls:StartButton>
             <controls:Toolbar x:Name="QuickLaunchToolbar"
                               Visibility="Collapsed"
-                              Path="{Binding Source={x:Static utilities:Settings.Instance}, Path=QuickLaunchPath}"
+                              Path="{Binding Source={x:Static utilities:Settings.Instance}, Path=CurrentQuickLaunchPath}"
                               Host="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}">
                 <DockPanel.Dock>
                     <Binding Converter="{StaticResource dockOrientationConverter}"
@@ -109,17 +110,17 @@
                              Path="Orientation"
                              RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=Window}" />
                 </DockPanel.Dock>
-                <StackPanel>
+                <StackPanel x:Name="TrayPanel">
                     <StackPanel.Orientation>
                         <Binding Converter="{StaticResource edgeOrientationConverter}"
                                  Path="Orientation"
                                  RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=Window}" />
                     </StackPanel.Orientation>
-                    <controls:NotifyIconList NotificationArea="{Binding NotificationArea}" />
+                    <controls:NotifyIconList x:Name="TrayIcons" NotificationArea="{Binding NotificationArea}" />
                     <controls:Clock VerticalAlignment="Center" />
                 </StackPanel>
             </GroupBox>
-            <controls:InputLanguage VerticalAlignment="Stretch"
+            <controls:InputLanguage x:Name="TrayLanguage" VerticalAlignment="Stretch"
                                     HorizontalAlignment="Stretch"
                                     Host="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}">
                 <DockPanel.Dock>
@@ -129,9 +130,7 @@
                              RelativeSource="{RelativeSource Mode=FindAncestor, AncestorType=Window}" />
                 </DockPanel.Dock>
             </controls:InputLanguage>
-            <controls:TaskList VerticalAlignment="Stretch"
-                               Host="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
-                               Tasks="{Binding Tasks}"></controls:TaskList>
+            <ContentPresenter x:Name="TaskArea" />
         </DockPanel>
     </ContentControl>
     <appbar:AppBarWindow.ContextMenu>
