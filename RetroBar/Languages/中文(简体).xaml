@@ -74,6 +74,7 @@
         <s:String>显示/隐藏窗口</s:String>
     </x:Array>
     <s:String x:Key="auto_hide_transparent">若此选项不被选中，则自动隐藏时保留一根细线(_T)</s:String>
+    <s:String x:Key="allow_alternate_maximized_appearance">允许在窗口最大化时显示替代外观</s:String>
     <s:String x:Key="version">版本 {0}</s:String>
     <s:String x:Key="visit_on_github">访问 GitHub 主页</s:String>
     <s:String x:Key="taskbar_scale">任务栏比例</s:String>
