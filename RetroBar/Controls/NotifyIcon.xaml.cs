@@ -201,8 +201,8 @@ namespace RetroBar.Utilities
     using System.ComponentModel;
     using System.Diagnostics;
     using System.IO;
+    using System.Runtime.InteropServices;
     using System.Threading.Tasks;
-    using System.Windows.Threading;
     using ManagedShell.AppBar;
     using static ManagedShell.Interop.NativeMethods;
     using Rect = ManagedShell.Interop.NativeMethods.Rect;
@@ -215,37 +215,35 @@ namespace RetroBar.Utilities
         private static bool _opening;
         private static bool _activated;
         private static Rect _icon;
+        private static AppBarEdge _edge;
         private static LowLevelMouseHook _mouseHook;
-        private static readonly DispatcherTimer Timer = new() { Interval = TimeSpan.FromMilliseconds(100) };
+        private static TaskCompletionSource<bool> _shown;
+
+        private const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
+        private const uint EVENT_OBJECT_DESTROY = 0x8001;
+        private const uint EVENT_OBJECT_SHOW = 0x8002;
+        private const uint EVENT_OBJECT_LOCATIONCHANGE = 0x800B;
+        private const uint WINEVENT_OUTOFCONTEXT = 0x0000;
+
+        private delegate void WinEventProc(IntPtr hook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SetWinEventHook(uint eventMin, uint eventMax, IntPtr module, WinEventProc proc, uint processId, uint threadId, uint flags);
+
+        [DllImport("user32.dll")]
+        private static extern bool UnhookWinEvent(IntPtr hook);
+
+        // Kept in a field so the delegate is not collected while the hooks are installed.
+        private static readonly WinEventProc EventProc = OnWinEvent;
+        private static IntPtr _objectHook;
+        private static IntPtr _foregroundHook;
 
         static ClassicVolumeFlyout()
         {
             Application.Current.Exit += (_, _) => Close();
-            Timer.Tick += (_, _) =>
+            Settings.Instance.PropertyChanged += (_, e) =>
             {
-                if (!IsOwnedWindow())
-                {
-                    StopWatching();
-                    return;
-                }
-
-                if (!Settings.Instance.UseClassicVolumeFlyout)
-                {
-                    Close();
-                    return;
-                }
-
-                IntPtr foreground = GetForegroundWindow();
-                GetWindowThreadProcessId(_window, out uint processId);
-                GetWindowThreadProcessId(foreground, out uint foregroundProcessId);
-                if (processId == foregroundProcessId)
-                {
-                    _activated = true;
-                }
-                else if (_activated)
-                {
-                    Close();
-                }
+                if (e.PropertyName == nameof(Settings.UseClassicVolumeFlyout) && !Settings.Instance.UseClassicVolumeFlyout) Close();
             };
         }
 
@@ -272,38 +270,39 @@ namespace RetroBar.Utilities
                 });
                 if (process == null) return false;
 
-                IntPtr window = IntPtr.Zero;
-                for (int attempt = 0; attempt < 100; attempt++)
-                {
-                    if (process.HasExited) break;
-                    window = FindSliderWindow((uint)process.Id);
-                    if (window != IntPtr.Zero) break;
-                    window = IntPtr.Zero;
-                    await Task.Delay(50);
-                }
-
-                if (window == IntPtr.Zero) return false;
-                _window = window;
                 _processId = (uint)process.Id;
                 _icon = icon;
-                // sndvol can finish its initial layout after the first visible HWND appears.
-                // Reposition only the visible dialog, not Process.MainWindowHandle (which may be an owner).
-                for (int attempt = 0; attempt < 4; attempt++)
+                _edge = edge;
+                _shown = new TaskCompletionSource<bool>();
+                // Out-of-context events are delivered through this thread's message loop.
+                _objectHook = SetWinEventHook(EVENT_OBJECT_DESTROY, EVENT_OBJECT_LOCATIONCHANGE, IntPtr.Zero,
+                    EventProc, _processId, 0, WINEVENT_OUTOFCONTEXT);
+                if (_objectHook == IntPtr.Zero)
                 {
-                    if (!IsOwnedWindow() || !Settings.Instance.UseClassicVolumeFlyout)
-                    {
-                        Close();
-                        return true;
-                    }
-                    Position(icon, edge);
-                    if (attempt < 3) await Task.Delay(100);
+                    StopWatching();
+                    return false;
                 }
+
+                // The window may already be visible if sndvol was faster than the hook.
+                IntPtr existing = FindSliderWindow(_processId);
+                if (existing != IntPtr.Zero) Attach(existing);
+
+                // Upper bound only: gives up if sndvol never shows its dialog.
+                await Task.WhenAny(_shown.Task, Task.Delay(5000));
+
+                if (!IsOwnedWindow())
+                {
+                    StopWatching();
+                    return false;
+                }
+
                 SetForegroundWindow(_window);
-                _activated = false;
+                _activated = GetForegroundWindow() == _window;
+                _foregroundHook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, IntPtr.Zero,
+                    EventProc, 0, 0, WINEVENT_OUTOFCONTEXT);
                 _mouseHook = new LowLevelMouseHook();
                 _mouseHook.LowLevelMouseEvent += OnMouse;
                 _mouseHook.Initialize();
-                Timer.Start();
                 return true;
             }
             catch (Win32Exception)
@@ -321,17 +320,57 @@ namespace RetroBar.Utilities
             }
         }
 
+        private static void OnWinEvent(IntPtr hook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint thread, uint time)
+        {
+            if (eventType == EVENT_SYSTEM_FOREGROUND)
+            {
+                GetWindowThreadProcessId(hwnd, out uint foregroundProcessId);
+                if (foregroundProcessId == _processId) _activated = true;
+                else if (_activated) Close();
+                return;
+            }
+
+            // Only events about a window itself, not its child objects.
+            if (idObject != 0 || idChild != 0 || hwnd == IntPtr.Zero) return;
+
+            if (eventType == EVENT_OBJECT_SHOW && _window == IntPtr.Zero && IsSliderWindow(hwnd))
+            {
+                Attach(hwnd);
+            }
+            else if (eventType == EVENT_OBJECT_LOCATIONCHANGE && hwnd == _window)
+            {
+                // sndvol can finish its layout after the window is shown.
+                Position(_icon, _edge);
+            }
+            else if (eventType == EVENT_OBJECT_DESTROY && hwnd == _window)
+            {
+                StopWatching();
+            }
+        }
+
+        private static void Attach(IntPtr window)
+        {
+            _window = window;
+            Position(_icon, _edge);
+            _shown?.TrySetResult(true);
+        }
+
+        private static bool IsSliderWindow(IntPtr window)
+        {
+            if (!IsWindowVisible(window)) return false;
+            var className = new System.Text.StringBuilder(256);
+            GetClassName(window, className, className.Capacity);
+            return className.ToString() == "#32770"
+                && GetWindowRect(window, out Rect rect) && rect.Right > rect.Left && rect.Bottom > rect.Top;
+        }
+
         private static IntPtr FindSliderWindow(uint processId)
         {
             IntPtr slider = IntPtr.Zero;
             EnumWindows((window, _) =>
             {
                 GetWindowThreadProcessId(window, out uint ownerId);
-                if (ownerId != processId || !IsWindowVisible(window)) return true;
-                var className = new System.Text.StringBuilder(256);
-                GetClassName(window, className, className.Capacity);
-                if (className.ToString() != "#32770") return true;
-                if (!GetWindowRect(window, out Rect rect) || rect.Right <= rect.Left || rect.Bottom <= rect.Top) return true;
+                if (ownerId != processId || !IsSliderWindow(window)) return true;
                 slider = window;
                 return false;
             }, 0);
@@ -358,6 +397,8 @@ namespace RetroBar.Utilities
             }
             x = Math.Max(area.Left, Math.Min(x, area.Right - width));
             y = Math.Max(area.Top, Math.Min(y, area.Bottom - height));
+            // Avoid reacting to the location change caused by our own move.
+            if (rect.Left == x && rect.Top == y) return;
             SetWindowPos(_window, IntPtr.Zero, x, y, 0, 0,
                 (int)(SetWindowPosFlags.SWP_NOSIZE | SetWindowPosFlags.SWP_NOZORDER));
         }
@@ -393,7 +434,11 @@ namespace RetroBar.Utilities
 
         private static void StopWatching()
         {
-            Timer.Stop();
+            if (_objectHook != IntPtr.Zero) UnhookWinEvent(_objectHook);
+            if (_foregroundHook != IntPtr.Zero) UnhookWinEvent(_foregroundHook);
+            _objectHook = IntPtr.Zero;
+            _foregroundHook = IntPtr.Zero;
+            _shown?.TrySetResult(false);
             _mouseHook?.Dispose();
             _mouseHook = null;
             _window = IntPtr.Zero;
