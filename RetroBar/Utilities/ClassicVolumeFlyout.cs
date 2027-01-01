@@ -176,7 +176,7 @@ namespace RetroBar.Utilities
         private static IntPtr FindSliderWindow(uint processId)
         {
             IntPtr slider = IntPtr.Zero;
-            EnumWindows((window, _) =>
+            EnumWindows((IntPtr window, int lParam) =>
             {
                 GetWindowThreadProcessId(window, out uint ownerId);
                 if (ownerId != processId || !IsSliderWindow(window)) return true;
