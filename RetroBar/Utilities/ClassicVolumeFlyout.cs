@@ -9,6 +9,7 @@ using ManagedShell.AppBar;
 using static ManagedShell.Interop.NativeMethods;
 using Rect = ManagedShell.Interop.NativeMethods.Rect;
 using Screen = System.Windows.Forms.Screen;
+using Win32Point = ManagedShell.Interop.NativeMethods.POINT;
 
 namespace RetroBar.Utilities
 {
@@ -27,6 +28,7 @@ namespace RetroBar.Utilities
         private const uint EVENT_OBJECT_SHOW = 0x8002;
         private const uint EVENT_OBJECT_LOCATIONCHANGE = 0x800B;
         private const uint WINEVENT_OUTOFCONTEXT = 0x0000;
+        private const uint WM_CLOSE = 0x0010;
 
         private delegate void WinEventProc(IntPtr hook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
 
@@ -66,7 +68,7 @@ namespace RetroBar.Utilities
             try
             {
                 // Match the native launch convention: MAKELONG(cursor.x, cursor.y), as a DWORD.
-                if (!GetCursorPos(out POINT cursor)) return false;
+                if (!GetCursorPos(out Win32Point cursor)) return false;
                 uint coordinates = unchecked(((uint)cursor.y & 0xffff) << 16 | ((uint)cursor.x & 0xffff));
                 process = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "sndvol.exe"), "-f " + coordinates)
                 {
@@ -224,7 +226,7 @@ namespace RetroBar.Utilities
 
         private static void Close()
         {
-            if (IsOwnedWindow()) PostMessage(_window, (uint)WM.CLOSE, IntPtr.Zero, IntPtr.Zero);
+            if (IsOwnedWindow()) PostMessage(_window, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
             StopWatching();
         }
 
