@@ -140,7 +140,11 @@ namespace RetroBar.Controls
                     Point topLeft = NotifyIconBorder.PointToScreen(new Point(0, 0));
                     Point bottomRight = NotifyIconBorder.PointToScreen(new Point(NotifyIconBorder.ActualWidth, NotifyIconBorder.ActualHeight));
                     NativeMethods.Rect icon = new((int)topLeft.X, (int)topLeft.Y, (int)bottomRight.X, (int)bottomRight.Y);
-                    if (await ClassicVolumeFlyout.ToggleAsync(icon, Host.AppBarEdge)) return;
+                    Point taskbarTopLeft = Host.PointToScreen(new Point(0, 0));
+                    Point taskbarBottomRight = Host.PointToScreen(new Point(Host.ActualWidth, Host.ActualHeight));
+                    NativeMethods.Rect taskbar = new((int)taskbarTopLeft.X, (int)taskbarTopLeft.Y,
+                        (int)taskbarBottomRight.X, (int)taskbarBottomRight.Y);
+                    if (await ClassicVolumeFlyout.ToggleAsync(icon, taskbar, Host.AppBarEdge)) return;
                 }
 
                 TrayIcon?.IconMouseDown(e.ChangedButton, MouseHelper.GetCursorPositionParam(), System.Windows.Forms.SystemInformation.DoubleClickTime);
