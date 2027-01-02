@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -130,11 +130,23 @@ namespace RetroBar.Controls
             }
         }
 
-        private void NotifyIcon_OnMouseUp(object sender, MouseButtonEventArgs e)
+        private async void NotifyIcon_OnMouseUp(object sender, MouseButtonEventArgs e)
         {
             e.Handled = true;
             if (e.ChangedButton == MouseButton.Left)
             {
+                if (Settings.Instance.UseClassicVolumeFlyout && TrayIcon?.GUID.ToString() == NotificationArea.VOLUME_GUID && Host != null)
+                {
+                    Point topLeft = NotifyIconBorder.PointToScreen(new Point(0, 0));
+                    Point bottomRight = NotifyIconBorder.PointToScreen(new Point(NotifyIconBorder.ActualWidth, NotifyIconBorder.ActualHeight));
+                    NativeMethods.Rect icon = new((int)topLeft.X, (int)topLeft.Y, (int)bottomRight.X, (int)bottomRight.Y);
+                    Point taskbarTopLeft = Host.PointToScreen(new Point(0, 0));
+                    Point taskbarBottomRight = Host.PointToScreen(new Point(Host.ActualWidth, Host.ActualHeight));
+                    NativeMethods.Rect taskbar = new((int)taskbarTopLeft.X, (int)taskbarTopLeft.Y,
+                        (int)taskbarBottomRight.X, (int)taskbarBottomRight.Y);
+                    if (await ClassicVolumeFlyout.ToggleAsync(icon, taskbar, Host.AppBarEdge)) return;
+                }
+
                 TrayIcon?.IconMouseDown(e.ChangedButton, MouseHelper.GetCursorPositionParam(), System.Windows.Forms.SystemInformation.DoubleClickTime);
             }
             TrayIcon?.IconMouseUp(e.ChangedButton, MouseHelper.GetCursorPositionParam(), System.Windows.Forms.SystemInformation.DoubleClickTime);

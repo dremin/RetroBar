@@ -1,4 +1,4 @@
-﻿<Window x:Class="RetroBar.PropertiesWindow"
+<Window x:Class="RetroBar.PropertiesWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:RetroBar.Controls"
@@ -404,6 +404,9 @@
                                         Content="{DynamicResource customize}"
                                         Click="CustomizeNotifications_OnClick" />
                             </DockPanel>
+                            <CheckBox IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=UseClassicVolumeFlyout, UpdateSourceTrigger=PropertyChanged}">
+                                <Label Content="{DynamicResource use_classic_volume_flyout}" />
+                            </CheckBox>
                             <DockPanel>
                                 <Label VerticalAlignment="Center"
                                        Target="{Binding ElementName=cboInvertIconsMode}">
