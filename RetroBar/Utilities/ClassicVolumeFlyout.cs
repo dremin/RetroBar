@@ -88,7 +88,7 @@ namespace RetroBar.Utilities
                 _destroyShowHook = SetWinEventHook(EVENT_OBJECT_DESTROY, (uint)EVENT_OBJECT_SHOW, IntPtr.Zero,
                     EventProc, _processId, 0, (uint)WINEVENT_OUTOFCONTEXT);
                 _locationHook = SetWinEventHook((uint)EVENT_OBJECT_LOCATIONCHANGE, (uint)EVENT_OBJECT_LOCATIONCHANGE, IntPtr.Zero,
-                    EventProc, _processId, 0, WINEVENT_OUTOFCONTEXT);
+                    EventProc, _processId, 0, (uint)WINEVENT_OUTOFCONTEXT);
                 if (_destroyShowHook == IntPtr.Zero || _locationHook == IntPtr.Zero)
                 {
                     StopWatching();
@@ -110,7 +110,7 @@ namespace RetroBar.Utilities
 
                 // Install the foreground hook before changing focus so we don't miss the event.
                 _foregroundHook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, IntPtr.Zero,
-                    EventProc, 0, 0, WINEVENT_OUTOFCONTEXT);
+                    EventProc, 0, 0, (uint)WINEVENT_OUTOFCONTEXT);
                 SetForegroundWindow(_window);
                 _activated = GetForegroundWindow() == _window;
                 return true;
