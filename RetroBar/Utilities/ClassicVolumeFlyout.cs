@@ -26,17 +26,9 @@ namespace RetroBar.Utilities
 
         private const uint WM_CLOSE = 0x0010;
 
-        // These two WinEvent identifiers are not exposed by ManagedShell.Interop.NativeMethods.
-        private const uint EVENT_OBJECT_DESTROY = 0x8001;
-        private const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
-
-        private delegate void WinEventProc(IntPtr hook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
-
-        [DllImport("user32.dll")]
-        private static extern IntPtr SetWinEventHook(uint eventMin, uint eventMax, IntPtr module, WinEventProc proc, uint processId, uint threadId, uint flags);
-
-        [DllImport("user32.dll")]
-        private static extern bool UnhookWinEvent(IntPtr hook);
+        // These two event identifiers are not exposed by ManagedShell.Interop.NativeMethods.
+        private const int EVENT_OBJECT_DESTROY = 0x8001;
+        private const int EVENT_SYSTEM_FOREGROUND = 0x0003;
 
         // Kept in a field so the delegate is not collected while the hooks are installed.
         private static readonly WinEventProc EventProc = OnWinEvent;
@@ -85,10 +77,10 @@ namespace RetroBar.Utilities
                 // Use two narrow hooks instead of one wide range so we only receive the
                 // events we actually handle (DESTROY, SHOW, and LOCATIONCHANGE).
                 // Out-of-context events are delivered through this thread's message loop.
-                _destroyShowHook = SetWinEventHook(EVENT_OBJECT_DESTROY, (uint)EVENT_OBJECT_SHOW, IntPtr.Zero,
-                    EventProc, _processId, 0, (uint)WINEVENT_OUTOFCONTEXT);
-                _locationHook = SetWinEventHook((uint)EVENT_OBJECT_LOCATIONCHANGE, (uint)EVENT_OBJECT_LOCATIONCHANGE, IntPtr.Zero,
-                    EventProc, _processId, 0, (uint)WINEVENT_OUTOFCONTEXT);
+                _destroyShowHook = SetWinEventHook(EVENT_OBJECT_DESTROY, EVENT_OBJECT_SHOW, IntPtr.Zero,
+                    EventProc, (int)_processId, 0, WINEVENT_OUTOFCONTEXT);
+                _locationHook = SetWinEventHook(EVENT_OBJECT_LOCATIONCHANGE, EVENT_OBJECT_LOCATIONCHANGE, IntPtr.Zero,
+                    EventProc, (int)_processId, 0, WINEVENT_OUTOFCONTEXT);
                 if (_destroyShowHook == IntPtr.Zero || _locationHook == IntPtr.Zero)
                 {
                     StopWatching();
@@ -110,7 +102,7 @@ namespace RetroBar.Utilities
 
                 // Install the foreground hook before changing focus so we don't miss the event.
                 _foregroundHook = SetWinEventHook(EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND, IntPtr.Zero,
-                    EventProc, 0, 0, (uint)WINEVENT_OUTOFCONTEXT);
+                    EventProc, 0, 0, WINEVENT_OUTOFCONTEXT);
                 SetForegroundWindow(_window);
                 _activated = GetForegroundWindow() == _window;
                 return true;
