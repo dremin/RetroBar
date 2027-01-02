@@ -20,14 +20,10 @@ namespace RetroBar.Utilities
         private static bool _opening;
         private static bool _activated;
         private static Rect _icon;
+        private static Rect _taskbar;
         private static AppBarEdge _edge;
         private static TaskCompletionSource<bool> _shown;
 
-        private const uint EVENT_SYSTEM_FOREGROUND = 0x0003;
-        private const uint EVENT_OBJECT_DESTROY = 0x8001;
-        private const uint EVENT_OBJECT_SHOW = 0x8002;
-        private const uint EVENT_OBJECT_LOCATIONCHANGE = 0x800B;
-        private const uint WINEVENT_OUTOFCONTEXT = 0x0000;
         private const uint WM_CLOSE = 0x0010;
 
         private delegate void WinEventProc(IntPtr hook, uint eventType, IntPtr hwnd, int idObject, int idChild, uint thread, uint time);
@@ -53,7 +49,7 @@ namespace RetroBar.Utilities
             };
         }
 
-        internal static async Task<bool> ToggleAsync(Rect icon, AppBarEdge edge)
+        internal static async Task<bool> ToggleAsync(Rect icon, Rect taskbar, AppBarEdge edge)
         {
             if (_opening) return true;
             if (IsOwnedWindow())
@@ -78,6 +74,7 @@ namespace RetroBar.Utilities
 
                 _processId = (uint)process.Id;
                 _icon = icon;
+                _taskbar = taskbar;
                 _edge = edge;
                 _shown = new TaskCompletionSource<bool>();
 
@@ -149,7 +146,7 @@ namespace RetroBar.Utilities
             else if (eventType == EVENT_OBJECT_LOCATIONCHANGE && hwnd == _window)
             {
                 // sndvol can finish its layout after the window is shown.
-                Position(_icon, _edge);
+                Position(_icon, _taskbar, _edge);
             }
             else if (eventType == EVENT_OBJECT_DESTROY && hwnd == _window)
             {
@@ -160,7 +157,7 @@ namespace RetroBar.Utilities
         private static void Attach(IntPtr window)
         {
             _window = window;
-            Position(_icon, _edge);
+            Position(_icon, _taskbar, _edge);
             _shown?.TrySetResult(true);
         }
 
@@ -186,7 +183,7 @@ namespace RetroBar.Utilities
             return slider;
         }
 
-        private static void Position(Rect icon, AppBarEdge edge)
+        private static void Position(Rect icon, Rect taskbar, AppBarEdge edge)
         {
             // sndvol.exe opens its dialog at the top-left corner of the primary screen
             // instead of near the tray icon. Some Windows builds position it correctly,
@@ -198,16 +195,24 @@ namespace RetroBar.Utilities
                 Math.Max(1, icon.Right - icon.Left), Math.Max(1, icon.Bottom - icon.Top))).WorkingArea;
             int width = rect.Right - rect.Left;
             int height = rect.Bottom - rect.Top;
-            // Align the flyout's center with the clicked icon, not its right edge.
-            int x = icon.Left + ((icon.Right - icon.Left) - width) / 2;
-            // Match the Aero clock flyout's seven-pixel margin from the taskbar.
+            // Align the flyout with the icon along the taskbar's long axis,
+            // and with the taskbar edge along its short axis.
             const int margin = 7;
-            int y = icon.Top - height - margin;
+            int x = icon.Left + ((icon.Right - icon.Left) - width) / 2;
+            int y = taskbar.Top - height - margin;
             switch (edge)
             {
-                case AppBarEdge.Top: y = icon.Bottom + margin; break;
-                case AppBarEdge.Left: x = icon.Right; y = icon.Top + ((icon.Bottom - icon.Top) - height) / 2; break;
-                case AppBarEdge.Right: x = icon.Left - width; y = icon.Top + ((icon.Bottom - icon.Top) - height) / 2; break;
+                case AppBarEdge.Top:
+                    y = taskbar.Bottom + margin;
+                    break;
+                case AppBarEdge.Left:
+                    x = taskbar.Right + margin;
+                    y = icon.Top + ((icon.Bottom - icon.Top) - height) / 2;
+                    break;
+                case AppBarEdge.Right:
+                    x = taskbar.Left - width - margin;
+                    y = icon.Top + ((icon.Bottom - icon.Top) - height) / 2;
+                    break;
             }
             x = Math.Max(area.Left, Math.Min(x, area.Right - width));
             y = Math.Max(area.Top, Math.Min(y, area.Bottom - height));
