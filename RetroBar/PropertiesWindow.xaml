@@ -405,7 +405,7 @@
                                         Click="CustomizeNotifications_OnClick" />
                             </DockPanel>
                             <CheckBox IsChecked="{Binding Source={x:Static Settings:Settings.Instance}, Path=UseClassicVolumeFlyout, UpdateSourceTrigger=PropertyChanged}">
-                                <Label Content="Use classic volume slider" />
+                                <Label Content="{DynamicResource use_classic_volume_flyout}" />
                             </CheckBox>
                             <DockPanel>
                                 <Label VerticalAlignment="Center"
