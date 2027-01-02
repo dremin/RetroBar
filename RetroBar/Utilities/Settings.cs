@@ -468,7 +468,7 @@ namespace RetroBar.Utilities
             set => Set(ref _slideTaskbarButtons, value);
         }
 
-        private bool _useClassicVolumeFlyout = true;
+        private bool _useClassicVolumeFlyout = false;
         public bool UseClassicVolumeFlyout
         {
             get => _useClassicVolumeFlyout;
